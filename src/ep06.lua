@@ -190,8 +190,8 @@ function EP.update(E, t)
 		E.place(kid, DX, 0.3, -20.2, 180); E.play(kid, "idle"); E.face(kid, t < 29.7 and "shocked" or "happy")
 		local line = {man, mom, gma, girl, buddy}
 		for i, c in ipairs(line) do
-			local z = -17.6 + (i - 1) * 1.9
-			E.place(c, DX + (i % 2 == 0 and 0.4 or -0.4), 0.3, z, 0); E.play(c, "idle"); E.face(c, "smile")
+			local x, z = DX + 1.6 + (i - 1) * 1.7, -18.4 + (i - 1) * 1.0
+			E.place(c, x, 0.3, z, E.yawTo(x, z, DX, -20.2)); E.play(c, "idle"); E.face(c, "smile")
 			local t0 = 29.7 + (i - 1) * 0.3
 			if t >= t0 and t < t0 + 0.6 then
 				local u = (t - t0) / 0.6
@@ -226,7 +226,7 @@ EP.setup = function(E)
 		{17.12, 19.15, V(-27.9, 4.0, -15.6), V(-27.8, 3.9, -16.4), E.H(kid, 0.4), E.H(kid, 0.4), 44, true},
 		{19.15, 23.67, V(1.6, 4.6, 6.0), V(1.6, 4.8, 7.6), V(1.6, 6.5, 21), V(1.6, 6.0, 21), 64},
 		{23.67, 27.00, E.CU(mom, 3.2, 0.3, 0.0), E.CU(mom, 2.7, 0.3, 0.0), E.H(mom, -0.6), E.H(mom, -0.6), 48, true},
-		{27.00, 31.36, V(-21.4, 4.8, -15.4), V(-22.0, 4.7, -16.0), V(-27.3, 3.2, -17.6), V(-27.3, 3.2, -18.2), 56},
+		{27.00, 31.36, V(-31.5, 5.0, -11.0), V(-31.0, 4.8, -12.0), V(-24.5, 3.2, -18.0), V(-25.0, 3.2, -18.4), 56},
 		{31.36, 35.90, E.CU(kid, 2.7, 0, 0.35), E.CU(kid, 2.0, 0, 0.35), E.H(kid, 1.0), E.H(kid, 1.0), 44, true},
 		{35.90, 38.20, E.CU(kid, 3.4, 0.3, 0.4), E.CU(kid, 2.8, 0.3, 0.4), E.H(kid, 0.7), E.H(kid, 0.7), 50, true},
 	}
