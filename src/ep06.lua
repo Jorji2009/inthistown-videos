@@ -86,7 +86,7 @@ function EP.setup(E)
 	P.fire = {}
 	for i, off in ipairs({V(-6, 12, 21.2), V(0, 15, 24), V(6, 12, 21.2), V(-3, 8, 21.2), V(4, 9, 21.2)}) do
 		local fp = part(V(2, 2, 2), C(0, 0, 0)); fp.Transparency = 1
-		local f = Instance.new("Fire"); f.Size = 10; f.Heat = 12; f.Color = C(255, 140, 30); f.SecondaryColor = C(255, 50, 0); f.Parent = fp
+		local f = Instance.new("Fire"); f.Size = 25; f.Heat = 20; f.Color = C(255, 140, 30); f.SecondaryColor = C(255, 50, 0); f.Parent = fp
 		local sm = Instance.new("Smoke"); sm.Opacity = 0.25; sm.RiseVelocity = 6; sm.Size = 6; sm.Color = C(80, 80, 80); sm.Parent = fp
 		P.fire[i] = {p = fp, off = V(0.8, 0, 0) + off}
 	end
@@ -168,7 +168,7 @@ function EP.update(E, t)
 		if t >= 10.4 then E.skin(kid, t >= 11.6 and C(70, 60, 55) or C(150, 130, 110)) end
 	elseif t < 19.15 then -- the mayor
 		E.place(kid, DX, 0.3, -20.2, 180); E.play(kid, "idle"); E.face(kid, t < 17.12 and "neutral" or "shocked")
-		E.place(man, DX, 0.3, -16.8, 0); E.play(man, t < 14.64 and "wave" or "idle"); E.face(man, "neutral")
+		E.place(man, DX + 2.4, 0.3, -17.6, E.yawTo(DX + 2.4, -17.6, DX + 1.2, -12.0)); E.play(man, t < 14.64 and "wave" or "idle"); E.face(man, "neutral")
 		hat()
 	elseif t < 23.67 then -- flashback: hospital fire, nobody hurt
 		for _, f in ipairs(P.fire) do f.p.CFrame = CFrame.new(f.off); f.p.Fire.Enabled = true; f.p.Smoke.Enabled = true end
@@ -182,7 +182,7 @@ function EP.update(E, t)
 		E.place(mom, 1.8, 0.8, 15, 0); E.play(mom, "carry"); E.face(mom, "cry")
 		local hp = (mom.RightHand.Position + mom.LeftHand.Position) / 2
 		E.place(kid, 0, 0, 0, 0)
-		kid.HumanoidRootPart.CFrame = CFrame.new(hp + V(0, 0.35, -0.1)) * mom.HumanoidRootPart.CFrame.Rotation * CFrame.Angles(0, math.rad(90), 0) * CFrame.Angles(0, 0, math.rad(80))
+		kid.HumanoidRootPart.CFrame = CFrame.new(hp + V(0, 0.05, -0.55)) * mom.HumanoidRootPart.CFrame.Rotation * CFrame.Angles(0, math.rad(90), 0) * CFrame.Angles(0, 0, math.rad(80))
 		E.play(kid, "idle"); E.face(kid, "sleepy")
 		LB[mom].gui.Enabled = false
 		setNum(LB[kid], -math.floor(999 * E_smooth(S(t, 24.8, 26.6))))
@@ -221,12 +221,12 @@ EP.setup = function(E)
 		{7.12, 8.48, E.CU(kid, 3.2, 0.4, 0.4), E.CU(kid, 2.7, 0.4, 0.4), E.H(kid, 0.8), E.H(kid, 0.8), 50, true},
 		{8.48, 9.92, V(6.5, 3.4, 4.5), V(6.8, 3.2, 5.2), V(5, 1.9, 11), V(5, 1.7, 11), 52},
 		{9.92, 12.60, V(5, 4.4, 2.6), V(5, 4.3, 3.6), V(5, 4.4, 11), V(5, 4.4, 11), 58},
-		{12.60, 14.64, V(-22.2, 4.4, -14.8), V(-22.8, 4.3, -15.6), V(-27.3, 3.4, -18.5), V(-27.3, 3.4, -18.5), 52},
-		{14.64, 17.12, E.CU(man, 2.8, 0, 0.3), E.CU(man, 2.4, 0, 0.3), E.H(man, 0.6), E.H(man, 0.6), 46, true},
-		{17.12, 19.15, E.CU(kid, 2.6, 0, 0.2), E.CU(kid, 2.2, 0, 0.2), E.H(kid, 0.4), E.H(kid, 0.4), 44, true},
-		{19.15, 23.67, V(0.8, 5.4, 3.5), V(0.8, 5.4, 5.5), V(0.8, 6.5, 21), V(0.8, 6.0, 21), 62},
-		{23.67, 27.00, E.CU(mom, 3.0, 0, 0.1), E.CU(mom, 2.5, 0, 0.1), E.H(mom, -0.5), E.H(mom, -0.5), 46, true},
-		{27.00, 31.36, V(-21.4, 5.2, -11.0), V(-22.2, 5.0, -12.0), V(-27.3, 3.2, -16.5), V(-27.3, 3.2, -17.2), 54},
+		{12.60, 14.64, V(-25.2, 4.8, -11.4), V(-25.5, 4.6, -12.6), V(-26.2, 3.4, -18.8), V(-26.2, 3.4, -18.8), 52},
+		{14.64, 17.12, V(-24.3, 4.6, -13.0), V(-24.5, 4.5, -13.8), E.H(man, 0.6), E.H(man, 0.6), 46, true},
+		{17.12, 19.15, V(-27.9, 4.0, -15.6), V(-27.8, 3.9, -16.4), E.H(kid, 0.4), E.H(kid, 0.4), 44, true},
+		{19.15, 23.67, V(1.6, 4.6, 6.0), V(1.6, 4.8, 7.6), V(1.6, 6.5, 21), V(1.6, 6.0, 21), 64},
+		{23.67, 27.00, E.CU(mom, 3.2, 0.3, 0.0), E.CU(mom, 2.7, 0.3, 0.0), E.H(mom, -0.6), E.H(mom, -0.6), 48, true},
+		{27.00, 31.36, V(-21.4, 4.8, -15.4), V(-22.0, 4.7, -16.0), V(-27.3, 3.2, -17.6), V(-27.3, 3.2, -18.2), 56},
 		{31.36, 35.90, E.CU(kid, 2.7, 0, 0.35), E.CU(kid, 2.0, 0, 0.35), E.H(kid, 1.0), E.H(kid, 1.0), 44, true},
 		{35.90, 38.20, E.CU(kid, 3.4, 0.3, 0.4), E.CU(kid, 2.8, 0.3, 0.4), E.H(kid, 0.7), E.H(kid, 0.7), 50, true},
 	}
