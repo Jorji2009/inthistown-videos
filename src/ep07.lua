@@ -135,6 +135,8 @@ function EP.setup(E)
 	for _, m in ipairs(workspace:GetChildren()) do if m:IsA("Model") and ({Tank = 1, Chute = 1, Clouds = 1, Umbrella = 1, Bolt = 1, Bird = 1, Under = 1})[m.Name] then m:PivotTo(CFrame.new(0, -300, 0)) end end
 	for _, c in ipairs(EP.castList) do for _, g in ipairs(c.ClassicHead:GetChildren()) do if g:IsA("BillboardGui") then g:Destroy() end end end
 	buildProps()
+	P.post = {}
+	for _, p in ipairs(workspace.Town.Props:GetChildren()) do if p:IsA("BasePart") and math.abs(p.Position.X) < 0.3 and math.abs(p.Position.Z - 12.8) < 0.3 then table.insert(P.post, {p = p, cf = p.CFrame}) end end
 	popPart = part(V(1, 1, 1), C(0, 0, 0)); popPart.Transparency = 1
 	popEm = Instance.new("ParticleEmitter"); popEm.Rate = 0; popEm.Lifetime = NumberRange.new(0.5, 1.0); popEm.Speed = NumberRange.new(6, 14)
 	popEm.SpreadAngle = Vector2.new(80, 80); popEm.EmissionDirection = Enum.NormalId.Top
@@ -186,6 +188,7 @@ function EP.update(E, t)
 	hide(P.giant)
 	showLabel(P.count, nil, false); showLabel(P.sec, nil, false); showLabel(P.pip, nil, false)
 	doorAt(0)
+	for _, q in ipairs(P.post) do q.p.CFrame = (t >= 5.68 and t < 7.9) and (q.cf + V(0, -300, 0)) or q.cf end
 	local night = t >= 12.86 and t < 21.5
 	if grade and gradeOrig then
 		grade.Brightness = gradeOrig[3] + (night and -0.08 or 0)
@@ -286,6 +289,10 @@ function EP.update(E, t)
 			E.place(kid, L(KX, 302.0, u), FY, L(KZ, 6.2, u), E.yawTo(KX, KZ, 303.3, 6.2))
 			E.play(kid, t < 32.6 and "walk" or "joy"); E.face(kid, t < 33.4 and "determined" or "happy")
 			E.place(mom, mx, FY, mz, E.yawTo(mx, mz, 302.0, 6.2)); E.place(man, hx, FY, hz, E.yawTo(hx, hz, 302.0, 6.2))
+			if t >= 32.6 then
+				E.place(kid, 302.0, FY, 6.2, E.yawTo(302.0, 6.2, 297.6, 2.0))
+				E.place(mom, mx, FY, mz, E.yawTo(mx, mz, 297.6, 2.0)); E.place(man, hx, FY, hz, E.yawTo(hx, hz, 297.6, 2.0))
+			end
 			E.play(mom, t < 33.2 and "sad" or "laugh"); E.play(man, t < 33.2 and "idle" or "laugh")
 			E.face(mom, t < 33.2 and "cry" or "laugh"); E.face(man, t < 33.2 and "shocked" or "laugh")
 		else
@@ -339,9 +346,9 @@ EP.setup = function(E)
 		{23.25, 24.10, V(305.6, 4.6, 6.0), V(305.3, 4.4, 6.0), V(295.5, 4.3, 6.5), V(295.5, 4.5, 6.5), 58},
 		{24.10, 26.20, V(297.4, 8.2, 12.6), V(297.7, 8.0, 12.4), V(303.2, 4.2, 6.4), V(303.2, 4.2, 6.4), 54},
 		{26.20, 28.55, V(301.0, 5.5, 12.8), V(300.4, 5.9, 12.6), V(294.0, 5.2, 6.5), V(294.0, 6.0, 6.5), 58},
-		{28.55, 29.85, V(299.0, 4.8, 3.3), V(299.3, 4.7, 3.5), E.H(mom, -0.2), E.H(mom, -0.2), 48, true},
-		{29.85, 31.90, V(305.8, 5.4, 6.4), V(305.6, 5.3, 6.5), V(299.2, 3.2, 7.8), V(299.2, 3.2, 7.8), 54},
-		{31.90, 34.80, V(300.0, 7.0, 9.6), V(300.2, 6.9, 9.4), V(303.2, 3.8, 6.4), V(303.2, 3.8, 6.4), 56},
+		{28.55, 29.85, V(296.9, 5.2, 2.9), V(297.2, 5.1, 3.1), E.H(mom, -0.6), E.H(mom, -0.6), 50, true},
+		{29.85, 31.90, V(306.2, 6.6, 10.6), V(305.9, 6.4, 10.5), V(299.8, 3.6, 9.0), V(299.8, 3.6, 9.0), 54},
+		{31.90, 34.80, V(297.6, 6.8, 2.0), V(297.9, 6.6, 2.3), V(303.0, 3.6, 6.3), V(303.0, 3.6, 6.3), 56},
 		{34.80, 37.60, V(301.5, 6.8, 12.5), V(299.8, 2.4, 10.2), V(294.5, 5.0, 6.5), V(297.5, 0.9, 7.0), 56},
 		{37.60, 39.10, V(301.5, 7.2, -1.8), V(301.5, 6.6, -0.8), V(301.5, 3.8, 3.6), V(301.5, 3.6, 3.6), 56},
 	}
