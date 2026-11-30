@@ -279,8 +279,8 @@ function EP.update(E, t)
 	elseif t < 34.8 then -- the parents' giant secret
 		doorAt(math.rad(100))
 		giant(2.6, MX, MZ, -90, math.abs(math.sin(t * 2)) * 0.15)
-		local mx, mz = 303.0, 5.4
-		local hx, hz = 303.4, 7.4
+		local mx, mz = 302.6, 5.0
+		local hx, hz = 303.8, 7.6
 		if t >= 31.9 then -- the hug
 			local u = sm(S(t, 31.9, 32.6))
 			E.place(kid, L(KX, 302.0, u), FY, L(KZ, 6.2, u), E.yawTo(KX, KZ, 303.3, 6.2))
@@ -302,7 +302,7 @@ function EP.update(E, t)
 		local s = L(2.6, 0.08, 1 - (1 - u) * (1 - u))
 		giant(s, L(MX, 297.5, u), L(MZ, 7.0, u), -90, 0)
 		E.place(kid, 300.8, FY, 6.0, E.yawTo(300.8, 6.0, 297.5, 7.0)); E.play(kid, "idle"); E.face(kid, "shocked")
-		E.place(mom, 303.0, FY, 5.4, E.yawTo(303.0, 5.4, 297.5, 7.0)); E.place(man, 303.4, FY, 7.4, E.yawTo(303.4, 7.4, 297.5, 7.0))
+		E.place(mom, 302.6, FY, 5.0, E.yawTo(302.6, 5.0, 297.5, 7.0)); E.place(man, 303.8, FY, 7.6, E.yawTo(303.8, 7.6, 297.5, 7.0))
 		E.play(mom, "idle"); E.play(man, "idle"); E.face(mom, "shocked"); E.face(man, "happy")
 	else -- we named him Pip
 		doorAt(math.rad(100))
@@ -337,7 +337,7 @@ EP.setup = function(E)
 		{20.70, 21.50, V(292.5, 4.8, -0.6), V(291.8, 4.9, -0.9), V(DX, 5.0, DZ), V(DX, 5.1, DZ), 50},
 		{21.50, 23.25, V(299.0, 6.8, -8.0), V(298.6, 6.9, -7.6), V(290.5, 4.6, DZ), V(291.5, 5.0, DZ), 56, false, -5},
 		{23.25, 24.10, V(305.6, 4.6, 6.0), V(305.3, 4.4, 6.0), V(295.5, 4.3, 6.5), V(295.5, 4.5, 6.5), 58},
-		{24.10, 26.20, V(298.2, 6.4, 11.4), V(298.4, 6.3, 11.2), V(303.2, 3.8, 6.4), V(303.2, 3.8, 6.4), 54},
+		{24.10, 26.20, V(297.4, 8.2, 12.6), V(297.7, 8.0, 12.4), V(303.2, 4.2, 6.4), V(303.2, 4.2, 6.4), 54},
 		{26.20, 28.55, V(301.0, 5.5, 12.8), V(300.4, 5.9, 12.6), V(294.0, 5.2, 6.5), V(294.0, 6.0, 6.5), 58},
 		{28.55, 29.85, V(299.0, 4.8, 3.3), V(299.3, 4.7, 3.5), E.H(mom, -0.2), E.H(mom, -0.2), 48, true},
 		{29.85, 31.90, V(305.8, 5.4, 6.4), V(305.6, 5.3, 6.5), V(299.2, 3.2, 7.8), V(299.2, 3.2, 7.8), 54},
