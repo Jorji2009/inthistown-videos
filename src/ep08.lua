@@ -105,9 +105,9 @@ function EP.setup(E)
 	for _, c in ipairs(EP.castList) do for _, g in ipairs(c.ClassicHead:GetChildren()) do if g:IsA("BillboardGui") then g:Destroy() end end end
 	local old = workspace:FindFirstChild("Ep8"); if old then old:Destroy() end
 	local w = Instance.new("Model"); w.Name = "Ep8"; w.Parent = workspace
-	P.teddy = teddy(1, C(255, 160, 220), w); glowify(P.teddy, C(255, 160, 220), 0.3, 40, 2); P.teddy:ScaleTo(4.2)
-	P.bunny = bunny(0.7, C(170, 235, 255), w); glowify(P.bunny, C(170, 235, 255), 0.15, 12, 2.5)
-	P.dreamY = bunny(0.55, C(255, 230, 120), w); glowify(P.dreamY, C(255, 230, 120), 0.25, 10, 2)
+	P.teddy = teddy(1, C(200, 90, 160), w); glowify(P.teddy, C(200, 90, 160), 0.25, 40, 1.5); P.teddy:ScaleTo(4.2)
+	P.bunny = bunny(0.7, C(170, 235, 255), w); glowify(P.bunny, C(110, 190, 235), 0.1, 12, 2)
+	P.dreamY = bunny(0.55, C(255, 230, 120), w); glowify(P.dreamY, C(220, 180, 70), 0.15, 10, 1.5)
 	P.nm = {}
 	for i = 1, 4 do P.nm[i] = nightmare(1.15 - (i % 2) * 0.12, w) end
 	P.mugs = {}
@@ -171,7 +171,7 @@ function EP.update(E, t)
 
 	if t < 2.1 then -- HOOK: the giant dream stomps down the street
 		teddyAt(L(-14, -8, t / 2.1), 0.5, -90, t)
-		E.place(kid, -1.5, SY, 10.2, E.yawTo(-1.5, 10.2, -10, 0)); E.play(kid, "idle"); E.face(kid, "shocked")
+		E.place(kid, -0.5, SY, 9.0, E.yawTo(-0.5, 9.0, -10, 0)); E.play(kid, "idle"); E.face(kid, "shocked")
 	elseif t < 4.45 then -- a sleeping man, his dream walks off
 		E.place(man, 0.8, 0.85, 19.7, 0, -0.35); E.play(man, "sit"); E.face(man, "sleepy")
 		showLabel(P.zzz, V(1.6, 5.2 + math.sin(t * 3) * 0.2, 19.6), true)
