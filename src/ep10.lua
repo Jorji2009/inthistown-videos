@@ -83,7 +83,7 @@ local function buildUnder()
 	local wh = part(V(0.3, 4, 4), C(40, 40, 40), nil, Enum.PartType.Cylinder, w); wh.CFrame = CFrame.new(U + V(13, 2, 16)) * CFrame.Angles(0, math.rad(30), math.rad(10))
 	for i, o in ipairs({V(-8, 10, 6), V(8, 9, 6), V(0, 12, -4), V(0, 8, 14), V(-6, 6, -8), V(6, 6, -8)}) do
 		local lp = part(V(1, 1, 1), C(255, 220, 160), Enum.Material.Neon, Enum.PartType.Ball, w); lp.CFrame = CFrame.new(U + o)
-		local pl = Instance.new("PointLight"); pl.Range = 55; pl.Brightness = 3; pl.Color = (i % 2 == 0) and C(255, 190, 120) or C(200, 150, 255); pl.Parent = lp
+		local pl = Instance.new("PointLight"); pl.Range = 35; pl.Brightness = 0.3; pl.Color = (i % 2 == 0) and C(255, 190, 120) or C(200, 150, 255); pl.Parent = lp
 	end
 	-- the lonely floor kid's seat (a crate)
 	local cr = part(V(2.4, 1.6, 2.4), C(150, 100, 60), Enum.Material.WoodPlanks, nil, w); cr.CFrame = CFrame.new(U + V(2.5, 0.8, 4))
@@ -246,9 +246,9 @@ EP.setup = function(E)
 		{11.60, 14.52, U + V(0, 4.0, -13), U + V(0, 5.5, -16), U + V(0, 3.0, 2), U + V(0, 3.4, 8), 60},
 		{14.52, 15.36, U + V(3.5, 4.2, 0.5), U + V(4.2, 4.0, 1.8), U + V(8, 2, 10), U + V(8, 2, 10), 52},
 		{15.36, 15.92, U + V(-1.5, 3.8, 8.5), U + V(-1.0, 3.6, 9.5), U + V(1, 0.6, 15), U + V(1, 0.6, 15), 50},
-		{15.92, 18.00, U + V(-5, 4.0, 1.0), U + V(-3, 7.5, -4.0), U + V(-9, 3.4, 14), U + V(-8, 4.0, 13), 58},
+		{15.92, 18.00, U + V(2.0, 4.4, 3.0), U + V(3.0, 7.5, -2.0), U + V(-9, 3.4, 14), U + V(-8, 4.0, 13), 58},
 		{18.00, 20.40, U + V(-4.5, 5.0, -6.5), U + V(-3.8, 4.8, -5.6), U + V(1.5, 2.6, 3.4), U + V(1.8, 2.6, 3.6), 52},
-		{20.40, 24.50, E.CU(buddy, 2.4, 0.3, 0.2), E.CU(buddy, 2.0, 0.3, 0.2), E.H(buddy, -0.4), E.H(buddy, -0.4), 46, true},
+		{20.40, 24.50, U + V(5.5, 4.2, -2.5), U + V(5.0, 4.0, -1.8), E.H(buddy, -0.3), E.H(buddy, -0.3), 46, true},
 		{24.50, 27.15, U + V(0.5, 5.6, -9.5), U + V(0.5, 5.2, -8.2), U + V(0.5, 3.4, 3), U + V(0.5, 3.4, 3), 56},
 		{27.15, 30.56, V(0.5, 6.0, 1.0), V(0.5, 7.0, -1.0), V(0.5, 4.0, 11), V(0.5, 5.0, 11), 62},
 		{30.56, 35.60, V(304, 9.0, -1.8), V(304, 7.6, -0.6), V(304, 1.2, 2.2), V(304, 1.2, 2.2), 52},
