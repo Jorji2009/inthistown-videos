@@ -168,6 +168,7 @@ function EP.update(E, t)
 	for _, m in ipairs(P.mugs) do hide(m) end
 	showLabel(P.zzz, nil, false)
 	lampTilt(t >= 8.4 and math.rad(88) * sm(S(t, 8.4, 9.0)) or 0)
+	if t < 2.1 then for _, q in ipairs(P.post) do q.p.CFrame = q.cf + V(0, -300, 0) end end
 
 	if t < 2.1 then -- HOOK: the giant dream stomps down the street
 		teddyAt(L(-14, -8, t / 2.1), 0.5, -90, t)
@@ -244,7 +245,7 @@ function EP.update(E, t)
 				eyes(P.nm[i], C(90, 170, 255))
 			end
 		end
-		for i = 3, 4 do nmAt(P.nm[i], 0.8 - (i - 3) * 0.3, 13.2 - (i - 3) * 2.4, 180, t, i, 0.42); eyes(P.nm[i], C(90, 170, 255)) end
+		for i = 3, 4 do nmAt(P.nm[i], i == 3 and -2.6 or 4.0, i == 3 and 15.0 or 14.2, 180, t, i, 0.42); eyes(P.nm[i], C(90, 170, 255)) end
 	elseif t < 33.2 then -- now I sleep every night
 		E.place(kid, 309, 0, 5.2, 180)
 		kid.HumanoidRootPart.CFrame = CFrame.new(309, 3.25, 5.2) * CFrame.Angles(math.rad(-90), 0, 0) * CFrame.Angles(0, math.pi, 0)
@@ -269,7 +270,7 @@ EP.setup = function(E)
 		{5.60, 7.50, V(306.0, 7.4, 10.0), V(306.5, 7.0, 9.4), V(309.0, 3.2, 5.2), V(309.0, 3.2, 5.2), 54},
 		{7.50, 9.60, V(-6.5, 4.5, 2.5), V(-6.3, 4.3, 3.0), V(-0.5, 5.0, 12.8), V(-2.5, 2.5, 12.8), 62},
 		{9.60, 11.30, V(19.0, 3.8, 11.2), V(18.4, 3.7, 11.1), V(4.0, 3.2, 11.0), V(4.0, 3.2, 11.0), 50},
-		{11.30, 13.00, V(10.5, 5.2, 16.5), V(10.0, 5.0, 16.0), V(3.5, 3.6, 11.0), V(3.3, 3.6, 11.0), 52},
+		{11.30, 13.00, V(12.5, 4.4, 12.8), V(12.0, 4.3, 12.6), V(3.5, 3.6, 11.0), V(3.3, 3.6, 11.0), 52},
 		{13.00, 15.60, V(305.6, 7.6, 10.2), V(306.2, 7.0, 9.4), V(309.0, 3.3, 5.2), V(309.0, 3.3, 5.2), 54},
 		{15.60, 17.70, V(305.0, 6.0, 11.0), V(305.4, 5.8, 10.5), V(308.6, 3.6, 6.2), V(308.4, 3.4, 6.8), 54},
 		{17.70, 19.00, V(2.0, 1.6, 11.3), V(1.6, 1.5, 11.3), V(-10, 2.0, 11.0), V(-8, 2.0, 11.0), 56, false, -5},
