@@ -9,7 +9,7 @@ local popPart, popEm, dustEm, grade, gradeOrig, lamp, lampB
 local FY = 0.5 -- home floor top
 local DX, DZ = 285.5, -2 -- basement door (west wall)
 local GX, GY, GZ = -4, 0.8, 11.5 -- girl on the sidewalk
-local MX, MZ, KX, KZ = 291.5, 6.5, 299.2, 7.8
+local MX, MZ, KX, KZ = 291.5, 6.5, 299.8, 9.0
 local GRAY, PINK = C(170, 170, 184), C(255, 160, 182)
 
 local function far(c) c.HumanoidRootPart.CFrame = CFrame.new(0, -300, 0) end
@@ -198,7 +198,7 @@ function EP.update(E, t)
 		local u = sm(S(t, 0, 0.8))
 		giant(2.6, L(283.2, 287.5, u), DZ, -90, bob * 2)
 		local f = t + 0.25
-		P.door:PivotTo(CFrame.new(DX + 0.5 + f * 7, FY + 4 + f * 3 - f * f * 6, DZ + f * 1.5) * CFrame.Angles(f * 2.5, f * 4, f * 1.5))
+		P.door:PivotTo(CFrame.new(DX + 0.5 + f * 5, FY + 4 + f * 4 - f * f * 7, DZ + f * 7) * CFrame.Angles(f * 2.5, f * 4, f * 1.5))
 		for i, pl in ipairs(P.planks) do
 			local a = i * 0.9
 			pl.CFrame = CFrame.new(DX + 0.8 + f * (5 + i), FY + 3 + (i % 4) + f * (4 + i % 3) - f * f * 9, DZ + math.sin(a) * (1.5 + f * 4)) * CFrame.Angles(f * (3 + i), f * 5, i)
@@ -275,12 +275,12 @@ function EP.update(E, t)
 	elseif t < 24.1 then -- the size of a horse
 		doorAt(math.rad(100))
 		giant(2.6, MX, MZ, -90, bob)
-		E.place(kid, 297.6, FY, 5.0, E.yawTo(297.6, 5.0, 294, 6.5)); E.play(kid, "idle"); E.face(kid, "shocked")
+		E.place(kid, 297.8, FY, 4.0, E.yawTo(297.8, 4.0, 295, 6.5)); E.play(kid, "idle"); E.face(kid, "shocked")
 	elseif t < 34.8 then -- the parents' giant secret
 		doorAt(math.rad(100))
 		giant(2.6, MX, MZ, -90, math.abs(math.sin(t * 2)) * 0.15)
-		local mx, mz = 303.0, 4.8
-		local hx, hz = 303.6, 7.6
+		local mx, mz = 303.0, 5.4
+		local hx, hz = 303.4, 7.4
 		if t >= 31.9 then -- the hug
 			local u = sm(S(t, 31.9, 32.6))
 			E.place(kid, L(KX, 302.0, u), FY, L(KZ, 6.2, u), E.yawTo(KX, KZ, 303.3, 6.2))
@@ -302,7 +302,7 @@ function EP.update(E, t)
 		local s = L(2.6, 0.08, 1 - (1 - u) * (1 - u))
 		giant(s, L(MX, 297.5, u), L(MZ, 7.0, u), -90, 0)
 		E.place(kid, 300.8, FY, 6.0, E.yawTo(300.8, 6.0, 297.5, 7.0)); E.play(kid, "idle"); E.face(kid, "shocked")
-		E.place(mom, 303.0, FY, 4.8, E.yawTo(303.0, 4.8, 297.5, 7.0)); E.place(man, 303.6, FY, 7.6, E.yawTo(303.6, 7.6, 297.5, 7.0))
+		E.place(mom, 303.0, FY, 5.4, E.yawTo(303.0, 5.4, 297.5, 7.0)); E.place(man, 303.4, FY, 7.4, E.yawTo(303.4, 7.4, 297.5, 7.0))
 		E.play(mom, "idle"); E.play(man, "idle"); E.face(mom, "shocked"); E.face(man, "happy")
 	else -- we named him Pip
 		doorAt(math.rad(100))
@@ -336,14 +336,14 @@ EP.setup = function(E)
 		{18.45, 20.70, V(300.0, 5.4, 2.2), V(298.5, 5.0, 1.6), V(DX, 4.2, DZ), V(DX, 4.0, DZ), 52},
 		{20.70, 21.50, V(292.5, 4.8, -0.6), V(291.8, 4.9, -0.9), V(DX, 5.0, DZ), V(DX, 5.1, DZ), 50},
 		{21.50, 23.25, V(299.0, 6.8, -8.0), V(298.6, 6.9, -7.6), V(290.5, 4.6, DZ), V(291.5, 5.0, DZ), 56, false, -5},
-		{23.25, 24.10, V(303.5, 1.5, 1.5), V(303.2, 1.4, 1.8), V(293.5, 5.5, 7.5), V(293.5, 5.6, 7.5), 60},
-		{24.10, 26.20, V(295.5, 6.0, 1.8), V(296.0, 5.8, 2.1), V(303.3, 3.4, 6.2), V(303.3, 3.4, 6.2), 54},
+		{23.25, 24.10, V(305.6, 4.6, 6.0), V(305.3, 4.4, 6.0), V(295.5, 4.3, 6.5), V(295.5, 4.5, 6.5), 58},
+		{24.10, 26.20, V(297.5, 5.8, 0.5), V(297.9, 5.6, 0.9), V(303.2, 3.4, 6.4), V(303.2, 3.4, 6.4), 54},
 		{26.20, 28.55, V(301.0, 5.5, 12.8), V(300.4, 5.9, 12.6), V(294.0, 5.2, 6.5), V(294.0, 6.0, 6.5), 58},
 		{28.55, 29.85, V(299.0, 4.8, 3.3), V(299.3, 4.7, 3.5), E.H(mom, -0.2), E.H(mom, -0.2), 48, true},
 		{29.85, 31.90, V(305.8, 5.4, 6.4), V(305.6, 5.3, 6.5), V(299.2, 3.2, 7.8), V(299.2, 3.2, 7.8), 54},
-		{31.90, 34.80, V(300.5, 6.6, 12.6), V(300.8, 6.4, 12.4), V(303.0, 3.2, 6.2), V(303.0, 3.2, 6.2), 56},
+		{31.90, 34.80, V(306.3, 6.4, 1.2), V(306.0, 6.2, 1.6), V(302.8, 3.4, 6.4), V(302.8, 3.4, 6.4), 56},
 		{34.80, 37.60, V(301.5, 6.8, 12.5), V(299.8, 2.4, 10.2), V(294.5, 5.0, 6.5), V(297.5, 0.9, 7.0), 56},
-		{37.60, 39.10, V(301.5, 5.4, -4.2), V(301.5, 4.6, -2.0), V(301.5, 3.2, 3.6), V(301.5, 3.0, 3.6), 52},
+		{37.60, 39.10, V(301.5, 6.6, -0.4), V(301.5, 5.8, 0.6), V(301.5, 3.0, 3.6), V(301.5, 3.0, 3.6), 56},
 	}
 end
 
