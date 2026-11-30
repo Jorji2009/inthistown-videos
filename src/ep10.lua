@@ -253,6 +253,16 @@ EP.setup = function(E)
 		{27.15, 30.56, V(0.5, 6.0, 1.0), V(0.5, 7.0, -1.0), V(0.5, 4.0, 11), V(0.5, 5.0, 11), 62},
 		{30.56, 35.60, V(304, 9.0, -1.8), V(304, 7.6, -0.6), V(304, 1.2, 2.2), V(304, 1.2, 2.2), 52},
 	}
+	-- pull every camera back (user: shots were too close)
+	local K = 1.45
+	local function val(x) if type(x) == "function" then return x() end return x end
+	for i, sh in ipairs(EP.shots) do
+		if i == #EP.shots then break end
+		local cf, ct, lf, lt = sh[3], sh[4], sh[5], sh[6]
+		sh[3] = function() local l = val(lf); return l + (val(cf) - l) * K end
+		sh[4] = function() local l = val(lt); return l + (val(ct) - l) * K end
+		sh[8] = true
+	end
 end
 
 return EP
