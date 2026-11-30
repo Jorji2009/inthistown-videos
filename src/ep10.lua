@@ -48,7 +48,7 @@ local function buildUnder()
 	local old = workspace:FindFirstChild("Under"); if old then old:Destroy() end
 	local w = Instance.new("Model"); w.Name = "Under"; w.Parent = workspace
 	local fl = part(V(70, 2, 70), C(130, 100, 160), Enum.Material.Slate, nil, w); fl.CFrame = CFrame.new(U - V(0, 1, 0))
-	local ce = part(V(70, 2, 70), C(60, 30, 90), Enum.Material.Neon, nil, w); ce.CFrame = CFrame.new(U + V(0, 30, 0))
+	local ce = part(V(70, 2, 70), C(70, 45, 100), Enum.Material.Slate, nil, w); ce.CFrame = CFrame.new(U + V(0, 30, 0))
 	for _, o in ipairs({V(35, 15, 0), V(-35, 15, 0), V(0, 15, 35), V(0, 15, -35)}) do
 		local wl = part(V(o.X ~= 0 and 2 or 70, 32, o.Z ~= 0 and 2 or 70), C(120, 80, 170), Enum.Material.Slate, nil, w); wl.CFrame = CFrame.new(U + o)
 	end
@@ -83,7 +83,7 @@ local function buildUnder()
 	local wh = part(V(0.3, 4, 4), C(40, 40, 40), nil, Enum.PartType.Cylinder, w); wh.CFrame = CFrame.new(U + V(13, 2, 16)) * CFrame.Angles(0, math.rad(30), math.rad(10))
 	for i, o in ipairs({V(-8, 10, 6), V(8, 9, 6), V(0, 12, -4), V(0, 8, 14), V(-6, 6, -8), V(6, 6, -8)}) do
 		local lp = part(V(1, 1, 1), C(255, 220, 160), Enum.Material.Neon, Enum.PartType.Ball, w); lp.CFrame = CFrame.new(U + o)
-		local pl = Instance.new("PointLight"); pl.Range = 60; pl.Brightness = 5; pl.Color = (i % 2 == 0) and C(255, 190, 120) or C(200, 150, 255); pl.Parent = lp
+		local pl = Instance.new("PointLight"); pl.Range = 55; pl.Brightness = 3; pl.Color = (i % 2 == 0) and C(255, 190, 120) or C(200, 150, 255); pl.Parent = lp
 	end
 	-- the lonely floor kid's seat (a crate)
 	local cr = part(V(2.4, 1.6, 2.4), C(150, 100, 60), Enum.Material.WoodPlanks, nil, w); cr.CFrame = CFrame.new(U + V(2.5, 0.8, 4))
@@ -155,6 +155,10 @@ function EP.update(E, t)
 	for _, f in ipairs(P.fly) do hide(f) end
 	setTimer(V(0, -300, 0), 1, false)
 	if grade and gradeOrig then grade.Brightness = gradeOrig[3] end
+	local under = t >= 11.6 and t < 27.15
+	local bl = game.Lighting:FindFirstChild("Bloom"); if bl then bl.Enabled = not under end
+	local dof = game.Lighting:FindFirstChild("DepthOfField"); if dof then dof.Enabled = not under end
+	local atm = game.Lighting:FindFirstChild("Atmosphere"); if atm then atm.Density = under and 0 or (EP.atmD or atm.Density); EP.atmD = EP.atmD or atm.Density end
 
 	if t < 2.8 then -- cold open: half swallowed, 4... 5!
 		local depth = L(1.6, 3.4, sm(S(t, 1.5, 2.6)))
