@@ -47,10 +47,10 @@ end
 local function buildUnder()
 	local old = workspace:FindFirstChild("Under"); if old then old:Destroy() end
 	local w = Instance.new("Model"); w.Name = "Under"; w.Parent = workspace
-	local fl = part(V(70, 2, 70), C(70, 50, 90), Enum.Material.Slate, nil, w); fl.CFrame = CFrame.new(U - V(0, 1, 0))
-	local ce = part(V(70, 2, 70), C(30, 20, 40), Enum.Material.Slate, nil, w); ce.CFrame = CFrame.new(U + V(0, 30, 0))
+	local fl = part(V(70, 2, 70), C(130, 100, 160), Enum.Material.Slate, nil, w); fl.CFrame = CFrame.new(U - V(0, 1, 0))
+	local ce = part(V(70, 2, 70), C(60, 30, 90), Enum.Material.Neon, nil, w); ce.CFrame = CFrame.new(U + V(0, 30, 0))
 	for _, o in ipairs({V(35, 15, 0), V(-35, 15, 0), V(0, 15, 35), V(0, 15, -35)}) do
-		local wl = part(V(o.X ~= 0 and 2 or 70, 32, o.Z ~= 0 and 2 or 70), C(50, 35, 70), Enum.Material.Slate, nil, w); wl.CFrame = CFrame.new(U + o)
+		local wl = part(V(o.X ~= 0 and 2 or 70, 32, o.Z ~= 0 and 2 or 70), C(120, 80, 170), Enum.Material.Slate, nil, w); wl.CFrame = CFrame.new(U + o)
 	end
 	local hole = part(V(0.3, 7, 7), C(255, 200, 255), Enum.Material.Neon, Enum.PartType.Cylinder, w); hole.CFrame = CFrame.new(U + V(0, 29, 0)) * CFrame.Angles(0, 0, math.rad(90))
 	local rnd = Random.new(7)
@@ -81,9 +81,9 @@ local function buildUnder()
 	-- phones, a bike wheel, a lamp
 	for i = 1, 8 do local ph = part(V(0.6, 0.1, 1.1), C(30, 30, 40), nil, nil, w); ph.CFrame = CFrame.new(U + V(rnd:NextNumber(-12, 12), 0.1, rnd:NextNumber(-3, 6))) * CFrame.Angles(0, rnd:NextNumber(0, 6), 0) end
 	local wh = part(V(0.3, 4, 4), C(40, 40, 40), nil, Enum.PartType.Cylinder, w); wh.CFrame = CFrame.new(U + V(13, 2, 16)) * CFrame.Angles(0, math.rad(30), math.rad(10))
-	for i, o in ipairs({V(-8, 10, 6), V(8, 9, 6), V(0, 12, -4), V(0, 8, 14)}) do
+	for i, o in ipairs({V(-8, 10, 6), V(8, 9, 6), V(0, 12, -4), V(0, 8, 14), V(-6, 6, -8), V(6, 6, -8)}) do
 		local lp = part(V(1, 1, 1), C(255, 220, 160), Enum.Material.Neon, Enum.PartType.Ball, w); lp.CFrame = CFrame.new(U + o)
-		local pl = Instance.new("PointLight"); pl.Range = 32; pl.Brightness = 2.2; pl.Color = (i % 2 == 0) and C(255, 190, 120) or C(200, 150, 255); pl.Parent = lp
+		local pl = Instance.new("PointLight"); pl.Range = 60; pl.Brightness = 5; pl.Color = (i % 2 == 0) and C(255, 190, 120) or C(200, 150, 255); pl.Parent = lp
 	end
 	-- the lonely floor kid's seat (a crate)
 	local cr = part(V(2.4, 1.6, 2.4), C(150, 100, 60), Enum.Material.WoodPlanks, nil, w); cr.CFrame = CFrame.new(U + V(2.5, 0.8, 4))
@@ -112,7 +112,7 @@ function EP.setup(E)
 	P.phone = part(V(0.7, 0.12, 1.2), C(30, 30, 40))
 	local scr = part(V(0.6, 0.02, 1.0), C(80, 200, 255), Enum.Material.Neon, nil, P.phone); scr.Name = "Scr"
 	P.tAnchor = part(V(0.2, 0.2, 0.2), C(0, 0, 0)); P.tAnchor.Transparency = 1
-	P.timer = timer(P.tAnchor, 3.2)
+	P.timer = timer(P.tAnchor, 5.0)
 	P.toss = part(V(1.2, 1.2, 1.2), C(255, 80, 160), nil, Enum.PartType.Ball)
 	P.fly = {}
 	for i = 1, 14 do P.fly[i] = (i % 2 == 0) and key(workspace) or sock(Color3.fromHSV(i / 14, 0.6, 1), workspace) end
@@ -160,7 +160,7 @@ function EP.update(E, t)
 		local depth = L(1.6, 3.4, sm(S(t, 1.5, 2.6)))
 		E.place(kid, KX, KY - depth, KZ, 0); E.play(kid, "joy"); E.face(kid, "scared")
 		holeAt(V(KX, KY, KZ), 1)
-		setTimer(V(KX, KY + 4.6, KZ), t < 1.5 and 4 or 5, true)
+		setTimer(V(KX, KY + 3.9, KZ), t < 1.5 and 4 or 5, true)
 		if t >= 2.6 then grade.Brightness = 0.25 end
 	elseif t < 5.68 then -- a ball touches the floor... gone forever
 		E.place(kid, KX + 3, KY, KZ, -30); E.play(kid, "idle"); E.face(kid, "nervous")
