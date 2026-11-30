@@ -9,6 +9,7 @@ local popPart, popEm, dustEm, grade, gradeOrig, lamp, lampB
 local FY = 0.5 -- home floor top
 local DX, DZ = 285.5, -2 -- basement door (west wall)
 local GX, GY, GZ = -4, 0.8, 11.5 -- girl on the sidewalk
+local MX, MZ, KX, KZ = 291.5, 6.5, 299.2, 7.8
 local GRAY, PINK = C(170, 170, 184), C(255, 160, 182)
 
 local function far(c) c.HumanoidRootPart.CFrame = CFrame.new(0, -300, 0) end
@@ -99,7 +100,7 @@ local function buildProps()
 	local we = home.WallE
 	P.scr = {}
 	for i = 1, 9 do
-		local sc = part(V(0.06, 1.6 + (i % 3) * 0.5, 0.14), C(30, 20, 20), nil, nil, w)
+		local sc = part(V(0.08, 2.2 + (i % 3) * 0.6, 0.24), C(30, 20, 20), nil, nil, w)
 		P.scr[i] = {p = sc, cf = CFrame.new(314.44, 3.6 + (i % 4) * 0.9, 2.2 + i * 0.55) * CFrame.Angles(math.rad(25 + (i % 2) * 20), 0, 0)}
 	end
 	P.bulge = egg(V(1, 3, 2.6), we.Color, w); P.bulge.Material = we.Material
@@ -148,12 +149,12 @@ function EP.setup(E)
 	E.at(2.95, burst(V(GX + 1.0, GY + 0.5, GZ - 0.8), 50))
 	E.at(9.3, burst(V(300.5, FY + 6, 3.5), 40))
 	E.at(21.55, burst(V(DX + 2, FY + 2, DZ), 10, 50))
-	for i, tt in ipairs({34.95, 35.5, 36.05, 36.6, 37.0}) do E.at(tt, burst(V(294.5 + i * 0.3, FY + 3.5 - i * 0.5, DZ), 50, 6)) end
+	for i, tt in ipairs({34.95, 35.5, 36.05, 36.6, 37.0}) do E.at(tt, burst(V(294.5 + i * 0.6, FY + 4.5 - i * 0.8, 6.5 + i * 0.1), 50, 6)) end
 	E.at(37.7, burst(V(301.5, FY + 3.5, 3.6), 40))
 end
 
 EP.anims = {"idle", "wave", "laugh", "joy", "sad", "walk", "sit", "carry"}
-EP.clock = {{0, 14}, {12.85, 14}, {12.86, 0.5}, {20.7, 0.5}, {20.71, 14}, {40, 14}}
+EP.clock = {{0, 14}, {12.85, 14}, {12.86, 0.5}, {21.5, 0.5}, {21.51, 14}, {40, 14}}
 function EP.shake(t)
 	if t < 1.2 then return 0.4 * (1 - t / 1.2) + 0.08 end
 	if t >= 14.95 and t < 16.4 then return 0.06 end
@@ -185,7 +186,7 @@ function EP.update(E, t)
 	hide(P.giant)
 	showLabel(P.count, nil, false); showLabel(P.sec, nil, false); showLabel(P.pip, nil, false)
 	doorAt(0)
-	local night = t >= 12.86 and t < 20.7
+	local night = t >= 12.86 and t < 21.5
 	if grade and gradeOrig then
 		grade.Brightness = gradeOrig[3] + (night and -0.08 or 0)
 		grade.TintColor = night and C(170, 185, 255) or gradeOrig[2]
@@ -195,7 +196,7 @@ function EP.update(E, t)
 
 	if t < 1.95 then -- cold open: giant mouse bursts through the basement door
 		local u = sm(S(t, 0, 0.8))
-		giant(2.6, L(283.2, 286.4, u), DZ, -90, bob * 2)
+		giant(2.6, L(283.2, 287.5, u), DZ, -90, bob * 2)
 		local f = t + 0.25
 		P.door:PivotTo(CFrame.new(DX + 0.5 + f * 7, FY + 4 + f * 3 - f * f * 6, DZ + f * 1.5) * CFrame.Angles(f * 2.5, f * 4, f * 1.5))
 		for i, pl in ipairs(P.planks) do
@@ -203,7 +204,7 @@ function EP.update(E, t)
 			pl.CFrame = CFrame.new(DX + 0.8 + f * (5 + i), FY + 3 + (i % 4) + f * (4 + i % 3) - f * f * 9, DZ + math.sin(a) * (1.5 + f * 4)) * CFrame.Angles(f * (3 + i), f * 5, i)
 		end
 		local fall = sm(S(t, 0.3, 0.9))
-		E.place(kid, 295.5, FY, DZ + 1.4, 90); E.play(kid, "joy"); E.face(kid, "scared")
+		E.place(kid, 295.5, FY, DZ + 2.2, 90); E.play(kid, "joy"); E.face(kid, "scared")
 		local r = kid.HumanoidRootPart; r.CFrame = r.CFrame * CFrame.new(0, -fall * 1.0, fall * 0.6) * CFrame.Angles(math.rad(fall * 25), 0, 0)
 	elseif t < 5.68 then -- a secret cookie -> POP, a little mouse
 		E.place(girl, GX, GY, GZ, 0); E.play(girl, "idle"); E.face(girl, t < 2.95 and "smile" or (t < 3.84 and "shocked" or "blush"))
@@ -265,38 +266,43 @@ function EP.update(E, t)
 			P.eyes[i].Size = V(0.55, 0.55 * blink, 0.55); P.eyes[i].CFrame = CFrame.new(DX + 0.25, FY + 5.1, DZ + sx * 1.0)
 		end
 		E.place(kid, 291.5, FY, DZ - 1.6, E.yawTo(291.5, DZ - 1.6, DX, DZ)); E.play(kid, "idle"); E.face(kid, "scared")
-	elseif t < 24.1 then -- one mouse. the size of a horse.
+	elseif t < 23.25 then -- one mouse.
 		doorAt(math.rad(100))
 		local u = sm(S(t, 21.5, 22.1))
-		giant(2.6, L(281.5, 290.5, u), DZ, -90, bob * 1.5)
+		giant(2.6, L(281.5, 288.5, u), DZ, -90, bob * 1.5)
 		local back = sm(S(t, 21.6, 22.2))
-		E.place(kid, L(291.5, 296.5, back), FY, L(DZ - 1.6, 2.0, back), 90); E.play(kid, t < 22.6 and "joy" or "idle"); E.face(kid, t < 23.3 and "scared" or "shocked")
+		E.place(kid, L(291.5, 296.5, back), FY, L(DZ - 1.6, 2.0, back), 90); E.play(kid, "joy"); E.face(kid, "scared")
+	elseif t < 24.1 then -- the size of a horse
+		doorAt(math.rad(100))
+		giant(2.6, MX, MZ, -90, bob)
+		E.place(kid, 297.6, FY, 5.0, E.yawTo(297.6, 5.0, 294, 6.5)); E.play(kid, "idle"); E.face(kid, "shocked")
 	elseif t < 34.8 then -- the parents' giant secret
 		doorAt(math.rad(100))
-		giant(2.6, 290.5, DZ, -90, math.abs(math.sin(t * 2)) * 0.15)
-		local mx, mz = 300.5, 4.5
-		local hx, hz = 303, 5.2
+		giant(2.6, MX, MZ, -90, math.abs(math.sin(t * 2)) * 0.15)
+		local mx, mz = 303.0, 4.8
+		local hx, hz = 303.6, 7.6
 		if t >= 31.9 then -- the hug
-			E.place(kid, L(296.5, 301.6, sm(S(t, 31.9, 32.6))), FY, L(2.0, 3.6, sm(S(t, 31.9, 32.6))), E.yawTo(296.5, 2.0, 301.8, 4.9))
+			local u = sm(S(t, 31.9, 32.6))
+			E.place(kid, L(KX, 302.0, u), FY, L(KZ, 6.2, u), E.yawTo(KX, KZ, 303.3, 6.2))
 			E.play(kid, t < 32.6 and "walk" or "joy"); E.face(kid, t < 33.4 and "determined" or "happy")
-			E.place(mom, mx, FY, mz, E.yawTo(mx, mz, 301.6, 3.6)); E.place(man, hx, FY, hz, E.yawTo(hx, hz, 301.6, 3.6))
+			E.place(mom, mx, FY, mz, E.yawTo(mx, mz, 302.0, 6.2)); E.place(man, hx, FY, hz, E.yawTo(hx, hz, 302.0, 6.2))
 			E.play(mom, t < 33.2 and "sad" or "laugh"); E.play(man, t < 33.2 and "idle" or "laugh")
 			E.face(mom, t < 33.2 and "cry" or "laugh"); E.face(man, t < 33.2 and "shocked" or "laugh")
 		else
-			E.place(kid, 296.5, FY, 2.0, t < 29.85 and E.yawTo(296.5, 2.0, 291, DZ) or E.yawTo(296.5, 2.0, 301.8, 4.9))
+			E.place(kid, KX, FY, KZ, t < 29.85 and E.yawTo(KX, KZ, 294, MZ) or E.yawTo(KX, KZ, 303.3, 6.2))
 			E.play(kid, "idle"); E.face(kid, t < 29.85 and "sad" or "determined")
-			E.place(mom, mx, FY, mz, E.yawTo(mx, mz, 296.5, 2.0)); E.place(man, hx, FY, hz, E.yawTo(hx, hz, 296.5, 2.0))
+			E.place(mom, mx, FY, mz, E.yawTo(mx, mz, KX, KZ)); E.place(man, hx, FY, hz, E.yawTo(hx, hz, KX, KZ))
 			E.play(mom, t < 28.5 and "idle" or "sad"); E.play(man, t < 28.5 and "idle" or "sad")
 			E.face(mom, t < 28.5 and "nervous" or "cry"); E.face(man, t < 28.5 and "nervous" or "sad")
 		end
-		if t >= 25.8 and t < 28.5 then showLabel(P.sec, V(290.5 + 4, FY + 10.2 + math.max(0, 0.5 - (t - 25.8) * 2.5), DZ), true) end
+		if t >= 25.8 and t < 28.5 then showLabel(P.sec, V(MX + 3, FY + 9.6 + math.max(0, 0.5 - (t - 25.8) * 2.5), MZ), true) end
 	elseif t < 37.6 then -- shrinks to the size of a bean
 		doorAt(math.rad(100))
 		local u = S(t, 34.85, 37.0)
 		local s = L(2.6, 0.08, 1 - (1 - u) * (1 - u))
-		giant(s, L(290.5, 295.5, u), DZ, -90, 0)
-		E.place(kid, 300.2, FY, -0.6, E.yawTo(300.2, -0.6, 295.5, DZ)); E.play(kid, "idle"); E.face(kid, "shocked")
-		E.place(mom, 300.5, FY, 4.5, E.yawTo(300.5, 4.5, 295.5, DZ)); E.place(man, 303, FY, 5.2, E.yawTo(303, 5.2, 295.5, DZ))
+		giant(s, L(MX, 297.5, u), L(MZ, 7.0, u), -90, 0)
+		E.place(kid, 300.8, FY, 6.0, E.yawTo(300.8, 6.0, 297.5, 7.0)); E.play(kid, "idle"); E.face(kid, "shocked")
+		E.place(mom, 303.0, FY, 4.8, E.yawTo(303.0, 4.8, 297.5, 7.0)); E.place(man, 303.6, FY, 7.6, E.yawTo(303.6, 7.6, 297.5, 7.0))
 		E.play(mom, "idle"); E.play(man, "idle"); E.face(mom, "shocked"); E.face(man, "happy")
 	else -- we named him Pip
 		doorAt(math.rad(100))
@@ -315,28 +321,28 @@ local _setup = EP.setup
 EP.setup = function(E)
 	_setup(E)
 	EP.shots = {
-		{0.00, 1.00, V(301.5, 7.8, 0.4), V(300.8, 7.4, 0.2), V(289.5, 4.2, DZ), V(289.8, 4.4, DZ), 56, false, 6},
+		{0.00, 1.00, V(301.5, 9.2, -0.6), V(300.8, 8.8, -0.8), V(289.5, 4.6, DZ), V(289.8, 4.8, DZ), 58, false, 6},
 		{1.00, 1.95, V(296.5, 3.4, 4.5), V(296.0, 3.2, 4.0), V(289.0, 5.2, DZ), V(289.5, 5.4, DZ), 52, false, -4},
 		{1.95, 3.84, V(GX - 0.4, 3.8, GZ - 9.5), V(GX - 0.3, 3.4, GZ - 8.3), V(GX + 0.2, 2.6, GZ), V(GX + 0.2, 2.3, GZ), 50},
-		{3.84, 5.68, V(GX + 2.2, 1.8, GZ - 5.6), V(GX + 1.7, 1.6, GZ - 5.0), V(GX + 0.3, 1.4, GZ), V(GX + 0.2, 1.3, GZ), 50},
-		{5.68, 7.90, V(1.0, 8.0, 0.5), V(1.0, 6.6, 2.6), V(1.0, 3.2, 18.5), V(1.0, 3.0, 18.5), 56},
+		{3.84, 5.68, V(GX + 2.6, 2.8, GZ - 6.8), V(GX + 2.2, 2.6, GZ - 6.2), V(GX + 0.3, 1.9, GZ), V(GX + 0.3, 1.9, GZ), 50},
+		{5.68, 7.90, V(-2.2, 8.0, 0.5), V(-2.2, 6.6, 2.6), V(-1.6, 3.2, 18.5), V(-1.6, 3.0, 18.5), 56},
 		{7.90, 9.00, V(290.5, 1.6, 10.5), V(295.5, 1.8, 11.5), V(302, 1.2, -3), V(300.5, 2.2, 3.5), 54},
-		{9.00, 10.62, V(300.5, 5.6, 12.6), V(300.5, 5.2, 11.8), V(300.5, 3.6, 3.5), V(300.5, 3.8, 3.5), 54},
-		{10.62, 12.86, V(300.0, 5.6, -12.8), V(300.0, 5.2, -12.2), V(300.0, 3.4, -0.5), V(300.0, 3.4, -0.5), 54},
+		{9.00, 10.62, V(300.5, 6.6, 12.8), V(300.5, 6.2, 12.2), V(300.5, 3.9, 3.5), V(300.5, 4.1, 3.5), 64},
+		{10.62, 12.86, V(300.0, 6.6, -12.8), V(300.0, 6.3, -12.2), V(300.0, 3.9, -0.5), V(300.0, 3.9, -0.5), 56},
 		{12.86, 14.95, V(300.5, 7.0, 5.6), V(301.5, 6.6, 5.4), V(311.5, 3.8, 5.0), V(311.5, 3.8, 5.0), 54},
 		{14.95, 16.40, V(308.0, 5.4, 4.6), V(309.0, 5.2, 4.6), V(314.5, 5.0, 4.4), V(314.5, 5.0, 4.4), 54},
 		{16.40, 17.50, V(309.0, 10.0, 7.5), V(309.0, 9.0, 6.8), V(309.0, 3.4, 5.0), V(309.0, 3.4, 5.0), 52},
 		{17.50, 18.45, V(304.5, 6.0, 1.0), V(305.5, 5.8, 1.5), V(314.5, 4.8, 5.0), V(314.5, 4.8, 5.0), 56, false, 5},
-		{18.45, 20.70, V(298.5, 5.0, 1.5), V(296.5, 4.6, 0.8), V(DX, 4.2, DZ), V(DX, 4.0, DZ), 52},
+		{18.45, 20.70, V(300.0, 5.4, 2.2), V(298.5, 5.0, 1.6), V(DX, 4.2, DZ), V(DX, 4.0, DZ), 52},
 		{20.70, 21.50, V(292.5, 4.8, -0.6), V(291.8, 4.9, -0.9), V(DX, 5.0, DZ), V(DX, 5.1, DZ), 50},
-		{21.50, 23.25, V(299.0, 5.5, -8.0), V(298.6, 5.6, -7.6), V(290.5, 4.6, DZ), V(291.5, 5.0, DZ), 56, false, -5},
-		{23.25, 24.10, V(303.0, 6.5, 9.5), V(303.5, 7.0, 10.5), V(293.0, 4.0, DZ + 0.5), V(293.0, 4.0, DZ + 0.5), 56},
-		{24.10, 26.20, V(296.8, 5.2, -6.0), V(297.2, 5.0, -5.4), V(301.6, 3.2, 4.8), V(301.6, 3.2, 4.8), 52},
-		{26.20, 28.55, V(300.5, 7.2, -0.5), V(300.0, 7.4, -0.6), V(292.5, 5.8, DZ), V(292.5, 6.4, DZ), 56},
-		{28.55, 29.85, V(298.6, 4.8, 0.2), V(299.0, 4.7, 0.8), E.H(mom, -0.2), E.H(mom, -0.2), 46, true},
-		{29.85, 31.90, V(303.8, 5.0, 8.6), V(303.4, 4.9, 8.1), V(296.5, 3.0, 2.0), V(296.5, 3.0, 2.0), 50},
-		{31.90, 34.80, V(306.0, 6.8, 11.5), V(305.5, 6.6, 10.9), V(301.6, 3.0, 4.3), V(301.6, 3.0, 4.3), 52},
-		{34.80, 37.60, V(302.5, 6.8, 4.5), V(298.8, 2.4, 2.4), V(292.0, 5.0, DZ), V(295.5, 0.9, DZ), 54},
+		{21.50, 23.25, V(299.0, 6.8, -8.0), V(298.6, 6.9, -7.6), V(290.5, 4.6, DZ), V(291.5, 5.0, DZ), 56, false, -5},
+		{23.25, 24.10, V(303.5, 1.5, 1.5), V(303.2, 1.4, 1.8), V(293.5, 5.5, 7.5), V(293.5, 5.6, 7.5), 60},
+		{24.10, 26.20, V(295.5, 6.0, 1.8), V(296.0, 5.8, 2.1), V(303.3, 3.4, 6.2), V(303.3, 3.4, 6.2), 54},
+		{26.20, 28.55, V(301.0, 5.5, 12.8), V(300.4, 5.9, 12.6), V(294.0, 5.2, 6.5), V(294.0, 6.0, 6.5), 58},
+		{28.55, 29.85, V(299.0, 4.8, 3.3), V(299.3, 4.7, 3.5), E.H(mom, -0.2), E.H(mom, -0.2), 48, true},
+		{29.85, 31.90, V(305.8, 5.4, 6.4), V(305.6, 5.3, 6.5), V(299.2, 3.2, 7.8), V(299.2, 3.2, 7.8), 54},
+		{31.90, 34.80, V(300.5, 6.6, 12.6), V(300.8, 6.4, 12.4), V(303.0, 3.2, 6.2), V(303.0, 3.2, 6.2), 56},
+		{34.80, 37.60, V(301.5, 6.8, 12.5), V(299.8, 2.4, 10.2), V(294.5, 5.0, 6.5), V(297.5, 0.9, 7.0), 56},
 		{37.60, 39.10, V(301.5, 5.4, -4.2), V(301.5, 4.6, -2.0), V(301.5, 3.2, 3.6), V(301.5, 3.0, 3.6), 52},
 	}
 end
