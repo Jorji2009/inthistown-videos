@@ -120,7 +120,7 @@ function EP.update(E, t)
 		E.face(mom, t < 0.6 and "smile" or "laugh"); E.face(man, t < 0.6 and "smile" or "laugh")
 	elseif t < 8.4 then -- my whole family is blue: mom, dad, baby sister
 		E.place(mom, 300.3, FY, 5.0, 180); E.place(man, 302.4, FY, 3.6, 180); E.place(girl, 301.3, FY, 6.6, 180)
-		E.play(mom, t < 4.85 and "idle" or "wave"); E.play(man, (t >= 5.5 and t < 6.2) and "wave" or "idle"); E.play(girl, t >= 6.2 and "joy" or "idle")
+		E.play(mom, t < 4.85 and "idle" or "joy"); E.play(man, (t >= 5.5 and t < 6.2) and "wave" or "idle"); E.play(girl, t >= 6.2 and "joy" or "idle")
 		E.face(mom, "smile"); E.face(man, "happy"); E.face(girl, "laugh")
 	elseif t < 10.2 then -- I'm the only normal one
 		E.place(mom, 300.3, FY, 5.0, 180); E.place(man, 302.4, FY, 3.6, 180); E.place(girl, 301.3, FY, 6.6, 180)
@@ -168,7 +168,7 @@ EP.setup = function(E)
 		{25.50, 27.60, V(300.6, 5.6, -8.0), V(300.6, 5.4, -7.4), E.H(kid, -0.6), E.H(kid, -0.6), 52, true},
 		{27.60, 30.90, V(300.0, 7.8, 6.5), V(300.0, 7.5, 5.5), V(300.0, 4.2, -7.4), V(300.0, 4.2, -7.4), 52},
 		{30.90, 32.75, V(300.0, 5.4, -3.2), V(300.0, 5.3, -3.6), V(300.0, 4.3, -7.4), V(300.0, 4.3, -7.4), 50},
-		{32.75, 34.50, V(300.0, 8.2, 4.5), V(300.0, 8.8, 6.5), V(300.0, 4.0, -6.0), V(300.0, 4.0, -6.0), 56},
+		{32.75, 34.50, V(300.0, 7.4, 5.0), V(300.0, 7.8, 6.5), V(300.0, 4.2, -7.4), V(300.0, 4.2, -7.4), 54},
 	}
 end
 
