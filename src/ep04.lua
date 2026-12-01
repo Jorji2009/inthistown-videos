@@ -32,7 +32,6 @@ local function buildProps(w)
 	local nb = Instance.new("Model"); nb.Name = "Notebook"; nb.Parent = w; P.nb = nb
 	local book = part(V(2.3, 3.0, 0.08), C(255, 252, 240), nil, nil, nb); book.CFrame = CFrame.new(300.6, 5.15, -4.0) * CFrame.Angles(-0.22, 0, 0)
 	local cover = part(V(2.5, 3.2, 0.06), C(60, 90, 170), nil, nil, nb); cover.CFrame = book.CFrame * CFrame.new(0, 0, -0.08)
-	part(V(0.12, 2.2, 0.6), C(90, 60, 40), nil, nil, nb).CFrame = CFrame.new(300.6, 4.6, -4.5) * CFrame.Angles(0.4, 0, 0)
 	local sg = Instance.new("SurfaceGui"); sg.Face = Enum.NormalId.Back; sg.CanvasSize = Vector2.new(460, 600); sg.LightInfluence = 0.15; sg.Parent = book
 	local title = Instance.new("TextLabel"); title.Size = UDim2.fromOffset(420, 90); title.Position = UDim2.fromOffset(20, 20); title.BackgroundTransparency = 1
 	title.TextScaled = true; title.Font = Enum.Font.PatrickHand; title.TextColor3 = C(30, 40, 90); title.Text = "my lies"; title.Parent = sg
@@ -43,7 +42,7 @@ local function buildProps(w)
 	for i, tx in ipairs(texts) do
 		local blot = Instance.new("Frame"); blot.Size = UDim2.fromOffset(150, 120); blot.Position = UDim2.fromOffset(155, 140); blot.BackgroundColor3 = BLUE
 		Instance.new("UICorner", blot).CornerRadius = UDim.new(0.5, 0); blot.Parent = sg
-		local l = Instance.new("TextLabel"); l.Size = UDim2.fromOffset(420, 300); l.Position = UDim2.fromOffset(20, 280); l.BackgroundTransparency = 1
+		local l = Instance.new("TextLabel"); l.Size = UDim2.fromOffset(330, 300); l.Position = UDim2.fromOffset(65, 280); l.BackgroundTransparency = 1
 		l.TextScaled = true; l.TextWrapped = true; l.Font = Enum.Font.PatrickHand; l.TextColor3 = C(30, 40, 90); l.Text = tx; l.Parent = sg
 		P.lines[i] = {blot = blot, lab = l}
 	end
@@ -163,9 +162,9 @@ EP.setup = function(E)
 		{10.20, 13.50, V(-10.0, 4.2, 6.0), V(-10.6, 4.0, 6.6), V(-15.5, 2.6, 13.0), V(-15.5, 2.6, 13.0), 56},
 		{13.50, 15.60, V(304.6, 5.8, -10.6), V(304.3, 5.6, -10.0), V(300.6, 3.6, -1.0), V(300.6, 3.8, -1.0), 54},
 		{15.60, 19.00, V(300.6, 6.4, 2.0), V(300.6, 5.6, 0.2), V(300.6, 5.0, -4.0), V(300.6, 5.0, -4.0), 52},
-		{19.00, 21.30, V(300.6, 5.3, -0.6), V(300.6, 5.3, -0.9), V(300.6, 5.0, -4.0), V(300.6, 5.0, -4.0), 50},
-		{21.30, 22.90, V(300.9, 5.4, -0.8), V(300.8, 5.3, -1.0), V(300.6, 5.0, -4.0), V(300.6, 5.0, -4.0), 50},
-		{22.90, 25.50, V(300.3, 5.3, -0.5), V(300.5, 5.2, -1.0), V(300.6, 5.0, -4.0), V(300.6, 4.9, -4.0), 50},
+		{19.00, 21.30, V(300.6, 5.4, 1.4), V(300.6, 5.4, 1.0), V(300.6, 5.0, -4.0), V(300.6, 5.0, -4.0), 50},
+		{21.30, 22.90, V(301.0, 5.5, 1.2), V(300.9, 5.4, 0.9), V(300.6, 5.0, -4.0), V(300.6, 5.0, -4.0), 50},
+		{22.90, 25.50, V(300.3, 5.4, 1.5), V(300.5, 5.3, 0.9), V(300.6, 5.0, -4.0), V(300.6, 4.9, -4.0), 50},
 		{25.50, 27.60, V(300.6, 5.6, -8.0), V(300.6, 5.4, -7.4), E.H(kid, -0.6), E.H(kid, -0.6), 52, true},
 		{27.60, 30.90, V(300.0, 6.6, -12.6), V(300.0, 6.2, -11.8), V(300.0, 3.9, 0.0), V(300.0, 3.9, 0.3), 54},
 		{30.90, 32.75, V(300.0, 5.6, -8.0), V(300.0, 5.4, -7.0), V(300.0, 4.0, 1.0), V(300.0, 4.0, 1.0), 50},
