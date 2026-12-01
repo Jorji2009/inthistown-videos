@@ -96,7 +96,7 @@ end
 local function dinner(E, t, kidBlue, mood)
 	E.place(mom, 298, 2.4, -0.9, 0, -0.35); E.play(mom, "sit")
 	E.place(man, 302, 2.4, -0.9, 0, -0.35); E.play(man, "sit")
-	E.place(kid, 300, FY, 1.2, 0); E.play(kid, mood == "joy" and "joy" or "idle")
+	E.place(kid, 300, FY, -7.4, 180); E.play(kid, mood == "joy" and "joy" or "idle")
 	E.skin(kid, kidBlue and BLUE or skin0)
 end
 
@@ -105,7 +105,7 @@ function EP.update(E, t)
 	E.scale(kid, 0.88); E.scale(mom, 1.0); E.scale(man, 1.05); E.scale(girl, 0.5); E.scale(buddy, 0.82)
 	E.skin(girl, LBLUE); E.skin(kid, skin0)
 	hide(P.lunch); hide(P.held)
-	P.nb:PivotTo((t >= 13.5 and t < 27.6) and P.nbHome or CFrame.new(0, -300, 0))
+	P.nb:PivotTo((t >= 13.5 and t < 25.5) and P.nbHome or CFrame.new(0, -300, 0))
 	for i, ln in ipairs(P.lines) do
 		local tl = ({18.9, 21.3, 22.9})[i]
 		local on = t >= tl and t < (({21.3, 22.9, 99})[i])
@@ -119,13 +119,13 @@ function EP.update(E, t)
 		E.face(kid, t < 0.6 and "nervous" or (t < 1.3 and "shocked" or "laugh"))
 		E.face(mom, t < 0.6 and "smile" or "laugh"); E.face(man, t < 0.6 and "smile" or "laugh")
 	elseif t < 8.4 then -- my whole family is blue: mom, dad, baby sister
-		E.place(mom, 300.5, FY, 4.5, 180); E.place(man, 302.5, FY, 5.6, 180); E.place(girl, 301.3, FY, 3.0, 180)
+		E.place(mom, 300.3, FY, 5.0, 180); E.place(man, 302.4, FY, 3.6, 180); E.place(girl, 301.3, FY, 6.6, 180)
 		E.play(mom, t < 4.85 and "idle" or "wave"); E.play(man, (t >= 5.5 and t < 6.2) and "wave" or "idle"); E.play(girl, t >= 6.2 and "joy" or "idle")
 		E.face(mom, "smile"); E.face(man, "happy"); E.face(girl, "laugh")
 	elseif t < 10.2 then -- I'm the only normal one
-		E.place(mom, 300.5, FY, 4.5, 180); E.place(man, 302.5, FY, 5.6, 180); E.place(girl, 301.3, FY, 3.0, 180)
+		E.place(mom, 300.3, FY, 5.0, 180); E.place(man, 302.4, FY, 3.6, 180); E.place(girl, 301.3, FY, 6.6, 180)
 		E.play(mom, "idle"); E.play(man, "idle"); E.play(girl, "idle"); E.face(mom, "smile"); E.face(man, "smile"); E.face(girl, "smile")
-		E.place(kid, 299.6, FY, 7.4, 180); E.play(kid, "idle"); E.face(kid, "angry")
+		E.place(kid, 299.4, FY, 8.8, 180); E.play(kid, "idle"); E.face(kid, "angry")
 	elseif t < 13.5 then -- I ate lunch alone
 		E.place(kid, -14, 2.4, 13.1, 0, -0.35); E.play(kid, "sit"); E.face(kid, "sad")
 		local hp = kid.RightHand.Position; P.lunch.CFrame = CFrame.new(-13.0, 2.75, 13.1)
@@ -153,12 +153,12 @@ local _setup = EP.setup
 EP.setup = function(E)
 	_setup(E)
 	EP.shots = {
-		{0.00, 2.30, V(300.0, 6.2, -12.2), V(300.0, 5.6, -10.6), V(300.0, 4.0, 0.6), V(300.0, 4.0, 0.8), 52},
+		{0.00, 2.30, V(300.0, 7.6, 6.0), V(300.0, 7.2, 5.0), V(300.0, 4.2, -7.4), V(300.0, 4.2, -7.4), 50},
 		{2.30, 4.85, V(301.4, 6.4, 13.0), V(301.4, 6.0, 12.4), V(301.4, 3.4, 4.4), V(301.4, 3.4, 4.4), 58},
-		{4.85, 5.50, V(300.5, 5.4, 9.6), V(300.5, 5.3, 9.3), E.H(mom, -0.4), E.H(mom, -0.4), 52, true},
-		{5.50, 6.20, V(302.5, 5.6, 10.6), V(302.5, 5.5, 10.3), E.H(man, -0.4), E.H(man, -0.4), 52, true},
-		{6.20, 8.40, V(301.3, 2.8, 7.4), V(301.3, 2.6, 7.0), V(301.3, 1.7, 3.0), V(301.3, 1.7, 3.0), 50},
-		{8.40, 10.20, V(299.8, 5.4, 13.0), V(299.8, 5.0, 12.4), V(300.4, 3.4, 5.5), V(300.2, 3.2, 6.0), 56},
+		{4.85, 5.50, V(300.3, 5.4, 10.0), V(300.3, 5.3, 9.7), E.H(mom, -0.4), E.H(mom, -0.4), 52, true},
+		{5.50, 6.20, V(302.4, 5.8, 10.6), V(302.4, 5.7, 10.3), E.H(man, -0.4), E.H(man, -0.4), 52, true},
+		{6.20, 8.40, V(301.3, 2.8, 11.0), V(301.3, 2.6, 10.4), V(301.3, 1.7, 6.6), V(301.3, 1.7, 6.6), 50},
+		{8.40, 10.20, V(299.6, 5.4, 13.2), V(299.6, 5.0, 12.8), V(300.0, 3.4, 6.5), V(299.8, 3.2, 7.0), 56},
 		{10.20, 13.50, V(-10.0, 4.2, 6.0), V(-10.6, 4.0, 6.6), V(-15.5, 2.6, 13.0), V(-15.5, 2.6, 13.0), 56},
 		{13.50, 15.60, V(304.6, 5.8, -10.6), V(304.3, 5.6, -10.0), V(300.6, 3.6, -1.0), V(300.6, 3.8, -1.0), 54},
 		{15.60, 19.00, V(300.6, 6.4, 2.0), V(300.6, 5.6, 0.2), V(300.6, 5.0, -4.0), V(300.6, 5.0, -4.0), 52},
@@ -166,9 +166,9 @@ EP.setup = function(E)
 		{21.30, 22.90, V(301.0, 5.5, 1.2), V(300.9, 5.4, 0.9), V(300.6, 5.0, -4.0), V(300.6, 5.0, -4.0), 50},
 		{22.90, 25.50, V(300.3, 5.4, 1.5), V(300.5, 5.3, 0.9), V(300.6, 5.0, -4.0), V(300.6, 4.9, -4.0), 50},
 		{25.50, 27.60, V(300.6, 5.6, -8.0), V(300.6, 5.4, -7.4), E.H(kid, -0.6), E.H(kid, -0.6), 52, true},
-		{27.60, 30.90, V(300.0, 6.6, -12.6), V(300.0, 6.2, -11.8), V(300.0, 3.9, 0.0), V(300.0, 3.9, 0.3), 54},
-		{30.90, 32.75, V(300.0, 5.6, -8.0), V(300.0, 5.4, -7.0), V(300.0, 4.0, 1.0), V(300.0, 4.0, 1.0), 50},
-		{32.75, 34.50, V(300.0, 6.4, -12.4), V(300.0, 6.8, -12.8), V(300.0, 3.8, 0.0), V(300.0, 3.8, 0.0), 56},
+		{27.60, 30.90, V(300.0, 7.8, 6.5), V(300.0, 7.5, 5.5), V(300.0, 4.2, -7.4), V(300.0, 4.2, -7.4), 52},
+		{30.90, 32.75, V(300.0, 5.4, -3.2), V(300.0, 5.3, -3.6), V(300.0, 4.3, -7.4), V(300.0, 4.3, -7.4), 50},
+		{32.75, 34.50, V(300.0, 8.2, 4.5), V(300.0, 8.8, 6.5), V(300.0, 4.0, -6.0), V(300.0, 4.0, -6.0), 56},
 	}
 end
 
