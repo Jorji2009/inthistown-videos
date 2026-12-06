@@ -180,7 +180,7 @@ EP.setup = function(E)
 	end
 	local function mid() return V(MX, (2.2 + mom.ClassicHead.Position.Y) / 2 + 0.6, MZ) end
 	EP.shots = {
-		{0.00, 1.95, V(MX + 24, 4, -2), V(MX + 23, 4.5, -1.6), V(MX, 25, MZ), V(MX, 28, MZ), 74, false, 4},
+		{0.00, 1.95, V(MX + 8, 45, MZ - 8), V(MX + 6.5, 46.5, MZ - 6.5), V(MX, 50, MZ), V(MX, 51.5, MZ), 70, false, 4},
 		{1.95, 4.10, V(-15.0, 4.4, 1.8), V(-15.2, 4.6, 2.4), V(-16, 4.8, 11.6), V(-16, 6.2, 11.6), 58},
 		{4.10, 6.20, V(MX + 1.2, 4.0, KZ - 4.6), V(MX + 1.0, 3.9, KZ - 4.0), V(MX, 3.4, MZ), V(MX, 3.5, MZ), 50},
 		{6.20, 7.52, back(), back(), mid, mid, 56, true},
