@@ -6,8 +6,8 @@ local kid, mom, man, girl
 local P = {}
 local popPart, popEm, cloudEm
 local SY, RY = 0.8, 0.5
-local MX, MZ = 0.8, 11.8 -- mom on the sidewalk
-local KX, KZ = 0.8, 7.6   -- kid on the road facing her
+local MX, MZ = -5.5, 11.8 -- mom on the sidewalk
+local KX, KZ = -5.5, 7.6   -- kid on the road facing her
 
 local function far(c) c.HumanoidRootPart.CFrame = CFrame.new(0, -300, 0) end
 local function L(a, b, u) return a + (b - a) * math.clamp(u, 0, 1) end
@@ -82,6 +82,8 @@ function EP.setup(E)
 		cl.Position = V(rnd:NextNumber(-60, 60), rnd:NextNumber(40, 45), rnd:NextNumber(-40, 60))
 	end
 	P.plane = buildPlane(w)
+	P.post = {}
+	for _, p in ipairs(workspace.Town.Props:GetChildren()) do if p:IsA("BasePart") and p.Position.X > -24 and p.Position.X < 4 and math.abs(p.Position.Z - 12.8) < 0.4 then table.insert(P.post, {p = p, cf = p.CFrame}); p.CFrame = p.CFrame + V(0, -300, 0) end end
 	P.candy = part(V(0.5, 0.5, 0.5), C(255, 80, 160), Enum.Material.Neon, Enum.PartType.Ball, w)
 	P.noA = anchorPart(); P.no = label(P.noA, "NO", C(255, 60, 60), 5)
 	P.yesA = anchorPart(); P.yes = label(P.yesA, "YES 💚", C(80, 230, 110), 7)
@@ -120,7 +122,7 @@ function EP.update(E, t)
 	show(P.no, nil, false); show(P.yes, nil, false); show(P.ask, nil, false)
 	local nm = momNeck(t)
 	if t >= 1.95 and t < 4.1 then -- rule demo: a neighbour says NO
-		E.place(man, -8, SY, 11.6, E.yawTo(-8, 11.6, -8, 8.4)); E.place(girl, -8, RY, 8.4, E.yawTo(-8, 8.4, -8, 11.6))
+		E.place(man, -16, SY, 11.6, 0); E.place(girl, -16, RY, 8.4, 180)
 		E.play(man, "idle"); E.play(girl, "idle"); E.face(man, t < 2.7 and "neutral" or "shocked"); E.face(girl, "smile")
 		setNeck(man, t < 2.7 and 0 or L(0, 4, pop(S(t, 2.7, 2.95))))
 		if t > 2.0 then show(P.no, man.ClassicHead.Position + V(0, 2.2, 0), true) end
@@ -169,13 +171,21 @@ local _setup = EP.setup
 EP.setup = function(E)
 	_setup(E)
 	local function momHead(dy) return function() return mom.ClassicHead.Position + V(0, dy or 0, 0) end end
+	local function back(t0)
+		return function()
+			local hy = mom.ClassicHead.Position.Y
+			local d = math.clamp(hy * 0.75, 8, 19)
+			return V(MX + 1.3, 2.4 + hy * 0.12, MZ - d)
+		end
+	end
+	local function mid() return V(MX, (2.2 + mom.ClassicHead.Position.Y) / 2 + 0.6, MZ) end
 	EP.shots = {
-		{0.00, 1.95, V(MX + 3, 5, -42), V(MX + 3, 7, -40), V(MX, 28, MZ), V(MX, 31, MZ), 72, false, 4},
-		{1.95, 4.10, V(2.5, 3.6, 10.0), V(2.0, 3.8, 10.0), V(-8, 3.4, 10.0), V(-8, 4.6, 10.0), 52},
-		{4.10, 6.20, V(MX + 0.6, 4.2, 1.2), V(MX + 0.6, 4.0, 2.0), V(MX, 3.4, MZ), V(MX, 3.4, MZ), 50},
-		{6.20, 7.52, V(MX + 11, 3.4, 9.6), V(MX + 11, 3.6, 9.6), V(MX, 3.0, 9.8), momHead(-1), 56},
-		{7.52, 9.12, V(MX + 13, 4.0, 9.6), V(MX + 14, 6.5, 9.6), momHead(-3), momHead(-3), 60},
-		{9.12, 10.85, V(MX + 16, 5.0, 9.6), V(MX + 20, 9, 9.6), momHead(-6), momHead(-10), 66, true, -6},
+		{0.00, 1.95, V(MX + 40, 6, -4), V(MX + 39, 6.5, -3.6), V(MX, 24, MZ), V(MX, 27, MZ), 70, false, 4},
+		{1.95, 4.10, V(-15.0, 4.4, 1.8), V(-15.2, 4.6, 2.4), V(-16, 4.8, 11.6), V(-16, 6.2, 11.6), 58},
+		{4.10, 6.20, V(MX + 1.2, 4.0, KZ - 4.6), V(MX + 1.0, 3.9, KZ - 4.0), V(MX, 3.4, MZ), V(MX, 3.5, MZ), 50},
+		{6.20, 7.52, back(), back(), mid, mid, 56, true},
+		{7.52, 9.12, back(), back(), mid, mid, 58, true, 3},
+		{9.12, 10.85, back(), back(), mid, momHead(-2), 64, true, -6},
 		{10.85, 13.30, V(MX + 14, 53, MZ - 10), V(MX + 11, 52, MZ - 8), momHead(0), momHead(0), 56, true},
 		{13.30, 15.60, V(MX + 0.4, 1.4, KZ - 3.2), V(MX + 0.4, 1.3, KZ - 3.6), V(MX, 18, MZ), V(MX, 30, MZ), 70},
 		{15.60, 18.20, V(MX + 0.6, 4.4, KZ + 3.2), V(MX + 0.5, 4.3, KZ + 2.8), V(KX, 3.1, KZ), V(KX, 3.1, KZ), 50},
