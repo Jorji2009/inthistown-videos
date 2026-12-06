@@ -191,7 +191,7 @@ EP.setup = function(E)
 		{15.60, 18.20, V(MX + 2.2, 5.0, KZ + 3.8), V(MX + 2.0, 4.9, KZ + 3.4), V(KX, 3.9, KZ), V(KX, 3.9, KZ), 55},
 		{18.20, 19.60, function() return mom.ClassicHead.Position + V(5, 0.6, -5) end, function() return mom.ClassicHead.Position + V(4, 0.5, -4) end, momHead(0.3), momHead(0.3), 50, true},
 		{19.60, 21.90, function() return mom.ClassicHead.Position + V(7, 1, -7) end, function() return mom.ClassicHead.Position + V(7, 1.5, -7) end, momHead(-1), momHead(-1), 60, true},
-		{21.90, 25.00, V(MX + 4.6, 4.5, MZ - 1.4), V(MX + 4.2, 4.4, MZ - 1.4), V(MX, 3.8, MZ - 1.3), V(MX, 3.8, MZ - 1.3), 48},
+		{21.90, 25.00, V(MX + 8.5, 5.2, MZ - 1.0), V(MX + 7.5, 5.0, MZ - 1.0), V(MX, 3.4, MZ - 1.3), V(MX, 3.4, MZ - 1.3), 58},
 	}
 end
 
