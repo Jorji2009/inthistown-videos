@@ -1,5 +1,5 @@
 -- EP12: In this town, every time you say no, your neck gets longer. 23.2 s
-local EP = {duration = 23.2, fadeIn = 0.03}
+local EP = {duration = 25.0, fadeIn = 0.03}
 local C = Color3.fromRGB
 local V = Vector3.new
 local kid, mom, man, girl
@@ -151,7 +151,7 @@ function EP.update(E, t)
 	elseif t < 13.3 then -- above the clouds
 		E.face(mom, (t % 2.2 < 0.15) and "sleepy" or "smile")
 		local u = S(t, 10.85, 13.3)
-		P.plane:PivotTo(CFrame.new(L(30, -30, u), mh.Y + 2.5, MZ + 6))
+		P.plane:PivotTo(CFrame.new(mh.X + L(30, -30, u), mh.Y + 2.5, mh.Z + 7))
 	elseif t < 18.2 then -- the question
 		E.face(kid, t < 15.6 and "neutral" or "sad"); E.face(mom, "neutral")
 	elseif t < 19.6 then -- yes
@@ -175,23 +175,23 @@ EP.setup = function(E)
 		return function()
 			local hy = mom.ClassicHead.Position.Y
 			local d = math.clamp(hy * 0.75, 8, 19)
-			return V(MX + 1.3, 2.4 + hy * 0.12, MZ - d)
+			return V(MX + 2.4, 3.6 + hy * 0.12, MZ - d)
 		end
 	end
 	local function mid() return V(MX, (2.2 + mom.ClassicHead.Position.Y) / 2 + 0.6, MZ) end
 	EP.shots = {
-		{0.00, 1.95, V(MX + 40, 6, -4), V(MX + 39, 6.5, -3.6), V(MX, 24, MZ), V(MX, 27, MZ), 70, false, 4},
+		{0.00, 1.95, V(MX + 24, 4, -2), V(MX + 23, 4.5, -1.6), V(MX, 25, MZ), V(MX, 28, MZ), 74, false, 4},
 		{1.95, 4.10, V(-15.0, 4.4, 1.8), V(-15.2, 4.6, 2.4), V(-16, 4.8, 11.6), V(-16, 6.2, 11.6), 58},
 		{4.10, 6.20, V(MX + 1.2, 4.0, KZ - 4.6), V(MX + 1.0, 3.9, KZ - 4.0), V(MX, 3.4, MZ), V(MX, 3.5, MZ), 50},
 		{6.20, 7.52, back(), back(), mid, mid, 56, true},
 		{7.52, 9.12, back(), back(), mid, mid, 58, true, 3},
 		{9.12, 10.85, back(), back(), mid, momHead(-2), 64, true, -6},
-		{10.85, 13.30, V(MX + 14, 53, MZ - 10), V(MX + 11, 52, MZ - 8), momHead(0), momHead(0), 56, true},
+		{10.85, 13.30, function() return mom.ClassicHead.Position + V(7, 1.2, -7) end, function() return mom.ClassicHead.Position + V(5.5, 0.9, -5.5) end, momHead(0), momHead(0), 52, true},
 		{13.30, 15.60, V(MX + 0.4, 1.4, KZ - 3.2), V(MX + 0.4, 1.3, KZ - 3.6), V(MX, 18, MZ), V(MX, 30, MZ), 70},
-		{15.60, 18.20, V(MX + 0.6, 4.4, KZ + 3.2), V(MX + 0.5, 4.3, KZ + 2.8), V(KX, 3.1, KZ), V(KX, 3.1, KZ), 50},
-		{18.20, 19.60, V(MX + 6, 50, MZ - 7), V(MX + 5, 49.5, MZ - 6), momHead(0.5), momHead(0.5), 54, true},
+		{15.60, 18.20, V(MX + 2.2, 5.0, KZ + 3.8), V(MX + 2.0, 4.9, KZ + 3.4), V(KX, 3.9, KZ), V(KX, 3.9, KZ), 55},
+		{18.20, 19.60, function() return mom.ClassicHead.Position + V(5, 0.6, -5) end, function() return mom.ClassicHead.Position + V(4, 0.5, -4) end, momHead(0.3), momHead(0.3), 50, true},
 		{19.60, 21.90, function() return mom.ClassicHead.Position + V(7, 1, -7) end, function() return mom.ClassicHead.Position + V(7, 1.5, -7) end, momHead(-1), momHead(-1), 60, true},
-		{21.90, 23.20, V(MX + 5.5, 4.6, KZ - 2.5), V(MX + 5, 4.4, KZ - 2), V(MX, 3.0, MZ - 1.6), V(MX, 3.0, MZ - 1.6), 54},
+		{21.90, 25.00, V(MX + 4.6, 4.5, MZ - 1.4), V(MX + 4.2, 4.4, MZ - 1.4), V(MX, 3.8, MZ - 1.3), V(MX, 3.8, MZ - 1.3), 48},
 	}
 end
 
