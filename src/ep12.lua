@@ -141,7 +141,7 @@ function EP.update(E, t)
 		E.place(man, -16, SY, 11.6, 0); E.place(girl, -16, RY, 8.4, 180)
 		E.play(man, "idle"); E.play(girl, "idle"); E.face(man, t < 2.7 and "neutral" or "shocked"); E.face(girl, "smile")
 		setNeck(man, t < 2.7 and 0 or L(0, 4, pop(S(t, 2.7, 2.95))))
-		if t > 2.0 then show(P.no, man.ClassicHead.Position + V(0, 2.2, 0), true) end
+		if t > 2.0 then show(P.no, man.ClassicHead.Position + V(0, 1.5, 0), true) end
 		setNeck(mom, 0)
 		return
 	end
@@ -172,7 +172,7 @@ function EP.update(E, t)
 		E.face(kid, t < 15.6 and "neutral" or "sad"); E.face(mom, "neutral")
 	elseif t < 19.6 then -- yes
 		E.face(mom, "happy"); E.face(kid, "sad")
-		show(P.yes, mh + V(0, 2.8, 0), true)
+		show(P.yes, mh + V(0, 1.9, 0), true)
 	else -- the neck comes down for a hug
 		E.face(mom, "happy"); E.face(kid, t < 21.2 and "shocked" or "happy")
 		if t > 21.2 then
@@ -197,7 +197,7 @@ EP.setup = function(E)
 	local function mid() return V(MX, (2.2 + mom.ClassicHead.Position.Y) / 2 + 0.6, MZ) end
 	EP.shots = {
 		{0.00, 1.95, V(MX + 8, 45, MZ - 8), V(MX + 6.5, 46.5, MZ - 6.5), V(MX, 50, MZ), V(MX, 51.5, MZ), 70, false, 4},
-		{1.95, 4.10, V(-15.0, 4.4, 1.8), V(-15.2, 4.6, 2.4), V(-16, 4.8, 11.6), V(-16, 6.2, 11.6), 58},
+		{1.95, 4.10, V(-15.0, 4.4, 1.8), V(-15.2, 4.6, 2.4), V(-16, 4.8, 11.6), V(-16, 7.0, 11.6), 60},
 		{4.10, 6.20, V(MX + 1.2, 4.0, KZ - 4.6), V(MX + 1.0, 3.9, KZ - 4.0), V(MX, 3.4, MZ), V(MX, 3.5, MZ), 50},
 		{6.20, 7.52, back(), back(), mid, mid, 56, true},
 		{7.52, 9.12, back(), back(), mid, mid, 58, true, 3},
