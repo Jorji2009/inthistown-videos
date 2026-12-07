@@ -92,7 +92,7 @@ function EP.setup(E)
 	local w = Instance.new("Model"); w.Name = "Ep16"; w.Parent = workspace
 	-- big heads, made at the episode scale with the rig upright
 	E.scale(man, 1.0); E.scale(girl, 0.85)
-	E.place(man, DX, RY, DZ, 180); E.place(girl, GX, SY, GZ, 180)
+	E.place(man, DX, RY, DZ, 0); E.place(girl, GX, SY, GZ, 0)
 	task.wait(0.1)
 	makeBig(man, w); makeBig(girl, w)
 	-- tears
@@ -183,7 +183,7 @@ function EP.update(E, t)
 		return
 	end
 	if t < 3.76 then -- the rule: the girl lies, her head pops
-		E.place(girl, GX, SY, GZ, 180); E.play(girl, "idle")
+		E.place(girl, GX, SY, GZ, 0); E.play(girl, "idle")
 		local gk = t < 2.92 and 1 or L(1, 1.9, back(S(t, 2.92, 3.25)))
 		setBig(girl, gk); face(E, girl, t < 2.92 and "smile" or "shocked")
 		if t > 1.68 and t < 2.92 then show(P.say, headTop(girl), true, "\"I did my homework!\"") end
@@ -191,7 +191,7 @@ function EP.update(E, t)
 		return
 	end
 	-- dad on the road in front of the houses
-	E.place(man, DX, RY, DZ, 180)
+	E.place(man, DX, RY, DZ, 0)
 	if t < 6.08 then
 		E.play(man, "idle"); setBig(man, 1); face(E, man, "determined")
 		return
@@ -220,7 +220,7 @@ function EP.update(E, t)
 		if t < 13.4 then E.play(man, "sad"); setBig(man, 5); face(E, man, "nervous")
 		else roll(E, DX + 9 * u * u, 5) end
 		for i, c in ipairs({mom, kid, girl}) do
-			E.place(c, DX + 6 + i * 2.2, SY, 11.6, 180); E.play(c, "idle"); E.face(c, "shocked")
+			E.place(c, DX + 6 + i * 2.2, SY, 11.6, 0); E.play(c, "idle"); E.face(c, "shocked")
 		end
 		return
 	end
@@ -230,7 +230,7 @@ function EP.update(E, t)
 	if t >= 21.84 and t < 22.76 then show(P.say, headTop(man), true, "\"I was wrong.\"") end
 	if t >= 23.3 then
 		for i, c in ipairs({mom, kid, girl}) do
-			local x = DX + ({-2.4, 2.2, -1.2})[i]; E.place(c, x, RY, DZ - ({0.6, 0.4, 2.2})[i], 180)
+			local x = DX + ({-2.4, 2.2, -1.2})[i]; E.place(c, x, RY, DZ - ({0.6, 0.4, 2.2})[i], ({20, -20, 0})[i])
 			E.play(c, "laugh"); E.face(c, "laugh")
 		end
 	end
@@ -243,16 +243,17 @@ EP.setup = function(E)
 	local function ahead(dx, y, dz) return function() return V((P.lead or 0) + dx, y, RZ + (dz or 0)) end end
 	local function headAt(dy) return function() return BIG[man].m:GetPivot().Position + V(0, dy or 0, 0) end end
 	EP.shots = {
-		{0.00, 1.60, ahead(9, 2.0, 0.6), ahead(8, 2.2, 0.6), ahead(-8, 5.0, 0), ahead(-8, 5.4, 0), 64, true, 4},
+		{0.00, 1.60, ahead(9, 3.0, 0.6), ahead(8, 3.2, 0.6), ahead(-11, 4.6, 0), ahead(-11, 5.0, 0), 66, true, 4},
 		{1.60, 3.76, V(GX, 4.6, GZ - 9.0), V(GX, 4.5, GZ - 8.0), V(GX, 4.0, GZ), V(GX, 4.3, GZ), 52},
 		{3.76, 6.08, V(DX + 0.4, 4.0, DZ - 8.4), V(DX + 0.3, 3.9, DZ - 7.4), V(DX, 3.4, DZ), V(DX, 3.5, DZ), 52},
 		{6.08, 8.24, V(DX + 0.4, 4.4, DZ - 9.4), V(DX + 0.3, 4.4, DZ - 8.8), V(DX, 4.0, DZ), V(DX, 4.4, DZ), 54},
 		{8.24, 10.28, V(DX + 1.6, 4.6, DZ - 11.0), V(DX + 1.4, 4.6, DZ - 10.4), V(DX + 0.8, 4.4, DZ), V(DX + 0.8, 4.8, DZ), 56},
-		{10.28, 12.88, V(DX + 0.4, 3.0, DZ - 13.0), V(DX + 0.4, 2.6, DZ - 13.6), V(DX, 6.0, DZ), V(DX, 7.0, DZ), 62, false, 3},
-		{12.88, 15.64, V(DX + 4.5, 5.6, DZ - 17.0), V(DX + 8, 5.6, DZ - 17.0), V(DX + 2, 4.8, DZ), V(DX + 8, 4.4, DZ), 56},
-		{15.64, 19.17, ahead(10, 2.4, 0.6), ahead(9, 2.6, 0.6), ahead(-6, 4.4, 0), ahead(-6, 4.8, 0), 62, true, -4},
-		{19.17, 21.84, V(DX + 0.4, 5.0, DZ - 14.0), V(DX + 0.4, 5.0, DZ - 12.8), V(DX, 6.0, DZ), V(DX, 6.0, DZ), 56},
-		{21.84, 23.30, V(DX + 0.3, 6.4, DZ - 10.4), V(DX + 0.3, 5.6, DZ - 9.2), V(DX, 5.8, DZ), V(DX, 4.2, DZ), 56},
+		{10.28, 11.68, V(DX + 0.4, 4.0, DZ - 13.0), V(DX + 0.4, 3.8, DZ - 13.6), V(DX, 5.0, DZ), V(DX, 5.2, DZ), 58, false, 3},
+		{11.68, 12.88, V(DX + 0.4, 3.0, DZ - 21.0), V(DX + 0.4, 2.6, DZ - 22.0), V(DX, 6.2, DZ), V(DX, 6.6, DZ), 62, false, -3},
+		{12.88, 15.64, V(DX + 4.5, 5.6, DZ - 24.0), V(DX + 8, 5.6, DZ - 24.0), V(DX + 2, 5.0, DZ), V(DX + 8, 4.4, DZ), 58},
+		{15.64, 19.17, ahead(10, 3.0, 0.6), ahead(9, 3.2, 0.6), ahead(-9, 4.6, 0), ahead(-9, 5.0, 0), 66, true, -4},
+		{19.17, 21.84, V(DX + 0.4, 5.4, DZ - 23.0), V(DX + 0.4, 5.4, DZ - 21.5), V(DX, 6.0, DZ), V(DX, 6.0, DZ), 56},
+		{21.84, 23.30, V(DX + 0.3, 6.0, DZ - 19.0), V(DX + 0.3, 4.8, DZ - 10.0), V(DX, 6.0, DZ), V(DX, 3.8, DZ), 56},
 		{23.30, 27.00, V(DX, 4.0, DZ - 9.6), V(DX, 4.2, DZ - 10.6), V(DX, 3.2, DZ - 1), V(DX, 3.4, DZ - 1), 56},
 	}
 end
