@@ -52,7 +52,7 @@ local function makeBig(c, w)
 	for _, p in ipairs(c:GetChildren()) do
 		if p:IsA("BasePart") and (p == head or p.Name == "Hair" or p.Name == "Extra" or p.Name == "Glasses") then
 			local q = p:Clone()
-			for _, d in ipairs(q:GetDescendants()) do if d:IsA("JointInstance") or d:IsA("Constraint") or d:IsA("Attachment") or d:IsA("BillboardGui") then d:Destroy() end end
+			for _, d in ipairs(q:GetDescendants()) do if not (d:IsA("Decal") or d:IsA("DataModelMesh") or d:IsA("SurfaceAppearance")) then d:Destroy() end end
 			q.Anchored = true; q.CanCollide = false; q.Massless = true; q.CFrame = p.CFrame; q.Parent = m
 			if p == head then hc = q end
 		end
