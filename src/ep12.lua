@@ -33,6 +33,9 @@ local function setNeck(c, len)
 	end
 	att.Position = n.orig + V(0, len, 0)
 	if len < 0.05 then hide(n.part); return end
+	n.hist = n.hist or {}
+	table.insert(n.hist, 1, len); n.hist[6] = nil
+	for _, v in ipairs(n.hist) do if v > len then len = v end end -- head lags a few frames when shrinking: keep the neck under it
 	local base = c.UpperTorso.CFrame * CFrame.new(n.orig)
 	local top = c.UpperTorso.CFrame * CFrame.new(n.orig + V(0, len, 0))
 	local s = c:GetScale()
