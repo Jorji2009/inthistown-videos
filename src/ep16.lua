@@ -68,7 +68,7 @@ local function setBig(c, k, cf)
 	b.m:PivotTo(cf or bigCF(c, k))
 end
 local function face(E, c, kind) E.face(c, kind); if BIG[c] then E.face(BIG[c].m, kind) end end
-local function headTop(c) local b = BIG[c]; local k = b and b.k or 1; return (b and k > 1.01 and b.m:GetPivot().Position or c.ClassicHead.Position) + V(0, (k * 0.5 * 1.45 + 0.9) * c:GetScale(), 0) end
+local function headTop(c) local b = BIG[c]; local k = b and b.k or 1; return (b and k > 1.01 and b.m:GetPivot().Position or c.ClassicHead.Position) + V(0, (k > 1.5 and k * 0.32 * 1.45 or 1.5) * c:GetScale(), 0) end
 
 local RUN = {}
 
@@ -230,7 +230,7 @@ function EP.update(E, t)
 	if t >= 21.84 and t < 22.76 then show(P.say, headTop(man), true, "\"I was wrong.\"") end
 	if t >= 23.3 then
 		for i, c in ipairs({mom, kid, girl}) do
-			local x = DX + ({-2.4, 2.2, -1.2})[i]; E.place(c, x, RY, DZ - ({0.6, 0.4, 2.2})[i], ({20, -20, 0})[i])
+			local x = DX + ({-2.5, 2.4, 1.3})[i]; E.place(c, x, RY, DZ + ({0.2, 0.2, 1.6})[i], ({20, -20, -10})[i])
 			E.play(c, "laugh"); E.face(c, "laugh")
 		end
 	end
@@ -243,7 +243,7 @@ EP.setup = function(E)
 	local function ahead(dx, y, dz) return function() return V((P.lead or 0) + dx, y, RZ + (dz or 0)) end end
 	local function headAt(dy) return function() return BIG[man].m:GetPivot().Position + V(0, dy or 0, 0) end end
 	EP.shots = {
-		{0.00, 1.60, ahead(9, 3.0, 0.6), ahead(8, 3.2, 0.6), ahead(-11, 4.6, 0), ahead(-11, 5.0, 0), 66, true, 4},
+		{0.00, 1.60, ahead(9, 6.5, 0.6), ahead(8, 6.7, 0.6), ahead(-11, 5.2, 0), ahead(-11, 5.6, 0), 66, true, 4},
 		{1.60, 3.76, V(GX, 4.6, GZ - 9.0), V(GX, 4.5, GZ - 8.0), V(GX, 4.0, GZ), V(GX, 4.3, GZ), 52},
 		{3.76, 6.08, V(DX + 0.4, 4.0, DZ - 8.4), V(DX + 0.3, 3.9, DZ - 7.4), V(DX, 3.4, DZ), V(DX, 3.5, DZ), 52},
 		{6.08, 8.24, V(DX + 0.4, 4.4, DZ - 9.4), V(DX + 0.3, 4.4, DZ - 8.8), V(DX, 4.0, DZ), V(DX, 4.4, DZ), 54},
@@ -251,7 +251,7 @@ EP.setup = function(E)
 		{10.28, 11.68, V(DX + 0.4, 4.0, DZ - 13.0), V(DX + 0.4, 3.8, DZ - 13.6), V(DX, 5.0, DZ), V(DX, 5.2, DZ), 58, false, 3},
 		{11.68, 12.88, V(DX + 0.4, 3.0, DZ - 21.0), V(DX + 0.4, 2.6, DZ - 22.0), V(DX, 6.2, DZ), V(DX, 6.6, DZ), 62, false, -3},
 		{12.88, 15.64, V(DX + 4.5, 5.6, DZ - 24.0), V(DX + 8, 5.6, DZ - 24.0), V(DX + 2, 5.0, DZ), V(DX + 8, 4.4, DZ), 58},
-		{15.64, 19.17, ahead(10, 3.0, 0.6), ahead(9, 3.2, 0.6), ahead(-9, 4.6, 0), ahead(-9, 5.0, 0), 66, true, -4},
+		{15.64, 19.17, ahead(9, 6.5, 0.6), ahead(8, 6.7, 0.6), ahead(-11, 5.2, 0), ahead(-11, 5.6, 0), 66, true, -4},
 		{19.17, 21.84, V(DX + 0.4, 5.4, DZ - 23.0), V(DX + 0.4, 5.4, DZ - 21.5), V(DX, 6.0, DZ), V(DX, 6.0, DZ), 56},
 		{21.84, 23.30, V(DX + 0.3, 6.0, DZ - 19.0), V(DX + 0.3, 4.8, DZ - 10.0), V(DX, 6.0, DZ), V(DX, 3.8, DZ), 56},
 		{23.30, 27.00, V(DX, 4.0, DZ - 9.6), V(DX, 4.2, DZ - 10.6), V(DX, 3.2, DZ - 1), V(DX, 3.4, DZ - 1), 56},
