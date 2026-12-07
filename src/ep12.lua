@@ -48,7 +48,7 @@ end
 -- BillboardGuis don't show up in Studio captures, so labels are camera-facing parts with a SurfaceGui
 local function label(_, text, col, size)
 	local p = part(V(4, 2, 0.05), C(0, 0, 0)); p.Transparency = 1
-	local sg = Instance.new("SurfaceGui"); sg.Face = Enum.NormalId.Front; sg.AlwaysOnTop = true; sg.LightInfluence = 0
+	local sg = Instance.new("SurfaceGui"); sg.Face = Enum.NormalId.Front; sg.AlwaysOnTop = false; sg.LightInfluence = 0
 	sg.SizingMode = Enum.SurfaceGuiSizingMode.FixedSize; sg.CanvasSize = Vector2.new(400, 200); sg.Parent = p
 	local l = Instance.new("TextLabel"); l.Size = UDim2.fromScale(1, 1); l.BackgroundTransparency = 1; l.Font = Enum.Font.FredokaOne; l.TextScaled = true
 	l.TextColor3 = col; l.TextStrokeTransparency = 1; l.Text = text; l.Parent = sg
@@ -62,6 +62,7 @@ local function show(lb, pos, on, text)
 	local cam = workspace.CurrentCamera
 	local w = lb.frac * (pos - cam.CFrame.Position).Magnitude * math.tan(math.rad(cam.FieldOfView / 2)) * 1.12 -- fraction of the vertical crop's width
 	lb.p.Size = V(w, w * 0.5, 0.05)
+	pos = pos + (cam.CFrame.Position - pos).Unit * 1.2 -- nudge toward the camera so heads don't cover it
 	lb.p.CFrame = CFrame.lookAt(pos, pos - cam.CFrame.LookVector)
 end
 
@@ -100,9 +101,9 @@ function EP.setup(E)
 	P.post = {}
 	for _, p in ipairs(workspace.Town.Props:GetChildren()) do if p:IsA("BasePart") and p.Position.X > -24 and p.Position.X < 4 and math.abs(p.Position.Z - 12.8) < 0.4 then table.insert(P.post, {p = p, cf = p.CFrame}); p.CFrame = p.CFrame + V(0, -300, 0) end end
 	P.candy = part(V(0.5, 0.5, 0.5), C(255, 80, 160), Enum.Material.Neon, Enum.PartType.Ball, w)
-	P.noA = anchorPart(); P.no = label(P.noA, "NO", C(255, 60, 60), 0.55)
-	P.yesA = anchorPart(); P.yes = label(P.yesA, "YES 💚", C(80, 230, 110), 0.75)
-	P.askA = anchorPart(); P.ask = label(P.askA, "🍬?", C(255, 255, 255), 0.6)
+	P.noA = anchorPart(); P.no = label(P.noA, "NO", C(255, 60, 60), 1.0)
+	P.yesA = anchorPart(); P.yes = label(P.yesA, "YES 💚", C(80, 230, 110), 1.1)
+	P.askA = anchorPart(); P.ask = label(P.askA, "🍬?", C(255, 255, 255), 0.9)
 	popPart = part(V(1, 1, 1), C(0, 0, 0), nil, nil, w); popPart.Transparency = 1
 	popEm = Instance.new("ParticleEmitter"); popEm.Rate = 0; popEm.Lifetime = NumberRange.new(0.5, 1.0); popEm.Speed = NumberRange.new(8, 16)
 	popEm.SpreadAngle = Vector2.new(180, 180); popEm.Size = NumberSequence.new({NumberSequenceKeypoint.new(0, 1.0), NumberSequenceKeypoint.new(1, 0)})

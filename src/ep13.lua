@@ -25,7 +25,7 @@ end
 -- BillboardGuis don't show up in Studio captures, so labels are camera-facing parts with a SurfaceGui
 local function card(w, h)
 	local p = part(V(w, h, 0.05), C(0, 0, 0)); p.Transparency = 1
-	local sg = Instance.new("SurfaceGui"); sg.Face = Enum.NormalId.Front; sg.AlwaysOnTop = true; sg.LightInfluence = 0
+	local sg = Instance.new("SurfaceGui"); sg.Face = Enum.NormalId.Front; sg.AlwaysOnTop = false; sg.LightInfluence = 0
 	sg.SizingMode = Enum.SurfaceGuiSizingMode.FixedSize; sg.CanvasSize = Vector2.new(w * 100, h * 100); sg.Parent = p
 	return p, sg
 end
@@ -55,6 +55,7 @@ local function show(lb, pos, on, text, scale)
 		local w = lb.frac * s * (pos - cam.CFrame.Position).Magnitude * math.tan(math.rad(cam.FieldOfView / 2)) * 1.12
 		lb.p.Size = V(w, w * 0.4, 0.05)
 	else lb.p.Size = V(lb.w * s, lb.h * s, 0.05) end
+	pos = pos + (cam.CFrame.Position - pos).Unit * 1.2 -- nudge toward the camera so heads don't cover it
 	lb.p.CFrame = CFrame.lookAt(pos, pos - cam.CFrame.LookVector)
 end
 local function money(n)
@@ -116,11 +117,11 @@ function EP.setup(E)
 	P.chain = part(V(1.2, 0.18, 0.18), C(255, 200, 40), Enum.Material.Neon, nil, w)
 	P.shades = part(V(1.15, 0.28, 0.12), C(15, 15, 20), Enum.Material.Glass, nil, w)
 	-- labels
-	P.cntA = anchorPart(); P.cnt = label(P.cntA, "$0", C(120, 255, 120), 0.85)
-	P.cnt2A = anchorPart(); P.cnt2 = label(P.cnt2A, "$0", C(120, 255, 120), 0.8)
-	P.plusA = anchorPart(); P.plus = label(P.plusA, "+$1", C(140, 255, 140), 0.4)
+	P.cntA = anchorPart(); P.cnt = label(P.cntA, "$0", C(120, 255, 120), 1.15)
+	P.cnt2A = anchorPart(); P.cnt2 = label(P.cnt2A, "$0", C(120, 255, 120), 1.1)
+	P.plusA = anchorPart(); P.plus = label(P.plusA, "+$1", C(140, 255, 140), 0.7)
 	P.sayA = {}; P.say = {}
-	for i = 1, 4 do P.sayA[i] = anchorPart(); P.say[i] = label(P.sayA[i], "BRO!", C(255, 255, 255), 0.6, C(30, 30, 40)) end
+	for i = 1, 4 do P.sayA[i] = anchorPart(); P.say[i] = label(P.sayA[i], "BRO!", C(255, 255, 255), 0.95, C(30, 30, 40)) end
 	P.tagA = anchorPart(); P.tag = tag(P.tagA, "BRO")
 	P.tag2A = anchorPart(); P.tag2 = tag(P.tag2A, "MOM")
 	P.tag3A = anchorPart(); P.tag3 = tag(P.tag3A, "NOVA")
