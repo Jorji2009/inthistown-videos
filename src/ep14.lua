@@ -61,6 +61,7 @@ function EP.setup(E)
 	E.dress(mom, {top = "sweater", color = C(150, 90, 200), accent = C(255, 255, 255), bottom = "slacks", bcolor = C(60, 60, 80), shoes = C(110, 60, 60)})
 	E.dress(man, {top = "shirt", color = C(90, 170, 220), tie = C(40, 40, 90), bottom = "slacks", bcolor = C(70, 70, 80), shoes = C(40, 30, 30)})
 	E.dress(girl, {top = "tee", color = C(255, 205, 60), mark = "heart", accent = C(230, 60, 90), bottom = "shorts", bcolor = C(60, 90, 160)})
+	E.dress(gma, {top = "sweater", color = C(220, 110, 150), accent = C(255, 255, 255), bottom = "slacks", bcolor = C(90, 80, 110), shoes = C(80, 50, 50)})
 	E.dress(buddy, {top = "hoodie", color = C(60, 200, 120), accent = C(255, 255, 255), bottom = "jeans"})
 	EP.castList = {kid, mom, man, girl, gma, buddy}
 	RUN = {man, mom, girl, buddy, gma}
