@@ -6,7 +6,7 @@ local kid, mom, man, girl, bro
 local P = {}
 local popPart, popEm
 local SY, RY = 0.8, 0.5
-local PX, PZ, PH = 30, 6, 3.2   -- cash mountain on the road
+local PX, PZ, PH = 30, 5, 4.4   -- cash mountain on the road
 local TX, TZ = -10, 11.6        -- Tyler / Nova spot on the sidewalk
 local BX, BZ = 10, 11.6         -- the kid's lonely spot, later the little brother's
 
@@ -22,27 +22,37 @@ local function part(sz, col, mat, shape, parent)
 	if shape then p.Shape = shape end
 	p.Parent = parent or workspace; return p
 end
-local function label(anchor, text, col, size, stroke)
-	local bb = Instance.new("BillboardGui"); bb.Size = UDim2.fromScale(size, size * 0.4); bb.AlwaysOnTop = true; bb.LightInfluence = 0; bb.Adornee = anchor; bb.Parent = anchor
-	local l = Instance.new("TextLabel"); l.Size = UDim2.fromScale(1, 1); l.BackgroundTransparency = 1; l.Font = Enum.Font.FredokaOne; l.TextScaled = true
-	l.TextColor3 = col; l.TextStrokeTransparency = 0; l.TextStrokeColor3 = C(20, 20, 30); l.Text = text; l.Parent = bb
-	local st = Instance.new("UIStroke"); st.Thickness = 4; st.Color = stroke or C(20, 40, 20); st.Parent = l
-	return {gui = bb, lab = l, anchor = anchor, size = size}
+-- BillboardGuis don't show up in Studio captures, so labels are camera-facing parts with a SurfaceGui
+local function card(w, h)
+	local p = part(V(w, h, 0.05), C(0, 0, 0)); p.Transparency = 1
+	local sg = Instance.new("SurfaceGui"); sg.Face = Enum.NormalId.Front; sg.AlwaysOnTop = true; sg.LightInfluence = 0
+	sg.SizingMode = Enum.SurfaceGuiSizingMode.FixedSize; sg.CanvasSize = Vector2.new(w * 100, h * 100); sg.Parent = p
+	return p, sg
 end
-local function tag(anchor, text)
-	local bb = Instance.new("BillboardGui"); bb.Size = UDim2.fromScale(1.5, 0.95); bb.AlwaysOnTop = true; bb.LightInfluence = 0; bb.Adornee = anchor; bb.Parent = anchor
-	local f = Instance.new("Frame"); f.Size = UDim2.fromScale(1, 1); f.BackgroundColor3 = C(230, 40, 50); f.Parent = bb
+local function label(_, text, col, size, stroke)
+	local p, sg = card(size, size * 0.4)
+	local l = Instance.new("TextLabel"); l.Size = UDim2.fromScale(1, 1); l.BackgroundTransparency = 1; l.Font = Enum.Font.FredokaOne; l.TextScaled = true
+	l.TextColor3 = col; l.TextStrokeTransparency = 1; l.Text = text; l.Parent = sg
+	local st = Instance.new("UIStroke"); st.Thickness = 10; st.Color = stroke or C(20, 40, 20); st.Parent = l
+	return {p = p, lab = l, w = size, h = size * 0.4}
+end
+local function tag(_, text)
+	local p, sg = card(1.2, 0.76)
+	local f = Instance.new("Frame"); f.Size = UDim2.fromScale(1, 1); f.BackgroundColor3 = C(230, 40, 50); f.Parent = sg
 	Instance.new("UICorner", f).CornerRadius = UDim.new(0.12, 0)
 	local h = Instance.new("TextLabel"); h.Size = UDim2.fromScale(1, 0.3); h.BackgroundTransparency = 1; h.Font = Enum.Font.FredokaOne; h.TextScaled = true; h.TextColor3 = C(255, 255, 255); h.Text = "HELLO my name is"; h.Parent = f
 	local w = Instance.new("Frame"); w.Size = UDim2.fromScale(0.92, 0.6); w.Position = UDim2.fromScale(0.04, 0.33); w.BackgroundColor3 = C(255, 255, 255); w.Parent = f
 	local l = Instance.new("TextLabel"); l.Size = UDim2.fromScale(1, 1); l.BackgroundTransparency = 1; l.Font = Enum.Font.FredokaOne; l.TextScaled = true; l.TextColor3 = C(20, 20, 30); l.Text = text; l.Parent = w
-	return {gui = bb, lab = l, anchor = anchor}
+	return {p = p, lab = l, w = 1.2, h = 0.76}
 end
-local function anchorPart() local a = part(V(0.2, 0.2, 0.2), C(0, 0, 0)); a.Transparency = 1; return a end
+local function anchorPart() return nil end
 local function show(lb, pos, on, text, scale)
-	lb.anchor.Position = on and pos or V(0, -300, 0); lb.gui.Enabled = on
+	if not on then lb.p.CFrame = CFrame.new(0, -300, 0); return end
 	if text then lb.lab.Text = text end
-	if lb.size then local s = lb.size * (scale or 1); lb.gui.Size = UDim2.fromScale(s, s * 0.4) end
+	local s = scale or 1
+	lb.p.Size = V(lb.w * s, lb.h * s, 0.05)
+	local cam = workspace.CurrentCamera.CFrame
+	lb.p.CFrame = CFrame.lookAt(pos, pos - cam.LookVector)
 end
 local function money(n)
 	local s = tostring(math.floor(n)); local out = s:reverse():gsub("(%d%d%d)", "%1,"):reverse()
@@ -84,15 +94,15 @@ function EP.setup(E)
 		end
 	end
 	-- the cash mountain
-	local R = 3.6
-	for i = 1, 340 do
+	local R = 5.2
+	for i = 1, 650 do
 		local r = R * math.sqrt(rnd:NextNumber()); local a = rnd:NextNumber(0, math.pi * 2)
 		local h = PH * (1 - (r / R) ^ 1.4) * rnd:NextNumber(0.75, 1.0)
 		local b = bill(w)
 		b.CFrame = CFrame.new(PX + math.cos(a) * r, RY + 0.05 + h, PZ + math.sin(a) * r) * CFrame.Angles(rnd:NextNumber(-0.5, 0.5), rnd:NextNumber(0, 6.3), rnd:NextNumber(-0.5, 0.5))
 	end
 	for i = 1, 26 do -- bricks of cash at the foot
-		local a = rnd:NextNumber(0, math.pi * 2); local r = rnd:NextNumber(2.4, 4.2)
+		local a = rnd:NextNumber(0, math.pi * 2); local r = rnd:NextNumber(3.6, 5.6)
 		local s = part(V(1.1, 0.4, 0.55), BILL, nil, nil, w); s.CFrame = CFrame.new(PX + math.cos(a) * r, RY + 0.2, PZ + math.sin(a) * r) * CFrame.Angles(0, rnd:NextNumber(0, 6.3), 0)
 		local band = part(V(0.25, 0.42, 0.57), C(235, 245, 225), nil, nil, w); band.CFrame = s.CFrame
 	end
@@ -148,7 +158,7 @@ function EP.update(E, t)
 	show(P.cnt, nil, false); show(P.cnt2, nil, false); show(P.plus, nil, false)
 	for i = 1, 4 do show(P.say[i], nil, false) end
 	show(P.tag, nil, false); show(P.tag2, nil, false); show(P.tag3, nil, false)
-	local pileTop = RY + PH - 0.25
+	local pileTop = RY + PH - 1.3
 
 	if t < 1.6 or (t >= 15.04 and t < 17.7) then -- the cash mountain (hook + richest kid)
 		E.place(kid, PX, pileTop, PZ, 0); E.play(kid, t < 1.6 and "joy" or "laugh"); E.face(kid, t < 1.6 and "happy" or "laugh")
@@ -161,7 +171,7 @@ function EP.update(E, t)
 	rain(t, 0, 0, 0, false)
 
 	if t < 4.16 then -- the rule: someone yells TYLER
-		E.place(man, TX, SY, TZ, 0); E.place(girl, TX - 0.2, RY, TZ - 3.6, 180)
+		E.place(man, TX, SY, TZ, 0); E.place(girl, TX - 1.4, RY, TZ - 3.6, 180)
 		E.play(man, t < 3.2 and "idle" or "joy"); E.play(girl, "wave")
 		E.face(girl, "happy"); E.face(man, t < 3.2 and "neutral" or "happy")
 		if t > 1.9 and t < 3.0 then show(P.say[1], above(girl, 1.6), true, "TYLER!", 1 + 0.15 * pop(S(t, 1.9, 2.1))) end
@@ -238,10 +248,11 @@ EP.shots = {}
 local _setup = EP.setup
 EP.setup = function(E)
 	_setup(E)
-	local top = RY + PH - 0.25
+	local top = RY + PH - 1.3
 	EP.shots = {
-		{0.00, 1.60, V(PX, top + 1.6, PZ - 9), V(PX, top + 1.1, PZ - 6.2), V(PX, top + 1.6, PZ), V(PX, top + 1.8, PZ), 62, false, 3},
-		{1.60, 4.16, V(TX + 0.6, 4.0, TZ - 7.4), V(TX + 0.5, 3.9, TZ - 6.6), V(TX, 4.0, TZ), V(TX, 4.2, TZ), 52},
+		{0.00, 1.60, V(PX, top + 2.4, PZ - 11), V(PX, top + 2.0, PZ - 8.4), V(PX, top + 3.2, PZ), V(PX, top + 3.3, PZ), 64, false, 3},
+		{1.60, 3.00, V(TX - 1.0, 4.2, TZ + 2.2), V(TX - 1.0, 4.1, TZ + 1.7), V(TX - 1.4, 3.6, TZ - 3.6), V(TX - 1.4, 3.6, TZ - 3.6), 52},
+		{3.00, 4.16, V(TX + 0.9, 4.0, TZ - 7.0), V(TX + 0.8, 3.9, TZ - 6.0), V(TX, 4.2, TZ), V(TX, 4.4, TZ), 52},
 		{4.16, 6.72, V(TX, 3.6, TZ - 5.6), V(TX, 3.4, TZ - 4.4), V(TX, 3.6, TZ), V(TX, 3.8, TZ), 55},
 		{6.72, 8.88, V(BX, 3.2, BZ - 9), V(BX, 3.1, BZ - 7.2), V(BX, 3.4, BZ), V(BX, 3.5, BZ), 50},
 		{8.88, 10.32, V(BX, 5.6, BZ - 4.2), V(BX, 5.6, BZ - 3.6), V(BX, 5.3, BZ), V(BX, 5.3, BZ), 50},
