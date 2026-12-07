@@ -175,14 +175,14 @@ function EP.update(E, t)
 	rain(t, 0, 0, 0, false)
 
 	if t < 4.16 then -- the rule: someone yells TYLER
-		E.place(man, TX, SY, TZ, 0); E.place(girl, TX - 1.6, RY, TZ - 3.6, 196)
+		E.place(man, TX, SY, TZ, 0); E.place(girl, TX - 2.6, RY, TZ - 3.6, 200)
 		E.play(man, t < 3.2 and "idle" or "joy"); E.play(girl, "wave")
 		E.face(girl, "happy"); E.face(man, t < 3.2 and "neutral" or "happy")
-		if t > 1.9 and t < 3.0 then show(P.say[1], above(girl, 1.6), true, "TYLER!", 1 + 0.15 * pop(S(t, 1.9, 2.1))) end
-		show(P.cnt, above(man, 1.7), true, money(t < 3.2 and 48211 or 48212), t < 3.2 and 1 or 1 + 0.25 * (1 - S(t, 3.2, 3.6)))
+		if t > 1.9 and t < 3.0 then show(P.say[1], above(girl, 1.2), true, "TYLER!", 1 + 0.15 * pop(S(t, 1.9, 2.1))) end
+		show(P.cnt, above(man, 2.0), true, money(t < 3.2 and 48211 or 48212), t < 3.2 and 1 or 1 + 0.25 * (1 - S(t, 3.2, 3.6)))
 		if t >= 3.2 then
 			local u = S(t, 3.2, 4.0)
-			show(P.plus, above(man, 0.2) + V(0, u * 1.2, 0), true, "+$1", 1 + 0.4 * (1 - u))
+			show(P.plus, above(man, 0.9) + V(0, u * 0.6, 0), true, "+$1", 1 + 0.4 * (1 - u))
 		end
 		return
 	end
@@ -239,7 +239,7 @@ function EP.update(E, t)
 			local on = ((k + i) % 3) ~= 0
 			show(P.say[i], above(c, 1.4), on, "MOM!", 0.8)
 		end
-		show(P.cnt2, above(bro, 2.6), true, money(L(0, 999999999, S(t, 19.92, 21.6) ^ 2)), 1.2 + 0.08 * math.sin(t * 30))
+		show(P.cnt2, above(bro, 2.0), true, money(L(0, 999999999, S(t, 19.92, 21.6) ^ 2)), 1.2 + 0.08 * math.sin(t * 30))
 		rain(t, BX, SY + 1, BZ, true)
 	else
 		show(P.cnt2, above(bro, 2.6), true, "$0")
@@ -253,20 +253,20 @@ EP.setup = function(E)
 	local top = RY + PH - 1.3
 	EP.shots = {
 		{0.00, 1.60, V(PX, top + 2.4, PZ - 11), V(PX, top + 2.0, PZ - 8.4), V(PX, top + 3.2, PZ), V(PX, top + 3.3, PZ), 64, false, 3},
-		{1.60, 3.00, V(TX - 2.8, 4.0, TZ + 2.4), V(TX - 2.7, 3.9, TZ + 1.9), V(TX - 1.6, 3.5, TZ - 3.6), V(TX - 1.6, 3.5, TZ - 3.6), 52},
-		{3.00, 4.16, V(TX + 0.4, 4.3, TZ - 3.4), V(TX + 0.3, 4.3, TZ - 2.9), V(TX, 4.6, TZ), V(TX, 4.7, TZ), 64},
-		{4.16, 6.72, V(TX, 3.6, TZ - 5.6), V(TX, 3.4, TZ - 4.4), V(TX, 3.6, TZ), V(TX, 3.8, TZ), 55},
+		{1.60, 3.00, V(TX - 2.9, 4.4, TZ + 3.4), V(TX - 2.8, 4.3, TZ + 2.8), V(TX - 2.6, 4.3, TZ - 3.6), V(TX - 2.6, 4.3, TZ - 3.6), 50},
+		{3.00, 4.16, V(TX + 0.4, 5.4, TZ - 4.2), V(TX + 0.3, 5.4, TZ - 3.6), V(TX, 5.7, TZ), V(TX, 5.8, TZ), 64},
+		{4.16, 6.72, V(TX, 4.4, TZ - 7.0), V(TX, 4.3, TZ - 5.8), V(TX, 4.6, TZ), V(TX, 4.7, TZ), 56},
 		{6.72, 8.88, V(BX, 3.2, BZ - 9), V(BX, 3.1, BZ - 7.2), V(BX, 3.4, BZ), V(BX, 3.5, BZ), 50},
 		{8.88, 10.32, V(BX, 5.6, BZ - 4.2), V(BX, 5.6, BZ - 3.6), V(BX, 5.3, BZ), V(BX, 5.3, BZ), 50},
 		{10.32, 13.10, V(BX + 0.4, 4.4, BZ - 5.2), V(BX + 0.3, 4.3, BZ - 4.4), V(BX, 4.0, BZ), V(BX, 3.9, BZ), 54},
-		{13.10, 13.76, V(BX + 1.3, 4.2, BZ + 2.2), V(BX + 1.2, 4.2, BZ + 1.8), V(BX, 3.6, BZ - 3.6), V(BX, 3.6, BZ - 3.6), 55, false, -4},
+		{13.10, 13.76, V(BX + 1.3, 5.0, BZ + 2.2), V(BX + 1.2, 5.0, BZ + 1.8), V(BX, 4.9, BZ - 3.6), V(BX, 4.9, BZ - 3.6), 58, false, -4},
 		{13.76, 14.12, V(BX - 1.3, 3.9, BZ + 2.0), V(BX - 1.2, 3.9, BZ + 1.7), V(BX, 3.3, BZ - 3.6), V(BX, 3.3, BZ - 3.6), 55, false, 4},
-		{14.12, 14.60, V(BX + 1.3, 4.4, BZ + 2.2), V(BX + 1.2, 4.4, BZ + 1.6), V(BX, 3.8, BZ - 3.6), V(BX, 3.8, BZ - 3.6), 52, false, -5},
+		{14.12, 14.60, V(BX + 1.3, 5.0, BZ + 2.2), V(BX + 1.2, 5.0, BZ + 1.6), V(BX, 4.9, BZ - 3.6), V(BX, 4.9, BZ - 3.6), 58, false, -5},
 		{14.60, 15.04, V(BX, 4.3, BZ - 6.6), V(BX, 4.3, BZ - 5.4), V(BX, 4.5, BZ), V(BX, 4.7, BZ), 60},
 		{15.04, 17.70, V(PX + 5, top + 3.0, PZ - 8), V(PX - 5, top + 3.0, PZ - 8), V(PX, top + 3.0, PZ), V(PX, top + 3.0, PZ), 60},
 		{17.70, 19.92, V(BX, 3.2, BZ - 5.4), V(BX, 3.1, BZ - 4.4), V(BX, 3.0, BZ), V(BX, 3.0, BZ), 52},
 		{19.92, 21.30, V(BX, 3.6, BZ - 7.6), V(BX, 3.8, BZ - 8.4), V(BX, 3.2, BZ), V(BX, 3.4, BZ), 56, false, 2},
-		{21.30, 22.60, V(BX + 3.5, 3.9, BZ - 6.0), V(BX + 3.5, 3.9, BZ - 5.2), V(BX + 3.5, 3.7, BZ - 3.0), V(BX + 3.5, 3.7, BZ - 3.0), 52, false, -3},
+		{21.30, 22.60, V(BX + 3.5, 4.7, BZ - 7.0), V(BX + 3.5, 4.7, BZ - 6.2), V(BX + 3.5, 4.4, BZ - 3.0), V(BX + 3.5, 4.4, BZ - 3.0), 52, false, -3},
 	}
 end
 
