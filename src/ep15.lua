@@ -83,8 +83,8 @@ function EP.setup(E)
 	P.beard = part(V(1.0, 0.7, 0.3), GREY, nil, nil, w)
 	P.diaper = part(V(1.0, 0.5, 0.6), C(255, 255, 255), nil, nil, w)
 	-- labels
-	P.ageA = label("80", C(255, 255, 255), 0.42); P.ageB = label("8", C(255, 255, 255), 0.42)
-	P.zz = label("Zzz", C(170, 200, 255), 0.4)
+	P.ageA = label("80", C(255, 255, 255), 0.75); P.ageB = label("8", C(255, 255, 255), 0.75)
+	P.zz = label("Zzz", C(170, 200, 255), 0.55)
 	P.ow = label("OUCH!", C(255, 90, 90), 0.55)
 	-- poof
 	popPart = part(V(1, 1, 1), C(0, 0, 0), nil, nil, w); popPart.Transparency = 1
@@ -210,15 +210,15 @@ function EP.update(E, t)
 	end
 	if t < 18.09 then -- now I'm one year old again
 		E.place(kid, KX, SY, KZ, 0); E.play(kid, "joy"); E.face(kid, "laugh")
-		P.diaper.Size = V(1.0, 0.5, 0.6) * kid:GetScale() * 2.2; P.diaper.CFrame = kid.LowerTorso.CFrame
+		P.diaper.Size = V(1.0, 0.45, 0.55) * kid:GetScale() * 2.05; P.diaper.CFrame = kid.LowerTorso.CFrame
 		show(P.ageA, above(kid, 1.4), true, "1", 1 + 0.3 * (1 - S(t, 16.72, 17.0)))
 		return
 	end
 	-- and HE has my back pain
 	E.place(bro, KX, SY, KZ, 0); E.play(bro, "sad"); E.face(bro, t < 19.4 and "nervous" or "sleepy"); holdCane(bro, P.cane2)
-	local s = bro:GetScale(); P.beard.Size = V(1.0, 0.7, 0.3) * s * 2.2; P.beard.CFrame = bro.ClassicHead.CFrame * CFrame.new(0, -0.35 * s * 2.2, -0.55 * s * 2.2)
+	local s = bro:GetScale(); P.beard.Size = V(0.75, 0.32, 0.12) * s * 2; P.beard.CFrame = bro.ClassicHead.CFrame * CFrame.new(0, -0.42 * s * 2, -0.27 * s * 2)
 	show(P.ageB, above(bro, 1.5), true, "80", 1 + 0.3 * (1 - S(t, 18.6, 18.9)))
-	if t >= 19.4 then show(P.ow, above(bro, 3.0), true, "OUCH!", 1 + 0.3 * (1 - S(t, 19.4, 19.7))) end
+	if t >= 19.4 then show(P.ow, above(bro, 2.4), true, "OUCH!", 1 + 0.3 * (1 - S(t, 19.4, 19.7))) end
 	if t > 20.2 then skate(E, t, 20.2, KX - 8, KZ + 2.4, 1) end
 end
 
@@ -227,17 +227,17 @@ local _setup = EP.setup
 EP.setup = function(E)
 	_setup(E)
 	EP.shots = {
-		{0.00, 1.04, V(KX + 3.6, 1.6, KZ - 5.2), V(KX + 3.2, 1.7, KZ - 4.8), V(KX - 0.4, 2.6, KZ), V(KX + 0.4, 2.6, KZ), 62, false, 5},
-		{1.04, 3.60, V(DX, 3.6, DZ - 7.2), V(DX, 3.5, DZ - 6.2), V(DX, 3.4, DZ), V(DX, 3.3, DZ), 52},
-		{3.60, 5.04, V(KX, 3.8, KZ - 6.4), V(KX, 3.6, KZ - 5.4), V(KX, 3.4, KZ), V(KX, 3.4, KZ), 52},
-		{5.04, 6.24, V(KX + 0.3, 4.4, KZ - 4.4), V(KX + 0.2, 4.4, KZ - 3.9), V(KX, 4.3, KZ), V(KX, 4.4, KZ), 54},
-		{6.24, 7.60, V(KX + 1.2, 2.6, KZ - 3.6), V(KX + 1.2, 2.5, KZ - 3.0), V(KX + 1.2, 2.5, KZ), V(KX + 1.2, 2.6, KZ), 54},
-		{7.60, 9.36, function() return V(gma.HumanoidRootPart.Position.X + 2.6, 1.8, KZ - 4.4) end, function() return V(gma.HumanoidRootPart.Position.X + 2.6, 1.8, KZ - 4.4) end, function() return gma.HumanoidRootPart.Position + V(0.6, 0.6, 0) end, function() return gma.HumanoidRootPart.Position + V(0.6, 0.6, 0) end, 60, true, 4},
-		{9.36, 11.83, V(KX + 0.3, 4.6, KZ - 4.8), V(KX + 0.2, 4.4, KZ - 4.2), V(KX, 4.4, KZ), V(KX, 4.4, KZ), 54},
-		{11.83, 14.28, V(KX + 0.4, 5.6, KZ + 4.2), V(KX + 0.3, 5.8, KZ + 4.6), V(KX, 2.8, KZ - 5), V(KX, 2.6, KZ - 8), 60},
-		{14.28, 16.12, V(KX + 2.6, 2.4, KZ - 4.6), V(KX + 2.2, 2.3, KZ - 4.0), V(KX, 2.2, KZ - 1.6), V(KX, 2.4, KZ - 1.2), 56},
-		{16.12, 18.09, V(KX, 2.3, KZ - 3.6), V(KX, 2.2, KZ - 3.0), V(KX, 1.9, KZ), V(KX, 1.9, KZ), 52, false, -3},
-		{18.09, 21.80, V(KX, 2.3, KZ - 3.8), V(KX, 2.4, KZ - 4.6), V(KX, 2.0, KZ), V(KX, 2.2, KZ), 54},
+		{0.00, 1.04, V(KX + 2.4, 2.0, KZ - 7.6), V(KX + 2.0, 2.1, KZ - 7.0), V(KX - 0.6, 3.0, KZ), V(KX + 0.4, 3.0, KZ), 60, false, 5},
+		{1.04, 3.60, V(DX, 4.4, DZ - 9.8), V(DX, 4.3, DZ - 8.8), V(DX, 3.7, DZ), V(DX, 3.6, DZ), 52},
+		{3.60, 5.04, V(KX, 4.2, KZ - 8.8), V(KX, 4.1, KZ - 7.8), V(KX, 3.6, KZ), V(KX, 3.6, KZ), 52},
+		{5.04, 6.24, V(KX + 0.3, 4.8, KZ - 7.0), V(KX + 0.2, 4.8, KZ - 6.2), V(KX, 4.4, KZ), V(KX, 4.5, KZ), 54},
+		{6.24, 7.60, V(KX + 1.2, 3.0, KZ - 5.6), V(KX + 1.2, 2.9, KZ - 4.8), V(KX + 1.2, 2.6, KZ), V(KX + 1.2, 2.7, KZ), 54},
+		{7.60, 9.36, function() return V(gma.HumanoidRootPart.Position.X + 3.2, 2.2, KZ - 6.6) end, function() return V(gma.HumanoidRootPart.Position.X + 3.2, 2.2, KZ - 6.6) end, function() return gma.HumanoidRootPart.Position + V(0.6, 0.8, 0) end, function() return gma.HumanoidRootPart.Position + V(0.6, 0.8, 0) end, 58, true, 4},
+		{9.36, 11.83, V(KX + 0.3, 4.6, KZ - 7.6), V(KX + 0.2, 4.5, KZ - 6.8), V(KX, 4.0, KZ), V(KX, 4.1, KZ), 54},
+		{11.83, 14.28, V(KX + 1.4, 6.4, KZ + 6.6), V(KX + 1.3, 6.6, KZ + 7.0), V(KX, 2.6, KZ - 6), V(KX, 2.4, KZ - 9), 60},
+		{14.28, 16.12, V(KX + 3.6, 3.0, KZ - 6.6), V(KX + 3.2, 2.9, KZ - 6.0), V(KX, 2.6, KZ - 1.4), V(KX, 2.8, KZ - 1.0), 56},
+		{16.12, 18.09, V(KX, 2.4, KZ - 5.0), V(KX, 2.3, KZ - 4.4), V(KX, 1.9, KZ), V(KX, 1.9, KZ), 52, false, -3},
+		{18.09, 21.80, V(KX, 2.5, KZ - 5.0), V(KX, 2.7, KZ - 6.0), V(KX, 2.1, KZ), V(KX, 2.4, KZ), 54},
 	}
 end
 
