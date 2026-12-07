@@ -88,7 +88,7 @@ function EP.setup(E)
 	P.glow = {}
 	for i, col in ipairs(GLOW) do
 		local g = part(V(0.18, 1.1, 0.18), col, Enum.Material.Neon, nil, w)
-		local pl = Instance.new("PointLight"); pl.Color = col; pl.Range = 7; pl.Brightness = 1.6; pl.Parent = g
+		local pl = Instance.new("PointLight"); pl.Color = col; pl.Range = 6; pl.Brightness = 0.9; pl.Parent = g
 		P.glow[i] = g
 	end
 	-- party: string lights, banner, coloured flood lights
@@ -101,7 +101,7 @@ function EP.setup(E)
 	P.flood = {}
 	for i = 1, 3 do
 		local f = part(V(0.3, 0.3, 0.3), C(0, 0, 0), nil, nil, w); f.Transparency = 1
-		local pl = Instance.new("PointLight"); pl.Range = 16; pl.Brightness = 0; pl.Parent = f
+		local pl = Instance.new("PointLight"); pl.Range = 14; pl.Brightness = 0; pl.Parent = f
 		f.CFrame = CFrame.new(HX + (i - 2) * 4, SY + 6, HZ - 6); P.flood[i] = pl
 	end
 	-- labels
@@ -114,7 +114,7 @@ function EP.setup(E)
 	local function em(cols, tex)
 		local e = Instance.new("ParticleEmitter"); e.Rate = 0; e.Lifetime = NumberRange.new(1.2, 2.2); e.Speed = NumberRange.new(10, 22)
 		e.SpreadAngle = Vector2.new(70, 70); e.Acceleration = V(0, -14, 0); e.Drag = 1.5; e.RotSpeed = NumberRange.new(-300, 300); e.Rotation = NumberRange.new(0, 360)
-		e.Size = NumberSequence.new(0.35); e.Color = cols; e.LightEmission = 0.4; e.Texture = tex; e.EmissionDirection = Enum.NormalId.Top; e.Parent = popPart
+		e.Size = NumberSequence.new(0.35); e.Color = cols; e.LightEmission = 0.05; e.Texture = tex; e.EmissionDirection = Enum.NormalId.Top; e.Parent = popPart
 		return e
 	end
 	local sq = "rbxasset://textures/particles/sparkles_main.dds"
@@ -122,7 +122,7 @@ function EP.setup(E)
 	confB = em(ColorSequence.new(C(120, 255, 140), C(200, 120, 255)), sq)
 	popEm = Instance.new("ParticleEmitter"); popEm.Rate = 0; popEm.Lifetime = NumberRange.new(0.4, 0.8); popEm.Speed = NumberRange.new(6, 12)
 	popEm.SpreadAngle = Vector2.new(180, 180); popEm.Size = NumberSequence.new({NumberSequenceKeypoint.new(0, 0.8), NumberSequenceKeypoint.new(1, 0)})
-	popEm.Color = ColorSequence.new(C(255, 120, 220), C(255, 255, 255)); popEm.LightEmission = 1; popEm.Texture = sq; popEm.Parent = popPart
+	popEm.Color = ColorSequence.new(C(255, 120, 220), C(255, 255, 255)); popEm.LightEmission = 0.3; popEm.Texture = sq; popEm.Parent = popPart
 	local function confetti() popPart.Position = V(HX, SY + 5, HZ - 5); confA:Emit(140); confB:Emit(90); popEm:Emit(60) end
 	E.at(19.6, confetti); E.at(20.6, confetti); E.at(22.5, confetti)
 end
@@ -179,7 +179,7 @@ function EP.update(E, t)
 		else hide(b) end
 	end
 	if party then P.banner.CFrame = CFrame.new(HX, SY + 7.2, HZ - 0.5) * CFrame.Angles(0, 0, math.sin(t * 3) * 0.03) else hide(P.banner) end
-	for i, pl in ipairs(P.flood) do pl.Brightness = party and 3 or 0; pl.Color = GLOW[((i + math.floor(t * 4)) % #GLOW) + 1] end
+	for i, pl in ipairs(P.flood) do pl.Brightness = party and 0.8 or 0; pl.Color = GLOW[((i + math.floor(t * 4)) % #GLOW) + 1] end
 
 	if t < 2.72 or (t >= 6.0 and t < 8.0) or (t >= 10.72 and t < 12.16) then -- the crowd running at camera
 		local t0 = t < 2.72 and 0 or (t < 8 and 6 or 10.72)
@@ -192,7 +192,7 @@ function EP.update(E, t)
 	if t < 6.0 then -- the kid at his window; they run past
 		E.place(kid, WX, SY, WZ + 0.75, 0); E.play(kid, "idle"); E.face(kid, t < 4.4 and "sad" or "neutral")
 		local lead = WX + SPEED * (t - 5.1)
-		runLine(E, t, RUN, lead, 12.6); glowFor(RUN)
+		runLine(E, t, RUN, lead, 15.6); glowFor(RUN)
 		return
 	end
 	if t < 10.72 then -- Mom. Dad. Even Grandma.
@@ -241,15 +241,15 @@ EP.setup = function(E)
 	_setup(E)
 	local function ahead(dx, y, dz) return function() return V((P.lead or 0) + dx, y, RZ + (dz or 0)) end end
 	EP.shots = {
-		{0.00, 2.72, ahead(7.5, 2.0, 0.6), ahead(6.5, 2.2, 0.6), ahead(-4, 3.6, 0), ahead(-4, 3.8, 0), 62, true, 4},
+		{0.00, 2.72, ahead(10.5, 2.2, 0.6), ahead(9.5, 2.4, 0.6), ahead(-4, 3.8, 0), ahead(-4, 4.0, 0), 60, true, 4},
 		{2.72, 6.00, V(WX, 4.2, WZ - 7.6), V(WX, 4.2, WZ - 6.6), V(WX, 4.4, WZ), V(WX, 4.4, WZ), 46},
-		{6.00, 8.00, ahead(8.5, 3.0, 0.4), ahead(7.5, 3.2, 0.4), ahead(-3, 4.0, 0), ahead(-3, 4.2, 0), 58, true, -4},
-		{8.00, 8.80, ahead(5.0, 3.6, 0.6), ahead(4.6, 3.6, 0.6), ahead(0, 4.4, 0), ahead(0, 4.4, 0), 54, true, 5},
-		{8.80, 9.52, ahead(5.0, 3.8, -0.6), ahead(4.6, 3.8, -0.6), ahead(0, 4.6, 0), ahead(0, 4.6, 0), 54, true, -5},
+		{6.00, 8.00, ahead(10.5, 3.2, 0.4), ahead(9.5, 3.4, 0.4), ahead(-4, 4.2, 0), ahead(-4, 4.4, 0), 58, true, -4},
+		{8.00, 8.80, ahead(7.0, 4.0, 0.6), ahead(6.6, 4.0, 0.6), ahead(0, 4.8, 0), ahead(0, 4.8, 0), 54, true, 5},
+		{8.80, 9.52, ahead(7.0, 4.2, -0.6), ahead(6.6, 4.2, -0.6), ahead(0, 5.0, 0), ahead(0, 5.0, 0), 54, true, -5},
 		{9.52, 10.72, function() return V(60 + SPEED * ((P.t or 9.52) - 9.52) + 7.5, 3.4, RZ + 0.8) end, function() return V(60 + SPEED * ((P.t or 9.52) - 9.52) + 7.5, 3.4, RZ + 0.8) end, ahead(0, 4.2, 0), ahead(0, 4.2, 0), 60, true},
-		{10.72, 12.16, ahead(9, 3.4, 0.4), ahead(8, 3.0, 0.4), ahead(-3.5, 4.0, 0), ahead(-3.5, 3.8, 0), 60, true, 4},
-		{12.16, 14.32, ahead(-17.5, 4.2, -1.2), ahead(-17.0, 4.0, -1.0), ahead(-4, 3.8, 0), ahead(-4, 3.8, 0), 56, true},
-		{14.32, 15.60, ahead(8.5, 3.2, 0.4), ahead(7.5, 3.4, 0.4), ahead(-5, 4.0, 0), ahead(-5, 4.2, 0), 60, true, -4},
+		{10.72, 12.16, ahead(11, 3.4, 0.4), ahead(10, 3.2, 0.4), ahead(-4, 4.2, 0), ahead(-4, 4.0, 0), 60, true, 4},
+		{12.16, 14.32, ahead(-20, 4.4, -1.2), ahead(-19.5, 4.2, -1.0), ahead(-6, 4.0, 0), ahead(-6, 4.0, 0), 56, true},
+		{14.32, 15.60, ahead(11, 3.2, 0.4), ahead(10, 3.4, 0.4), ahead(-5, 4.2, 0), ahead(-5, 4.4, 0), 60, true, -4},
 		{15.60, 17.72, ahead(2, 26, -2), ahead(4, 30, -2), ahead(-5, 0, 0), ahead(-4, 0, 0), 55, true},
 		{17.72, 18.90, V(HX - 0.4, 5.0, 2.6), V(HX - 0.4, 4.8, 4.0), V(HX, 4.6, 16), V(HX, 4.6, 16), 56},
 		{18.90, 19.60, V(HX - 0.4, 4.2, 16.0), V(HX - 0.4, 4.2, 15.4), V(HX - 0.4, 4.0, 12.2), V(HX - 0.4, 4.0, 12.2), 52},
