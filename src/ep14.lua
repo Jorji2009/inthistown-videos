@@ -192,13 +192,13 @@ function EP.update(E, t)
 	if t < 6.0 then -- the kid at his window; they run past
 		E.place(kid, WX, SY, WZ + 0.75, 0); E.play(kid, "idle"); E.face(kid, t < 4.4 and "sad" or "neutral")
 		local lead = WX + SPEED * (t - 5.1)
-		runLine(E, t, RUN, lead, 15.6); glowFor(RUN)
+		runLine(E, t, RUN, lead, 17.4); glowFor(RUN)
 		return
 	end
 	if t < 10.72 then -- Mom. Dad. Even Grandma.
 		local who, t0, sp = mom, 8.0, SPEED
 		if t >= 8.8 then who, t0 = man, 8.8 end
-		if t >= 9.52 then who, t0, sp = gma, 9.52, 13 end
+		if t >= 9.52 then who, t0, sp = gma, 9.52, 10.5 end
 		local lead = 60 + sp * (t - t0)
 		E.place(who, lead, RY, RZ, -90, math.abs(math.sin(t * 10)) * 0.35); E.play(who, "gwalk", 0.1, who == gma and 3.4 or 2.6); E.face(who, who == gma and "determined" or "happy")
 		glowFor({who})
@@ -228,7 +228,7 @@ function EP.update(E, t)
 		E.place(s[1], s[2], SY, s[3], 0, party and math.abs(math.sin(t * 7 + s[2])) * 0.6 or 0)
 		E.play(s[1], party and "joy" or "idle"); E.face(s[1], party and "laugh" or "smile")
 	end
-	glowFor({man, mom, girl, buddy, gma})
+	if t < 18.9 or t >= 19.6 then glowFor({man, mom, girl, buddy, gma}) end
 	E.place(kid, HX - 0.4, SY, 12.2, t < 19.6 and 180 or 0); E.play(kid, party and (t > 22 and "joy" or "laugh") or "idle")
 	E.face(kid, t < 19.6 and "shocked" or (t < 22 and "happy" or "laugh"))
 	if t >= 19.6 and t < 20.6 then show(P.surprise, V(HX, SY + 9.3, HZ - 2), true, nil, 1 + 0.3 * (1 - S(t, 19.6, 19.9))) end
@@ -246,7 +246,7 @@ EP.setup = function(E)
 		{6.00, 8.00, ahead(10.5, 3.2, 0.4), ahead(9.5, 3.4, 0.4), ahead(-4, 4.2, 0), ahead(-4, 4.4, 0), 58, true, -4},
 		{8.00, 8.80, ahead(7.0, 4.0, 0.6), ahead(6.6, 4.0, 0.6), ahead(0, 4.8, 0), ahead(0, 4.8, 0), 54, true, 5},
 		{8.80, 9.52, ahead(7.0, 4.2, -0.6), ahead(6.6, 4.2, -0.6), ahead(0, 5.0, 0), ahead(0, 5.0, 0), 54, true, -5},
-		{9.52, 10.72, function() return V(60 + SPEED * ((P.t or 9.52) - 9.52) + 7.5, 3.4, RZ + 0.8) end, function() return V(60 + SPEED * ((P.t or 9.52) - 9.52) + 7.5, 3.4, RZ + 0.8) end, ahead(0, 4.2, 0), ahead(0, 4.2, 0), 60, true},
+		{9.52, 10.72, function() return V(60 + SPEED * ((P.t or 9.52) - 9.52) + 8.5, 3.6, RZ + 0.8) end, function() return V(60 + SPEED * ((P.t or 9.52) - 9.52) + 8.5, 3.6, RZ + 0.8) end, ahead(0, 4.2, 0), ahead(0, 4.2, 0), 60, true},
 		{10.72, 12.16, ahead(11, 3.4, 0.4), ahead(10, 3.2, 0.4), ahead(-4, 4.2, 0), ahead(-4, 4.0, 0), 60, true, 4},
 		{12.16, 14.32, ahead(-20, 4.4, -1.2), ahead(-19.5, 4.2, -1.0), ahead(-6, 4.0, 0), ahead(-6, 4.0, 0), 56, true},
 		{14.32, 15.60, ahead(11, 3.2, 0.4), ahead(10, 3.4, 0.4), ahead(-5, 4.2, 0), ahead(-5, 4.4, 0), 60, true, -4},
