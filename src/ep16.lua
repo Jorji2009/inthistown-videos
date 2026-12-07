@@ -68,7 +68,7 @@ local function setBig(c, k, cf)
 	b.m:PivotTo(cf or bigCF(c, k))
 end
 local function face(E, c, kind) E.face(c, kind); if BIG[c] then E.face(BIG[c].m, kind) end end
-local function headTop(c) local b = BIG[c]; local k = b and b.k or 1; return (b and k > 1.01 and b.m:GetPivot().Position or c.ClassicHead.Position) + V(0, (k > 1.5 and k * 0.32 * 1.45 or 1.5) * c:GetScale(), 0) end
+local function headTop(c) local b = BIG[c]; local k = b and b.k or 1; return (b and k > 1.01 and b.m:GetPivot().Position or c.ClassicHead.Position) + V(0, (k > 1.5 and k * 0.5 * 1.45 + 0.2 or 1.5) * c:GetScale(), 0) end
 
 local RUN = {}
 
@@ -253,7 +253,7 @@ EP.setup = function(E)
 		{12.88, 15.64, V(DX + 4.5, 5.6, DZ - 24.0), V(DX + 8, 5.6, DZ - 24.0), V(DX + 2, 5.0, DZ), V(DX + 8, 4.4, DZ), 58},
 		{15.64, 19.17, ahead(9, 6.5, 0.6), ahead(8, 6.7, 0.6), ahead(-11, 5.2, 0), ahead(-11, 5.6, 0), 66, true, -4},
 		{19.17, 21.84, V(DX + 0.4, 5.4, DZ - 23.0), V(DX + 0.4, 5.4, DZ - 21.5), V(DX, 6.0, DZ), V(DX, 6.0, DZ), 56},
-		{21.84, 23.30, V(DX + 0.3, 6.0, DZ - 19.0), V(DX + 0.3, 4.8, DZ - 10.0), V(DX, 6.0, DZ), V(DX, 3.8, DZ), 56},
+		{21.84, 23.30, V(DX + 0.3, 6.4, DZ - 22.0), V(DX + 0.3, 4.8, DZ - 10.0), V(DX, 7.0, DZ), V(DX, 3.8, DZ), 56},
 		{23.30, 27.00, V(DX, 4.0, DZ - 9.6), V(DX, 4.2, DZ - 10.6), V(DX, 3.2, DZ - 1), V(DX, 3.4, DZ - 1), 56},
 	}
 end
