@@ -45,15 +45,25 @@ local function setNeck(c, len)
 	n.part.CFrame = CFrame.new((base.Position + top.Position) / 2) * (base - base.Position) * CFrame.Angles(0, 0, math.pi / 2)
 end
 
-local function label(anchor, text, col, size)
-	local bb = Instance.new("BillboardGui"); bb.Size = UDim2.fromScale(size, size * 0.5); bb.AlwaysOnTop = true; bb.LightInfluence = 0; bb.Adornee = anchor; bb.Parent = anchor
+-- BillboardGuis don't show up in Studio captures, so labels are camera-facing parts with a SurfaceGui
+local function label(_, text, col, size)
+	local p = part(V(4, 2, 0.05), C(0, 0, 0)); p.Transparency = 1
+	local sg = Instance.new("SurfaceGui"); sg.Face = Enum.NormalId.Front; sg.AlwaysOnTop = true; sg.LightInfluence = 0
+	sg.SizingMode = Enum.SurfaceGuiSizingMode.FixedSize; sg.CanvasSize = Vector2.new(400, 200); sg.Parent = p
 	local l = Instance.new("TextLabel"); l.Size = UDim2.fromScale(1, 1); l.BackgroundTransparency = 1; l.Font = Enum.Font.FredokaOne; l.TextScaled = true
-	l.TextColor3 = col; l.TextStrokeTransparency = 0; l.TextStrokeColor3 = C(20, 20, 30); l.Text = text; l.Parent = bb
-	local st = Instance.new("UIStroke"); st.Thickness = 4; st.Color = C(255, 255, 255); st.Parent = l
-	return {gui = bb, lab = l, anchor = anchor}
+	l.TextColor3 = col; l.TextStrokeTransparency = 1; l.Text = text; l.Parent = sg
+	local st = Instance.new("UIStroke"); st.Thickness = 10; st.Color = C(20, 20, 30); st.Parent = l
+	return {p = p, lab = l, frac = size}
 end
-local function anchorPart() local a = part(V(0.2, 0.2, 0.2), C(0, 0, 0)); a.Transparency = 1; return a end
-local function show(lb, pos, on, text) lb.anchor.Position = on and pos or V(0, -300, 0); lb.gui.Enabled = on; if text then lb.lab.Text = text end end
+local function anchorPart() return nil end
+local function show(lb, pos, on, text)
+	if not on then lb.p.CFrame = CFrame.new(0, -300, 0); return end
+	if text then lb.lab.Text = text end
+	local cam = workspace.CurrentCamera
+	local w = lb.frac * (pos - cam.CFrame.Position).Magnitude * math.tan(math.rad(cam.FieldOfView / 2)) * 1.12 -- fraction of the vertical crop's width
+	lb.p.Size = V(w, w * 0.5, 0.05)
+	lb.p.CFrame = CFrame.lookAt(pos, pos - cam.CFrame.LookVector)
+end
 
 local function buildPlane(w)
 	local m = Instance.new("Model"); m.Name = "Plane"
@@ -90,9 +100,9 @@ function EP.setup(E)
 	P.post = {}
 	for _, p in ipairs(workspace.Town.Props:GetChildren()) do if p:IsA("BasePart") and p.Position.X > -24 and p.Position.X < 4 and math.abs(p.Position.Z - 12.8) < 0.4 then table.insert(P.post, {p = p, cf = p.CFrame}); p.CFrame = p.CFrame + V(0, -300, 0) end end
 	P.candy = part(V(0.5, 0.5, 0.5), C(255, 80, 160), Enum.Material.Neon, Enum.PartType.Ball, w)
-	P.noA = anchorPart(); P.no = label(P.noA, "NO", C(255, 60, 60), 5)
-	P.yesA = anchorPart(); P.yes = label(P.yesA, "YES 💚", C(80, 230, 110), 7)
-	P.askA = anchorPart(); P.ask = label(P.askA, "🍬?", C(255, 255, 255), 3.5)
+	P.noA = anchorPart(); P.no = label(P.noA, "NO", C(255, 60, 60), 0.55)
+	P.yesA = anchorPart(); P.yes = label(P.yesA, "YES 💚", C(80, 230, 110), 0.75)
+	P.askA = anchorPart(); P.ask = label(P.askA, "🍬?", C(255, 255, 255), 0.6)
 	popPart = part(V(1, 1, 1), C(0, 0, 0), nil, nil, w); popPart.Transparency = 1
 	popEm = Instance.new("ParticleEmitter"); popEm.Rate = 0; popEm.Lifetime = NumberRange.new(0.5, 1.0); popEm.Speed = NumberRange.new(8, 16)
 	popEm.SpreadAngle = Vector2.new(180, 180); popEm.Size = NumberSequence.new({NumberSequenceKeypoint.new(0, 1.0), NumberSequenceKeypoint.new(1, 0)})

@@ -30,11 +30,11 @@ local function card(w, h)
 	return p, sg
 end
 local function label(_, text, col, size, stroke)
-	local p, sg = card(size, size * 0.4)
+	local p, sg = card(5, 2)
 	local l = Instance.new("TextLabel"); l.Size = UDim2.fromScale(1, 1); l.BackgroundTransparency = 1; l.Font = Enum.Font.FredokaOne; l.TextScaled = true
 	l.TextColor3 = col; l.TextStrokeTransparency = 1; l.Text = text; l.Parent = sg
 	local st = Instance.new("UIStroke"); st.Thickness = 10; st.Color = stroke or C(20, 40, 20); st.Parent = l
-	return {p = p, lab = l, w = size, h = size * 0.4}
+	return {p = p, lab = l, frac = size}
 end
 local function tag(_, text)
 	local p, sg = card(1.2, 0.76)
@@ -50,9 +50,12 @@ local function show(lb, pos, on, text, scale)
 	if not on then lb.p.CFrame = CFrame.new(0, -300, 0); return end
 	if text then lb.lab.Text = text end
 	local s = scale or 1
-	lb.p.Size = V(lb.w * s, lb.h * s, 0.05)
-	local cam = workspace.CurrentCamera.CFrame
-	lb.p.CFrame = CFrame.lookAt(pos, pos - cam.LookVector)
+	local cam = workspace.CurrentCamera
+	if lb.frac then -- size as a fraction of the vertical crop's width
+		local w = lb.frac * s * (pos - cam.CFrame.Position).Magnitude * math.tan(math.rad(cam.FieldOfView / 2)) * 1.12
+		lb.p.Size = V(w, w * 0.4, 0.05)
+	else lb.p.Size = V(lb.w * s, lb.h * s, 0.05) end
+	lb.p.CFrame = CFrame.lookAt(pos, pos - cam.CFrame.LookVector)
 end
 local function money(n)
 	local s = tostring(math.floor(n)); local out = s:reverse():gsub("(%d%d%d)", "%1,"):reverse()
@@ -113,11 +116,11 @@ function EP.setup(E)
 	P.chain = part(V(1.2, 0.18, 0.18), C(255, 200, 40), Enum.Material.Neon, nil, w)
 	P.shades = part(V(1.15, 0.28, 0.12), C(15, 15, 20), Enum.Material.Glass, nil, w)
 	-- labels
-	P.cntA = anchorPart(); P.cnt = label(P.cntA, "$0", C(120, 255, 120), 5.5)
-	P.cnt2A = anchorPart(); P.cnt2 = label(P.cnt2A, "$0", C(120, 255, 120), 4.5)
-	P.plusA = anchorPart(); P.plus = label(P.plusA, "+$1", C(140, 255, 140), 3)
+	P.cntA = anchorPart(); P.cnt = label(P.cntA, "$0", C(120, 255, 120), 0.85)
+	P.cnt2A = anchorPart(); P.cnt2 = label(P.cnt2A, "$0", C(120, 255, 120), 0.8)
+	P.plusA = anchorPart(); P.plus = label(P.plusA, "+$1", C(140, 255, 140), 0.4)
 	P.sayA = {}; P.say = {}
-	for i = 1, 4 do P.sayA[i] = anchorPart(); P.say[i] = label(P.sayA[i], "BRO!", C(255, 255, 255), 4, C(30, 30, 40)) end
+	for i = 1, 4 do P.sayA[i] = anchorPart(); P.say[i] = label(P.sayA[i], "BRO!", C(255, 255, 255), 0.6, C(30, 30, 40)) end
 	P.tagA = anchorPart(); P.tag = tag(P.tagA, "BRO")
 	P.tag2A = anchorPart(); P.tag2 = tag(P.tag2A, "MOM")
 	P.tag3A = anchorPart(); P.tag3 = tag(P.tag3A, "NOVA")
