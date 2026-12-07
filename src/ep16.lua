@@ -39,7 +39,7 @@ local function show(lb, pos, on, text, scale)
 	local cam = workspace.CurrentCamera
 	local w = lb.frac * (scale or 1) * (pos - cam.CFrame.Position).Magnitude * math.tan(math.rad(cam.FieldOfView / 2)) * 1.12
 	lb.p.Size = V(w, w * 0.4, 0.05)
-	pos = pos + (cam.CFrame.Position - pos).Unit * 1.0
+	pos = pos + (cam.CFrame.Position - pos).Unit * 4.0
 	lb.p.CFrame = CFrame.lookAt(pos, pos - cam.CFrame.LookVector)
 end
 
