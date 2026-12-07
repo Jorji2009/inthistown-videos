@@ -37,13 +37,13 @@ local function label(_, text, col, size, stroke)
 	return {p = p, lab = l, frac = size}
 end
 local function tag(_, text)
-	local p, sg = card(1.2, 0.76)
+	local p, sg = card(1.0, 0.64)
 	local f = Instance.new("Frame"); f.Size = UDim2.fromScale(1, 1); f.BackgroundColor3 = C(230, 40, 50); f.Parent = sg
 	Instance.new("UICorner", f).CornerRadius = UDim.new(0.12, 0)
 	local h = Instance.new("TextLabel"); h.Size = UDim2.fromScale(1, 0.3); h.BackgroundTransparency = 1; h.Font = Enum.Font.FredokaOne; h.TextScaled = true; h.TextColor3 = C(255, 255, 255); h.Text = "HELLO my name is"; h.Parent = f
 	local w = Instance.new("Frame"); w.Size = UDim2.fromScale(0.92, 0.6); w.Position = UDim2.fromScale(0.04, 0.33); w.BackgroundColor3 = C(255, 255, 255); w.Parent = f
 	local l = Instance.new("TextLabel"); l.Size = UDim2.fromScale(1, 1); l.BackgroundTransparency = 1; l.Font = Enum.Font.FredokaOne; l.TextScaled = true; l.TextColor3 = C(20, 20, 30); l.Text = text; l.Parent = w
-	return {p = p, lab = l, w = 1.2, h = 0.76}
+	return {p = p, lab = l, w = 1.0, h = 0.64}
 end
 local function anchorPart() return nil end
 local function show(lb, pos, on, text, scale)
@@ -55,7 +55,7 @@ local function show(lb, pos, on, text, scale)
 		local w = lb.frac * s * (pos - cam.CFrame.Position).Magnitude * math.tan(math.rad(cam.FieldOfView / 2)) * 1.12
 		lb.p.Size = V(w, w * 0.4, 0.05)
 	else lb.p.Size = V(lb.w * s, lb.h * s, 0.05) end
-	pos = pos + (cam.CFrame.Position - pos).Unit * 1.2 -- nudge toward the camera so heads don't cover it
+	pos = pos + (cam.CFrame.Position - pos).Unit * (lb.frac and 1.2 or 0.25) -- nudge toward the camera so heads don't cover it
 	lb.p.CFrame = CFrame.lookAt(pos, pos - cam.CFrame.LookVector)
 end
 local function money(n)
@@ -117,7 +117,7 @@ function EP.setup(E)
 	P.chain = part(V(1.2, 0.18, 0.18), C(255, 200, 40), Enum.Material.Neon, nil, w)
 	P.shades = part(V(1.15, 0.28, 0.12), C(15, 15, 20), Enum.Material.Glass, nil, w)
 	-- labels
-	P.cntA = anchorPart(); P.cnt = label(P.cntA, "$0", C(120, 255, 120), 1.15)
+	P.cntA = anchorPart(); P.cnt = label(P.cntA, "$0", C(120, 255, 120), 0.95)
 	P.cnt2A = anchorPart(); P.cnt2 = label(P.cnt2A, "$0", C(120, 255, 120), 1.1)
 	P.plusA = anchorPart(); P.plus = label(P.plusA, "+$1", C(140, 255, 140), 0.7)
 	P.sayA = {}; P.say = {}
@@ -175,14 +175,14 @@ function EP.update(E, t)
 	rain(t, 0, 0, 0, false)
 
 	if t < 4.16 then -- the rule: someone yells TYLER
-		E.place(man, TX, SY, TZ, 0); E.place(girl, TX - 1.4, RY, TZ - 3.6, 180)
+		E.place(man, TX, SY, TZ, 0); E.place(girl, TX - 1.6, RY, TZ - 3.6, 196)
 		E.play(man, t < 3.2 and "idle" or "joy"); E.play(girl, "wave")
 		E.face(girl, "happy"); E.face(man, t < 3.2 and "neutral" or "happy")
 		if t > 1.9 and t < 3.0 then show(P.say[1], above(girl, 1.6), true, "TYLER!", 1 + 0.15 * pop(S(t, 1.9, 2.1))) end
-		show(P.cnt, above(man, 2.2), true, money(t < 3.2 and 48211 or 48212), t < 3.2 and 1 or 1 + 0.25 * (1 - S(t, 3.2, 3.6)))
+		show(P.cnt, above(man, 1.7), true, money(t < 3.2 and 48211 or 48212), t < 3.2 and 1 or 1 + 0.25 * (1 - S(t, 3.2, 3.6)))
 		if t >= 3.2 then
 			local u = S(t, 3.2, 4.0)
-			show(P.plus, above(man, 0.6) + V(0.9, u * 2.2, 0), true, "+$1", 1 + 0.4 * (1 - u))
+			show(P.plus, above(man, 0.2) + V(0, u * 1.2, 0), true, "+$1", 1 + 0.4 * (1 - u))
 		end
 		return
 	end
@@ -216,14 +216,12 @@ function EP.update(E, t)
 			if t >= 13.76 then who, i = girl, 2 end
 			if t >= 14.12 then who, i = mom, 3 end
 			E.place(who, BX, RY, BZ - 3.6, 180); E.play(who, "wave"); E.face(who, "happy")
-			E.play(kid, "joy"); E.face(kid, "happy")
 			show(P.say[i], above(who, 1.5), true, i == 3 and "BRO!!!" or "BRO!", 1 + 0.25 * (1 - S(t, ({13.39, 13.76, 14.12})[i], ({13.39, 13.76, 14.12})[i] + 0.2)))
-			show(P.cnt, above(kid, 2.0), true, money(({1, 2, 3})[i]))
-			show(P.tag, chest(kid), true)
+			far(kid) -- reaction shots look from where the kid stands
 		else -- counter explodes
 			E.play(kid, "joy"); E.face(kid, "laugh")
 			show(P.tag, chest(kid), true)
-			show(P.cnt, above(kid, 2.0), true, money(L(3, 9999999, S(t, 14.6, 15.0) ^ 2)), 1.3)
+			show(P.cnt, above(kid, 1.7), true, money(L(3, 9999999, S(t, 14.6, 15.0) ^ 2)), 1.05)
 			rain(t, BX, SY + 1, BZ - 1, true)
 		end
 		return
@@ -231,8 +229,8 @@ function EP.update(E, t)
 
 	-- little brother changed his name to MOM
 	E.place(bro, BX, SY, BZ, 0); E.play(bro, t < 19.92 and "idle" or "joy"); E.face(bro, t < 19.92 and "smile" or "laugh")
-	show(P.tag2, chest(bro), true)
-	E.place(kid, BX + 1.0, RY, BZ - 4.6, -20); E.play(kid, "idle"); E.face(kid, t < 19.92 and "neutral" or "shocked")
+	show(P.tag2, chest(bro), t >= 19.8)
+	E.place(kid, BX + 3.5, RY, BZ - 3.0, 0); E.play(kid, "idle"); E.face(kid, t < 19.92 and "neutral" or "shocked")
 	if t >= 19.92 then
 		E.place(man, BX - 1.35, SY, BZ + 0.2, -70); E.place(girl, BX + 1.35, SY, BZ + 0.2, 70); E.place(mom, BX, SY, BZ + 1.8, 180)
 		for i, c in ipairs({man, girl, mom}) do E.play(c, "wave"); E.face(c, "happy") end
@@ -255,19 +253,20 @@ EP.setup = function(E)
 	local top = RY + PH - 1.3
 	EP.shots = {
 		{0.00, 1.60, V(PX, top + 2.4, PZ - 11), V(PX, top + 2.0, PZ - 8.4), V(PX, top + 3.2, PZ), V(PX, top + 3.3, PZ), 64, false, 3},
-		{1.60, 3.00, V(TX - 1.0, 4.2, TZ + 2.2), V(TX - 1.0, 4.1, TZ + 1.7), V(TX - 1.4, 3.6, TZ - 3.6), V(TX - 1.4, 3.6, TZ - 3.6), 52},
-		{3.00, 4.16, V(TX + 0.9, 4.0, TZ - 7.0), V(TX + 0.8, 3.9, TZ - 6.0), V(TX, 4.2, TZ), V(TX, 4.4, TZ), 52},
+		{1.60, 3.00, V(TX - 2.8, 4.0, TZ + 2.4), V(TX - 2.7, 3.9, TZ + 1.9), V(TX - 1.6, 3.5, TZ - 3.6), V(TX - 1.6, 3.5, TZ - 3.6), 52},
+		{3.00, 4.16, V(TX + 0.4, 4.3, TZ - 3.4), V(TX + 0.3, 4.3, TZ - 2.9), V(TX, 4.6, TZ), V(TX, 4.7, TZ), 64},
 		{4.16, 6.72, V(TX, 3.6, TZ - 5.6), V(TX, 3.4, TZ - 4.4), V(TX, 3.6, TZ), V(TX, 3.8, TZ), 55},
 		{6.72, 8.88, V(BX, 3.2, BZ - 9), V(BX, 3.1, BZ - 7.2), V(BX, 3.4, BZ), V(BX, 3.5, BZ), 50},
 		{8.88, 10.32, V(BX, 5.6, BZ - 4.2), V(BX, 5.6, BZ - 3.6), V(BX, 5.3, BZ), V(BX, 5.3, BZ), 50},
-		{10.32, 13.10, V(BX + 0.4, 3.9, BZ - 4.8), V(BX + 0.3, 3.7, BZ - 4.0), V(BX, 3.5, BZ), V(BX, 3.4, BZ), 52},
+		{10.32, 13.10, V(BX + 0.4, 4.4, BZ - 5.2), V(BX + 0.3, 4.3, BZ - 4.4), V(BX, 4.0, BZ), V(BX, 3.9, BZ), 54},
 		{13.10, 13.76, V(BX + 1.3, 4.2, BZ + 2.2), V(BX + 1.2, 4.2, BZ + 1.8), V(BX, 3.6, BZ - 3.6), V(BX, 3.6, BZ - 3.6), 55, false, -4},
 		{13.76, 14.12, V(BX - 1.3, 3.9, BZ + 2.0), V(BX - 1.2, 3.9, BZ + 1.7), V(BX, 3.3, BZ - 3.6), V(BX, 3.3, BZ - 3.6), 55, false, 4},
 		{14.12, 14.60, V(BX + 1.3, 4.4, BZ + 2.2), V(BX + 1.2, 4.4, BZ + 1.6), V(BX, 3.8, BZ - 3.6), V(BX, 3.8, BZ - 3.6), 52, false, -5},
-		{14.60, 15.04, V(BX, 3.9, BZ - 5.4), V(BX, 3.9, BZ - 4.2), V(BX, 3.9, BZ), V(BX, 4.2, BZ), 58},
-		{15.04, 17.70, V(PX + 5, top + 2.4, PZ - 7), V(PX - 5, top + 2.4, PZ - 7), V(PX, top + 1.8, PZ), V(PX, top + 1.8, PZ), 58},
-		{17.70, 19.92, V(BX, 2.4, BZ - 5.0), V(BX, 2.3, BZ - 3.8), V(BX, 2.0, BZ), V(BX, 2.0, BZ), 50},
-		{19.92, 22.60, V(BX, 3.6, BZ - 7.6), V(BX, 3.8, BZ - 8.6), V(BX, 2.9, BZ), V(BX, 3.2, BZ), 56, false, 2},
+		{14.60, 15.04, V(BX, 4.3, BZ - 6.6), V(BX, 4.3, BZ - 5.4), V(BX, 4.5, BZ), V(BX, 4.7, BZ), 60},
+		{15.04, 17.70, V(PX + 5, top + 3.0, PZ - 8), V(PX - 5, top + 3.0, PZ - 8), V(PX, top + 3.0, PZ), V(PX, top + 3.0, PZ), 60},
+		{17.70, 19.92, V(BX, 3.2, BZ - 5.4), V(BX, 3.1, BZ - 4.4), V(BX, 3.0, BZ), V(BX, 3.0, BZ), 52},
+		{19.92, 21.30, V(BX, 3.6, BZ - 7.6), V(BX, 3.8, BZ - 8.4), V(BX, 3.2, BZ), V(BX, 3.4, BZ), 56, false, 2},
+		{21.30, 22.60, V(BX + 3.5, 3.9, BZ - 6.0), V(BX + 3.5, 3.9, BZ - 5.2), V(BX + 3.5, 3.7, BZ - 3.0), V(BX + 3.5, 3.7, BZ - 3.0), 52, false, -3},
 	}
 end
 
