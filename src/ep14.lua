@@ -127,7 +127,7 @@ function EP.setup(E)
 	E.at(19.6, confetti); E.at(20.6, confetti); E.at(22.5, confetti)
 end
 
-EP.anims = {"idle", "walk", "joy", "laugh", "sad", "wave"}
+EP.anims = {"idle", "gwalk", "joy", "laugh", "sad", "wave"}
 EP.clock = {{0, 0.5}, {40, 0.5}}
 function EP.shake(t)
 	local function k(a, s) return (t >= a and t < a + 0.25) and s * (1 - (t - a) / 0.25) or 0 end
@@ -144,7 +144,7 @@ local function runLine(E, t, list, lead, lane)
 	for i, c in ipairs(list) do
 		local x, z = runnerPos(i, lead, lane)
 		local bob = math.abs(math.sin(t * 9 + i)) * 0.35
-		E.place(c, x, RY, z, -90, bob); E.play(c, "walk", 0.1, 2.6)
+		E.place(c, x, RY, z, -90, bob); E.play(c, "gwalk", 0.1, 2.6)
 		E.face(c, "happy")
 	end
 end
@@ -200,7 +200,7 @@ function EP.update(E, t)
 		if t >= 8.8 then who, t0 = man, 8.8 end
 		if t >= 9.52 then who, t0, sp = gma, 9.52, 13 end
 		local lead = 60 + sp * (t - t0)
-		E.place(who, lead, RY, RZ, -90, math.abs(math.sin(t * 10)) * 0.35); E.play(who, "walk", 0.1, who == gma and 3.4 or 2.6); E.face(who, who == gma and "determined" or "happy")
+		E.place(who, lead, RY, RZ, -90, math.abs(math.sin(t * 10)) * 0.35); E.play(who, "gwalk", 0.1, who == gma and 3.4 or 2.6); E.face(who, who == gma and "determined" or "happy")
 		glowFor({who})
 		show(P.name, above(who, 1.5), true, who == mom and "MOM" or (who == man and "DAD" or "GRANDMA"))
 		P.lead = lead
