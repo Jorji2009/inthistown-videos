@@ -25,7 +25,8 @@ local function at(x, y, z) return CFrame.new(OX + x, y, OZ + z) end
 local STONE, DSTONE, COB = C(150, 145, 135), C(105, 100, 95), C(125, 118, 110)
 
 -- ground, main street (x axis) and cross street toward the castle (z axis)
-P(V(420, 2, 360), at(0, -1, 0), C(95, 135, 70), Enum.Material.Grass)
+P(V(420, 2, 236), at(0, -1, 63), C(95, 135, 70), Enum.Material.Grass) -- ends at the quay (z -55)
+P(V(420, 6, 130), at(0, -6, -120), C(194, 178, 128), Enum.Material.Sand) -- sea bed, top y -3
 P(V(240, 0.4, 16), at(0, 0.2, 0), COB, Enum.Material.Cobblestone)
 P(V(16, 0.4, 70), at(0, 0.21, 43), COB, Enum.Material.Cobblestone)
 P(V(60, 0.4, 44), at(0, 0.22, 100), COB, Enum.Material.Cobblestone) -- courtyard
@@ -110,8 +111,8 @@ P(V(1, 22, 16), at(WX + 7.2, 11, 0), C(60, 45, 35), Enum.Material.Wood, nil, wal
 local harbour = Instance.new("Model"); harbour.Name = "Harbour"; harbour.Parent = M
 local HZ = -60
 P(V(240, 3, 10), at(0, -0.5, HZ), STONE, Enum.Material.Cobblestone, nil, harbour) -- quay top y 1
-local water = P(V(420, 1, 120), at(0, -2.5, HZ - 65), C(40, 110, 170), Enum.Material.Glass, nil, harbour)
-water.Transparency = 0.15; water.Reflectance = 0.15
+local water = P(V(420, 0.6, 120), at(0, -1.3, HZ - 65), C(40, 110, 170), Enum.Material.Glass, nil, harbour)
+water.Transparency = 0.25; water.Reflectance = 0.2; water.CanCollide = false
 P(V(8, 0.6, 30), at(40, 0.7, HZ - 20), C(120, 80, 50), Enum.Material.WoodPlanks, nil, harbour)
 for z = -32, -8, 6 do for _, sx in ipairs({-3.5, 3.5}) do P(V(0.8, 5, 0.8), at(40 + sx, -1.8, HZ + z), C(90, 60, 40), Enum.Material.Wood, nil, harbour) end end
 local ship = Instance.new("Model"); ship.Name = "Ship"; ship.Parent = harbour
