@@ -6,6 +6,7 @@ local kid, mom, man, girl, gma
 local P = {}
 local popPart, popEm, dustEm
 local OX = -1500
+local function KF(c, k) local d = c.ClassicHead:FindFirstChild("face"); if d then d:SetAttribute("Kind", nil) end; E.face(c, k) end
 local SY = 0.42                 -- cobblestone street top
 local SX, SZ = OX - 40, 0       -- street spot for the hook / phone scene
 local CX, CZ = OX - 52, 98      -- courtyard next to the castle keep
@@ -112,7 +113,7 @@ function EP.update(E, t)
 	E.scale(kid, ks); E.scale(mom, ms)
 
 	if t < 1.0 then -- HOOK: a giant kid in the street, the town runs
-		E.place(kid, SX, SY, SZ, -90); E.play(kid, "joy"); E.face(kid, "angry")
+		E.place(kid, SX, SY, SZ, -90); E.play(kid, "joy"); KF(kid, "angry")
 		for i, c in ipairs({man, girl, gma}) do
 			local x = SX + 30 + t * 9 + i * 3
 			E.place(c, x, SY, SZ + ({-3, 2, -1})[i], -90); E.play(c, "gwalk", 0.1, 2.4); E.face(c, "scared")
@@ -129,7 +130,7 @@ function EP.update(E, t)
 	if t < 5.9 then -- Mom took my phone. I got angry.
 		E.place(kid, SX - 1.3, SY, SZ, -90); E.place(mom, SX + 1.4, SY, SZ, 90)
 		E.play(kid, t < 4.9 and "carry" or "idle"); E.play(mom, "idle")
-		E.face(kid, t < 5.5 and "shocked" or "angry"); E.face(mom, "determined")
+		KF(kid, t < 5.5 and "shocked" or "angry"); KF(mom, "determined")
 		local hand = t < 4.9 and kid.RightHand or mom.RightHand
 		local cf = hand.CFrame * CFrame.new(0, -0.5, 0)
 		P.phone.CFrame = cf; P.screen.CFrame = cf * CFrame.new(0, 0, -0.07)
@@ -137,22 +138,22 @@ function EP.update(E, t)
 		return
 	end
 	if t < 10.48 then -- taller than the school / Grounded? Bigger.
-		E.place(kid, CX, SY, CZ, 0); E.play(kid, t < 8.88 and "joy" or "idle"); E.face(kid, t < 8.0 and "laugh" or "angry")
-		E.place(mom, CX + 1, SY, CZ - 8 * ks / 8.8 - 4, 180); E.play(mom, "wave"); E.face(mom, "angry")
+		E.place(kid, CX, SY, CZ, 0); E.play(kid, t < 8.88 and "joy" or "idle"); KF(kid, t < 8.0 and "laugh" or "angry")
+		E.place(mom, CX + 1, SY, CZ - 8 * ks / 8.8 - 4, 180); E.play(mom, "wave"); KF(mom, "angry")
 		if t >= 8.0 and t < 8.88 then show(P.say, above(mom, 1.2), true, "GROUNDED!") end
 		if t >= 9.6 then show(P.say, above(mom, 1.2), true, "NO DESSERT!") end
 		return
 	end
 	if t < 15.28 then -- BIGGER at the wall, then Mom grows even bigger behind
-		E.place(kid, WX + 22, SY, WZ + 8, -90); E.play(kid, t < 12.4 and "joy" or "idle"); E.face(kid, t < 12.4 and "angry" or "scared")
-		E.place(mom, WX + 2, SY, WZ - 18, -70); E.play(mom, "idle"); E.face(mom, "angry")
+		E.place(kid, WX + 22, SY, WZ + 8, -90); E.play(kid, t < 12.4 and "joy" or "idle"); KF(kid, t < 12.4 and "angry" or "scared")
+		E.place(mom, WX + 2, SY, WZ - 18, -70); E.play(mom, "idle"); KF(mom, "angry")
 		if t >= 12.45 then show(P.angry, above(mom, 1.1), true, "ANGRY!!!", 1 + 0.3 * (1 - S(t, 12.45, 12.8))) end
 		return
 	end
 	if t < 19.0 then -- sorry / sorry: giant faces among the clouds
 		E.place(kid, WX + 22, SY, WZ + 8, -90); E.place(mom, WX + 2, SY, WZ - 18, -70)
 		E.play(kid, "sad"); E.play(mom, t < 17.28 and "idle" or "sad")
-		E.face(kid, t < 16.0 and "sad" or "smile"); E.face(mom, t < 17.28 and "angry" or "smile")
+		KF(kid, t < 16.0 and "sad" or "smile"); KF(mom, t < 17.28 and "angry" or "smile")
 		if t >= 15.9 and t < 17.2 then show(P.say, above(kid, 1.0), true, "SORRY...") end
 		if t >= 17.28 then show(P.say, above(mom, 1.0), true, "SORRY...") end
 		return
@@ -160,7 +161,7 @@ function EP.update(E, t)
 	-- shrink into one big hug
 	local u = S(t, 19.0, 19.9)
 	E.place(kid, L(WX + 22, HX - 0.8, u), SY, L(WZ + 8, HZ, u), 90); E.place(mom, L(WX + 2, HX + 0.8, u), SY, L(WZ - 18, HZ, u), -90)
-	E.play(kid, "carry"); E.play(mom, "carry"); E.face(kid, "happy"); E.face(mom, "happy")
+	E.play(kid, "carry"); E.play(mom, "carry"); KF(kid, "happy"); KF(mom, "happy")
 end
 
 EP.shots = {}
