@@ -68,6 +68,7 @@ function EP.setup(E)
 	EP.castList = {kid, mom, man, girl, gma}
 	for _, m in ipairs(workspace:GetChildren()) do if m:IsA("Model") and m.Name:match("^Ep%d") then m:PivotTo(CFrame.new(0, -300, 0)) end end
 	for _, c in ipairs(EP.castList) do for _, g in ipairs(c.ClassicHead:GetChildren()) do if g:IsA("BillboardGui") then g:Destroy() end end end
+	for _, c in ipairs(EP.castList) do local d = c.ClassicHead:FindFirstChild("face"); if d then d:SetAttribute("Kind", nil) end end -- saved Kind without its image would block E.face
 	local oldw = workspace:FindFirstChild("A01"); if oldw then oldw:Destroy() end
 	local w = Instance.new("Model"); w.Name = "A01"; w.Parent = workspace
 	P.phone = part(V(0.5, 0.9, 0.12), C(20, 20, 25), nil, nil, w)
@@ -121,12 +122,12 @@ function EP.update(E, t)
 	if t < 3.6 then -- the rule: the neighbour gets angry and grows x10
 		local u = S(t, 1.76, 2.6)
 		E.scale(man, L(1, 10, back(u)))
-		E.place(man, SX + 20, SY, SZ + 4, 180); E.play(man, "idle"); E.face(man, "angry")
+		E.place(man, SX + 20, SY, SZ + 2, -90); E.play(man, "idle"); E.face(man, "angry")
 		if t >= 1.76 then show(P.x, above(man, 1.4), true, "x10", 1 + 0.3 * (1 - S(t, 2.5, 2.8))) end
 		return
 	end
 	if t < 5.9 then -- Mom took my phone. I got angry.
-		E.place(kid, SX, SY, SZ - 2, 0); E.place(mom, SX, SY, SZ + 2.4, 180)
+		E.place(kid, SX - 1.3, SY, SZ, -90); E.place(mom, SX + 1.4, SY, SZ, 90)
 		E.play(kid, t < 4.9 and "carry" or "idle"); E.play(mom, "idle")
 		E.face(kid, t < 5.5 and "shocked" or "angry"); E.face(mom, "determined")
 		local hand = t < 4.9 and kid.RightHand or mom.RightHand
@@ -136,20 +137,20 @@ function EP.update(E, t)
 		return
 	end
 	if t < 10.48 then -- taller than the school / Grounded? Bigger.
-		E.place(kid, CX, SY, CZ, 180); E.play(kid, t < 8.88 and "joy" or "idle"); E.face(kid, t < 8.0 and "laugh" or "angry")
-		E.place(mom, CX + 1, SY, CZ - 8 * ks / 8.8 - 4, 0); E.play(mom, "wave"); E.face(mom, "angry")
+		E.place(kid, CX, SY, CZ, 0); E.play(kid, t < 8.88 and "joy" or "idle"); E.face(kid, t < 8.0 and "laugh" or "angry")
+		E.place(mom, CX + 1, SY, CZ - 8 * ks / 8.8 - 4, 180); E.play(mom, "wave"); E.face(mom, "angry")
 		if t >= 8.0 and t < 8.88 then show(P.say, above(mom, 1.2), true, "GROUNDED!") end
 		if t >= 9.6 then show(P.say, above(mom, 1.2), true, "NO DESSERT!") end
 		return
 	end
 	if t < 15.28 then -- BIGGER at the wall, then Mom grows even bigger behind
-		E.place(kid, WX + 22, SY, WZ + 8, 90); E.play(kid, t < 12.4 and "joy" or "idle"); E.face(kid, t < 12.4 and "angry" or "scared")
-		E.place(mom, WX + 2, SY, WZ - 18, 60); E.play(mom, "idle"); E.face(mom, "angry")
+		E.place(kid, WX + 22, SY, WZ + 8, -90); E.play(kid, t < 12.4 and "joy" or "idle"); E.face(kid, t < 12.4 and "angry" or "scared")
+		E.place(mom, WX + 2, SY, WZ - 18, -70); E.play(mom, "idle"); E.face(mom, "angry")
 		if t >= 12.45 then show(P.angry, above(mom, 1.1), true, "ANGRY!!!", 1 + 0.3 * (1 - S(t, 12.45, 12.8))) end
 		return
 	end
 	if t < 19.0 then -- sorry / sorry: giant faces among the clouds
-		E.place(kid, WX + 22, SY, WZ + 8, 90); E.place(mom, WX + 2, SY, WZ - 18, 60)
+		E.place(kid, WX + 22, SY, WZ + 8, -90); E.place(mom, WX + 2, SY, WZ - 18, -70)
 		E.play(kid, "sad"); E.play(mom, t < 17.28 and "idle" or "sad")
 		E.face(kid, t < 16.0 and "sad" or "smile"); E.face(mom, t < 17.28 and "angry" or "smile")
 		if t >= 15.9 and t < 17.2 then show(P.say, above(kid, 1.0), true, "SORRY...") end
@@ -168,12 +169,12 @@ EP.setup = function(E)
 	_setup(E)
 	EP.shots = {
 		{0.00, 1.00, V(SX + 36, 2.0, SZ + 7), V(SX + 33, 2.2, SZ + 6), V(SX, 24, SZ), V(SX, 28, SZ), 72, false, 6},
-		{1.00, 3.60, V(SX + 20, 4.0, SZ - 12), V(SX + 20, 3.0, SZ - 18), V(SX + 20, 5, SZ + 4), V(SX + 20, 30, SZ + 4), 64},
-		{3.60, 5.90, V(SX + 2.6, 4.2, SZ - 7.6), V(SX + 2.0, 4.0, SZ - 6.4), V(SX, 3.6, SZ), V(SX, 3.8, SZ - 1), 52},
+		{1.00, 3.60, V(SX + 44, 4.0, SZ + 2), V(SX + 58, 3.0, SZ + 2), V(SX + 20, 5, SZ + 2), V(SX + 20, 32, SZ + 2), 64},
+		{3.60, 5.90, V(SX + 0.4, 4.4, SZ - 9.5), V(SX + 0.3, 4.2, SZ - 8.4), V(SX, 4.0, SZ), V(SX - 0.6, 4.2, SZ), 54},
 		{5.90, 8.00, V(CX + 26, 6, CZ - 60), V(CX + 30, 10, CZ - 78), V(CX + 6, 20, CZ + 10), V(CX + 6, 26, CZ + 10), 62},
 		{8.00, 10.48, V(CX + 4, 1.6, CZ - 24), V(CX + 4, 1.4, CZ - 26), V(CX, 18, CZ), V(CX, 34, CZ), 70, false, -4},
-		{10.48, 12.40, V(WX + 80, 8, WZ + 40), V(WX + 95, 10, WZ + 52), V(WX + 10, 40, WZ), V(WX + 10, 44, WZ), 60},
-		{12.40, 15.28, V(WX + 75, 3, WZ + 26), V(WX + 82, 3, WZ + 30), V(WX + 10, 50, WZ - 6), V(WX + 6, 70, WZ - 10), 72, false, 5},
+		{10.48, 12.40, V(WX + 135, 6, WZ + 3), V(WX + 150, 8, WZ + 3), V(WX + 22, 38, WZ + 6), V(WX + 22, 42, WZ + 6), 62},
+		{12.40, 15.28, V(WX + 160, 4, WZ + 3), V(WX + 175, 4, WZ + 3), V(WX + 14, 40, WZ - 4), V(WX + 6, 62, WZ - 12), 70, false, 5},
 		{15.28, 17.28, function() return kid.ClassicHead.Position + V(26, 2, 14) end, function() return kid.ClassicHead.Position + V(22, 2, 12) end, function() return kid.ClassicHead.Position end, function() return kid.ClassicHead.Position end, 50, true},
 		{17.28, 19.00, function() return mom.ClassicHead.Position + V(34, 0, 26) end, function() return mom.ClassicHead.Position + V(29, 0, 22) end, function() return mom.ClassicHead.Position end, function() return mom.ClassicHead.Position end, 50, true},
 		{19.00, 23.40, V(HX + 1, 6, HZ - 30), V(HX + 0.5, 4.4, HZ - 9), V(HX, 18, HZ), V(HX, 3.6, HZ), 58},
