@@ -6,7 +6,7 @@ local kid, mom, man, girl, gma
 local P = {}
 local popPart, popEm, dustEm
 local OX = -1500
-local function KF(c, k) local d = c.ClassicHead:FindFirstChild("face"); if d then d:SetAttribute("Kind", nil) end; E.face(c, k) end
+local function KF(c, k) local E = EP.E; local d = c.ClassicHead:FindFirstChild("face"); if d then d:SetAttribute("Kind", nil) end; E.face(c, k) end
 local SY = 0.42                 -- cobblestone street top
 local SX, SZ = OX - 40, 0       -- street spot for the hook / phone scene
 local CX, CZ = OX - 52, 98      -- courtyard next to the castle keep
@@ -105,6 +105,7 @@ function EP.shake(t)
 end
 
 function EP.update(E, t)
+	EP.E = E
 	for _, c in ipairs(workspace.Cast:GetChildren()) do far(c) end
 	hide(P.phone); hide(P.screen)
 	show(P.angry, nil, false); show(P.say, nil, false); show(P.x, nil, false)
