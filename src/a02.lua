@@ -74,7 +74,7 @@ local function makeGold(c, w)
 	G[c] = g
 end
 local SP = {{-0.62, 0.30, 0.10, 34}, {-0.35, 0.48, -0.05, 18}, {0, 0.55, 0.05, 0}, {0.35, 0.48, -0.05, -18}, {0.62, 0.30, 0.10, -34}, {-0.2, 0.42, 0.35, 8}, {0.2, 0.42, 0.35, -8}}
-local function gold(c, lvl, flick)
+local function gold(c, lvl, flick, lm)
 	local g = G[c]; if not g then return end
 	for _, h in ipairs(g.hair) do
 		if lvl > 0 then h.p.Color = GOLD; h.p.Material = Enum.Material.Neon else h.p.Color = h.col; h.p.Material = h.mat end
@@ -88,7 +88,7 @@ local function gold(c, lvl, flick)
 			sp.CFrame = hcf * CFrame.new(o[1] * s, (o[2] + 0.35) * s, o[3] * s) * CFrame.Angles(0, 0, math.rad(o[4])) * CFrame.new(0, len * 0.35 * s, 0)
 		else hide(sp) end
 	end
-	g.light.Brightness = ({0, 2.5, 6, 14})[lvl + 1]; g.light.Range = ({0, 14, 26, 60})[lvl + 1]
+	g.light.Brightness = ({0, 0.5, 1.0, 1.8})[lvl + 1] * (lm or 1); g.light.Range = ({0, 9, 14, 24})[lvl + 1]
 end
 
 local lamps = {}
@@ -209,8 +209,8 @@ function EP.update(E, t)
 		E.place(c, f[2], SY, KZ + (i == 1 and 0 or 0.4), f[3])
 		if t < 15.04 then E.play(c, "idle"); F(c, "nervous")
 		elseif not together then E.play(c, "idle"); F(c, t < 16.8 and "nervous" or "determined")
-		elseif t < 19.84 then E.play(c, "joy"); F(c, "scream"); gold(c, 3, t + i)
-		else E.play(c, "laugh"); F(c, "laugh"); gold(c, 3, t + i) end
+		elseif t < 19.84 then E.play(c, "joy"); F(c, "scream"); gold(c, 3, t + i, i == 1 and 1 or 0.35)
+		else E.play(c, "laugh"); F(c, "laugh"); gold(c, 3, t + i, i == 1 and 1 or 0.35) end
 	end
 	if t >= 13.56 and t < 15.04 then show(P.say, above(kid, 2.0), true, "...", 0.6) end
 	if t >= 19.08 and t < 19.84 then show(P.gold, above(kid, 3.2), true, "TOGETHER!", 1 + 0.3 * (1 - S(t, 19.08, 19.35))) end
@@ -225,15 +225,15 @@ local _setup = EP.setup
 EP.setup = function(E)
 	_setup(E)
 	EP.shots = {
-		{0.00, 0.96, V(KX + 1.5, 2.2, KZ + 9.5), V(KX + 1.2, 2.4, KZ + 8.2), V(KX, 3.6, KZ), V(KX, 3.8, KZ), 66},
-		{0.96, 3.92, V(KX + 16, 3.0, KZ + 10), V(KX + 16, 3.0, KZ + 8.5), V(KX + 16, 2.8, KZ), V(KX + 16, 3.2, KZ), 58},
-		{3.92, 5.84, V(KX + 3.5, 2.6, KZ + 7), V(KX + 3, 2.8, KZ + 6), V(KX, 2.2, KZ), V(KX, 2.6, KZ), 56},
-		{5.84, 7.76, V(KX, 3.0, KZ + 7.5), V(KX, 3.0, KZ + 6.2), V(KX, 2.6, KZ), V(KX, 3.0, KZ), 58},
+		{0.00, 0.96, V(KX + 1.2, 3.0, KZ + 8.8), V(KX + 1.0, 3.1, KZ + 7.8), V(KX, 3.7, KZ), V(KX, 3.8, KZ), 66},
+		{0.96, 3.92, V(KX + 16, 3.4, KZ + 9.5), V(KX + 16, 3.4, KZ + 8.2), V(KX + 16, 3.3, KZ), V(KX + 16, 3.5, KZ), 58},
+		{3.92, 5.84, V(KX + 3.0, 3.3, KZ + 7.8), V(KX + 2.6, 3.3, KZ + 7.0), V(KX, 3.2, KZ), V(KX, 3.4, KZ), 56},
+		{5.84, 7.76, V(KX, 3.4, KZ + 8.0), V(KX, 3.4, KZ + 7.0), V(KX, 3.3, KZ), V(KX, 3.5, KZ), 58},
 		{7.76, 9.77, V(KX - 3, 1.4, KZ + 8), V(KX - 1.5, 1.2, KZ + 6), V(KX, 4.0, KZ - 1), V(KX, 4.5, KZ - 1.5), 72, false, -6},
 		{9.77, 11.84, V(KX + 2, 18, KZ + 34), V(KX + 2, 22, KZ + 42), V(KX, 2, KZ), V(KX, 2, KZ), 60},
 		{11.84, 13.56, V(KX + 2, 22, KZ + 42), V(KX + 2, 23, KZ + 44), V(KX, 2, KZ), V(KX, 2, KZ), 60},
-		{13.56, 17.88, V(KX + 2.4, 3.0, KZ + 11), V(KX + 2.4, 3.0, KZ + 8.5), V(KX + 2.4, 2.6, KZ), V(KX + 2.4, 2.9, KZ), 60},
-		{17.88, 19.84, V(KX + 2.4, 2.4, KZ + 8.5), V(KX + 2.4, 3.6, KZ + 15), V(KX + 2.4, 3.4, KZ), V(KX + 2.4, 3.8, KZ), 68},
+		{13.56, 17.88, V(KX + 2.4, 3.4, KZ + 12), V(KX + 2.4, 3.4, KZ + 9.5), V(KX + 2.4, 3.3, KZ), V(KX + 2.4, 3.4, KZ), 60},
+		{17.88, 19.84, V(KX + 2.4, 3.0, KZ + 10), V(KX + 2.4, 4.0, KZ + 16), V(KX + 2.4, 3.8, KZ), V(KX + 2.4, 4.0, KZ), 68},
 		{19.84, 22.40, V(KX + 2, 6, KZ + 20), V(KX + 2, 8, KZ + 26), V(KX + 2, 3, KZ), V(KX + 2, 3, KZ), 62},
 	}
 end
