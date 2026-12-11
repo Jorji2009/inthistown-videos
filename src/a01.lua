@@ -198,7 +198,7 @@ EP.setup = function(E)
 		{12.40, 15.28, V(WX + 160, 4, WZ + 3), V(WX + 175, 4, WZ + 3), V(WX + 14, 40, WZ - 4), V(WX + 6, 62, WZ - 12), 70, false, 5},
 		{15.28, 17.28, function() return kid.ClassicHead.Position + V(84, 4, 34) end, function() return kid.ClassicHead.Position + V(74, 4, 30) end, function() return kid.ClassicHead.Position end, function() return kid.ClassicHead.Position end, 50, true},
 		{17.28, 19.00, function() return mom.ClassicHead.Position + V(140, -8, 80) end, function() return mom.ClassicHead.Position + V(124, -8, 72) end, function() return mom.ClassicHead.Position end, function() return mom.ClassicHead.Position end, 50, true},
-		{19.00, 23.40, V(HX - 1.5, 12, HZ - 40), V(HX - 1.5, 6.0, HZ - 21), V(HX - 4, 9, HZ), V(HX - 1.5, 3.2, HZ), 56},
+		{19.00, 23.40, V(HX - 1.5, 12, HZ - 40), V(HX - 1.2, 5.0, HZ - 14), V(HX - 4, 9, HZ), V(HX - 1.2, 3.2, HZ), 56},
 	}
 end
 
