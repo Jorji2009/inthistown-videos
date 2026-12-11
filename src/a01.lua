@@ -171,7 +171,7 @@ function EP.update(E, t)
 		return
 	end
 	if t < 19.0 then -- sorry / sorry: giant faces among the clouds
-		E.place(kid, WX + 22, SY, WZ + 8, -90); E.place(mom, WX + 2, SY, WZ - 18, -70)
+		if t < 17.28 then E.place(kid, WX + 22, SY, WZ + 8, -90) end; E.place(mom, WX + 2, SY, WZ - 18, -70)
 		E.play(kid, "sad"); E.play(mom, t < 17.28 and "idle" or "sad")
 		KF(kid, t < 16.0 and "sad" or "smile"); KF(mom, t < 17.28 and "angry" or "smile")
 		if t >= 15.9 and t < 17.2 then show(P.say, above(kid, 1.0), true, "SORRY...") end
@@ -180,7 +180,7 @@ function EP.update(E, t)
 	end
 	-- shrink into one big hug
 	local u = S(t, 19.0, 19.5)
-	E.place(kid, L(WX + 22, HX - 0.8, u), SY, L(WZ + 8, HZ, u), 90); E.place(mom, L(WX + 2, HX + 0.8, u), SY, L(WZ - 18, HZ, u), -90)
+	E.place(kid, L(WX + 22, HX - 0.6, u), SY, L(WZ + 8, HZ, u), 90); E.place(mom, L(WX + 2, HX + 0.6, u), SY, L(WZ - 18, HZ, u), -90)
 	E.play(kid, "carry"); E.play(mom, "carry"); KF(kid, "happy"); KF(mom, "happy")
 end
 
@@ -189,16 +189,16 @@ local _setup = EP.setup
 EP.setup = function(E)
 	_setup(E)
 	EP.shots = {
-		{0.00, 1.00, V(SX + 48, 9, SZ + 4), V(SX + 42, 11, SZ + 3), V(SX, 38, SZ), V(SX, 41, SZ), 68, false, 6},
+		{0.00, 1.00, V(SX + 48, 9, SZ + 4), V(SX + 42, 11, SZ + 3), V(SX, 44, SZ), V(SX, 48, SZ), 74, false, 6},
 		{1.00, 3.60, V(SX + 44, 4.0, SZ + 2), V(SX + 82, 4.0, SZ + 2), V(SX + 20, 5, SZ + 2), V(SX + 20, 30, SZ + 2), 64},
-		{3.60, 5.90, V(SX + 7, 4.6, SZ - 7), V(SX + 6.6, 4.4, SZ - 6.2), V(SX + 6, 4.0, SZ), V(SX + 5.4, 4.2, SZ), 56},
+		{3.60, 5.90, V(SX + 6, 5.0, SZ - 11.5), V(SX + 6, 4.8, SZ - 10.5), V(SX + 6, 4.3, SZ), V(SX + 5.6, 4.5, SZ), 56},
 		{5.90, 8.00, V(CX + 26, 6, CZ - 60), V(CX + 30, 10, CZ - 78), V(CX + 6, 20, CZ + 10), V(CX + 6, 26, CZ + 10), 62},
 		{8.00, 10.48, V(CX + 4, 1.6, CZ - 24), V(CX + 4, 1.4, CZ - 26), V(CX, 18, CZ), V(CX, 34, CZ), 70, false, -4},
 		{10.48, 12.40, V(WX + 135, 6, WZ + 3), V(WX + 150, 8, WZ + 3), V(WX + 22, 46, WZ + 6), V(WX + 22, 54, WZ + 6), 62},
 		{12.40, 15.28, V(WX + 160, 4, WZ + 3), V(WX + 175, 4, WZ + 3), V(WX + 14, 40, WZ - 4), V(WX + 6, 62, WZ - 12), 70, false, 5},
-		{15.28, 17.28, function() return kid.ClassicHead.Position + V(56, 6, 26) end, function() return kid.ClassicHead.Position + V(48, 5, 22) end, function() return kid.ClassicHead.Position end, function() return kid.ClassicHead.Position end, 50, true},
+		{15.28, 17.28, function() return kid.ClassicHead.Position + V(84, 4, 34) end, function() return kid.ClassicHead.Position + V(74, 4, 30) end, function() return kid.ClassicHead.Position end, function() return kid.ClassicHead.Position end, 50, true},
 		{17.28, 19.00, function() return mom.ClassicHead.Position + V(72, 4, 44) end, function() return mom.ClassicHead.Position + V(62, 4, 38) end, function() return mom.ClassicHead.Position end, function() return mom.ClassicHead.Position end, 50, true},
-		{19.00, 23.40, V(HX - 2, 14, HZ - 40), V(HX + 0.5, 4.4, HZ - 9), V(HX - 8, 10, HZ), V(HX, 3.6, HZ), 58},
+		{19.00, 23.40, V(HX, 12, HZ - 36), V(HX, 4.6, HZ - 11), V(HX - 4, 9, HZ), V(HX, 3.4, HZ), 60},
 	}
 end
 
