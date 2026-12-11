@@ -133,7 +133,7 @@ function EP.update(E, t)
 	E.scale(kid, ks); E.scale(mom, ms)
 
 	if t < 1.0 then -- HOOK: a giant kid in the street, the town runs
-		E.place(kid, SX, SY, SZ, -90); E.play(kid, "joy"); KF(kid, "angry")
+		E.place(kid, SX, SY, SZ, -90); E.play(kid, "idle"); KF(kid, "angry")
 		for i, c in ipairs({man, girl, gma}) do
 			local x = SX + 30 + t * 9 + i * 3
 			E.place(c, x, SY, SZ + ({-3, 2, -1})[i], -90); E.play(c, "gwalk", 0.1, 2.4); E.face(c, "scared")
@@ -189,7 +189,7 @@ local _setup = EP.setup
 EP.setup = function(E)
 	_setup(E)
 	EP.shots = {
-		{0.00, 1.00, V(SX + 48, 9, SZ + 4), V(SX + 42, 11, SZ + 3), V(SX, 44, SZ), V(SX, 48, SZ), 74, false, 6},
+		{0.00, 1.00, V(SX + 48, 9, SZ + 4), V(SX + 42, 11, SZ + 3), V(SX, 30, SZ), V(SX, 33, SZ), 68, false, 6},
 		{1.00, 3.60, V(SX + 44, 4.0, SZ + 2), V(SX + 82, 4.0, SZ + 2), V(SX + 20, 5, SZ + 2), V(SX + 20, 30, SZ + 2), 64},
 		{3.60, 5.90, V(SX + 6, 5.0, SZ - 11.5), V(SX + 6, 4.8, SZ - 10.5), V(SX + 6, 4.3, SZ), V(SX + 5.6, 4.5, SZ), 56},
 		{5.90, 8.00, V(CX + 26, 6, CZ - 60), V(CX + 30, 10, CZ - 78), V(CX + 6, 20, CZ + 10), V(CX + 6, 26, CZ + 10), 62},
@@ -197,8 +197,8 @@ EP.setup = function(E)
 		{10.48, 12.40, V(WX + 135, 6, WZ + 3), V(WX + 150, 8, WZ + 3), V(WX + 22, 46, WZ + 6), V(WX + 22, 54, WZ + 6), 62},
 		{12.40, 15.28, V(WX + 160, 4, WZ + 3), V(WX + 175, 4, WZ + 3), V(WX + 14, 40, WZ - 4), V(WX + 6, 62, WZ - 12), 70, false, 5},
 		{15.28, 17.28, function() return kid.ClassicHead.Position + V(84, 4, 34) end, function() return kid.ClassicHead.Position + V(74, 4, 30) end, function() return kid.ClassicHead.Position end, function() return kid.ClassicHead.Position end, 50, true},
-		{17.28, 19.00, function() return mom.ClassicHead.Position + V(72, 4, 44) end, function() return mom.ClassicHead.Position + V(62, 4, 38) end, function() return mom.ClassicHead.Position end, function() return mom.ClassicHead.Position end, 50, true},
-		{19.00, 23.40, V(HX, 12, HZ - 36), V(HX, 4.6, HZ - 11), V(HX - 4, 9, HZ), V(HX, 3.4, HZ), 60},
+		{17.28, 19.00, function() return mom.ClassicHead.Position + V(140, -8, 80) end, function() return mom.ClassicHead.Position + V(124, -8, 72) end, function() return mom.ClassicHead.Position end, function() return mom.ClassicHead.Position end, 50, true},
+		{19.00, 23.40, V(HX - 1.5, 12, HZ - 38), V(HX - 1.5, 5.2, HZ - 15), V(HX - 4, 9, HZ), V(HX - 1.5, 3.4, HZ), 60},
 	}
 end
 
