@@ -180,7 +180,7 @@ function EP.update(E, t)
 	end
 	-- shrink into one big hug
 	local u = S(t, 19.0, 19.5)
-	E.place(kid, L(WX + 22, HX - 0.4, u), SY, L(WZ + 8, HZ, u), 90); E.place(mom, L(WX + 2, HX + 0.4, u), SY, L(WZ - 18, HZ, u), -90)
+	E.place(kid, L(WX + 22, HX - 0.7, u), SY, L(WZ + 8, HZ, u), -90); E.place(mom, L(WX + 2, HX + 0.7, u), SY, L(WZ - 18, HZ, u), 90)
 	E.play(kid, "carry"); E.play(mom, "carry"); KF(kid, "happy"); KF(mom, "happy")
 end
 
