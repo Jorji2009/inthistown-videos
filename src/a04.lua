@@ -8,7 +8,7 @@ local popPart, popEm
 local OX = -1500
 local SY = 0.4                    -- cobblestone street
 local GY = 0.0                    -- grass by the harbour
-local KX, KZ = OX + 10, 3.5       -- kid on the street
+local KX, KZ = OX + 10, 0.5       -- kid on the street
 local BX, BZ = OX + 10, -6.5      -- bakery stall across the street
 local DX, DZ = OX + 6, -40        -- dodgeball on the grass by the harbour
 local function far(c) c.HumanoidRootPart.CFrame = CFrame.new(0, -300, 0) end
@@ -184,7 +184,7 @@ function EP.update(E, t)
 
 	if t < 0.96 then -- HOOK: candy in one hand, the other arm stretched right at the camera holding a cookie
 		E.place(kid, KX, SY, KZ, 180); E.play(kid, "idle"); F(kid, "laugh"); wobble(kid, t, 3)
-		local cam = V(KX + 1.2, SY + 3.6, KZ + 9)
+		local cam = V(KX + 1.2, SY + 3.6, KZ + 8)
 		local tip = stretch(kid, "R", cam + V(-1.4, -1.1, -2.2) + V(0, 0.2 * math.sin(t * 9), 0), 0.5, t * 6)
 		P.cookie.CFrame = CFrame.new(tip + V(0, 0.4, 0.5)) * CFrame.Angles(0, math.rad(90), 0)
 		candyAt(kid.LeftHand.CFrame * CFrame.new(0, -0.55, 0))
@@ -287,13 +287,13 @@ local _setup = EP.setup
 EP.setup = function(E)
 	_setup(E)
 	EP.shots = {
-		{0.00, 0.96, V(KX + 1.2, SY + 3.6, KZ + 9), V(KX + 1.0, SY + 3.7, KZ + 8.4), V(KX, SY + 3.4, KZ), V(KX, SY + 3.5, KZ), 70},
+		{0.00, 0.96, V(KX + 1.2, SY + 3.6, KZ + 8), V(KX + 1.0, SY + 3.7, KZ + 7.5), V(KX, SY + 3.4, KZ), V(KX, SY + 3.5, KZ), 70},
 		{0.96, 2.95, V(KX + 0.6, SY + 3.5, KZ + 7.5), V(KX + 0.5, SY + 3.5, KZ + 6.6), V(KX, SY + 3.2, KZ), V(KX, SY + 3.4, KZ), 58},
-		{2.95, 4.08, V(KX + 0.3, SY + 3.4, KZ + 9), V(KX + 0.3, SY + 3.6, KZ + 10), V(KX, SY + 3.0, KZ), V(KX, SY + 3.2, KZ), 62},
-		{4.08, 6.13, V(KX, SY + 3.6, KZ + 13), V(KX, SY + 3.8, KZ + 14.5), V(KX, SY + 3.0, KZ), V(KX, SY + 3.2, KZ), 66},
+		{2.95, 4.08, V(KX + 0.3, SY + 3.4, KZ + 8), V(KX + 0.3, SY + 3.6, KZ + 8.5), V(KX, SY + 3.0, KZ), V(KX, SY + 3.2, KZ), 66},
+		{4.08, 6.13, V(KX, SY + 3.6, KZ + 8.5), V(KX, SY + 4.2, KZ + 8.8), V(KX, SY + 3.4, KZ), V(KX, SY + 3.6, KZ), 82},
 		{6.13, 8.20, V(KX + 9, SY + 5, KZ + 1), V(KX + 9.5, SY + 5.2, KZ + 0.5), V(KX, SY + 2.8, (KZ + BZ) / 2), V(KX, SY + 2.8, (KZ + BZ) / 2), 66},
 		{8.20, 9.20, V(KX + 0.5, SY + 3.4, KZ + 7.5), V(KX + 0.4, SY + 3.4, KZ + 6.8), V(KX, SY + 3.0, KZ), V(KX, SY + 3.2, KZ), 58},
-		{9.20, 10.60, V(KX + 40, 18, -16), V(KX + 44, 20, -18), V(KX, 14, -14), V(KX, 10, -24), 64},
+		{9.20, 10.60, V(KX + 46, 13, -6), V(KX + 50, 14, -8), V(KX, 16, -14), V(KX, 10, -26), 64},
 		{10.60, 14.00, V(DX + 4.5, GY + 4, DZ + 14), V(DX + 4.2, GY + 4.6, DZ + 16), V(DX + 4, GY + 3.4, DZ + 2), V(DX + 4, GY + 3.6, DZ + 2), 66},
 		{14.00, 15.76, V(DX + 2.8, GY + 3.3, DZ + 9.5), V(DX + 2.8, GY + 3.3, DZ + 8.8), V(DX + 2.8, GY + 3.0, DZ + 2.3), V(DX + 2.8, GY + 3.1, DZ + 2.3), 58},
 		{15.76, 16.80, V(DX + 1, GY + 3.2, DZ - 7), V(DX + 1.2, GY + 3.4, DZ - 7.5), V(DX - 1, GY + 2.6, DZ + 10), V(DX - 1, GY + 2.6, DZ + 10), 64},
