@@ -68,7 +68,7 @@ for i = 1, NCL do
 	local row = math.floor((i - 1) / 6); local col = (i - 1) % 6
 	SPOT[i] = V(KX - 7.5 + col * 3 + (row % 2) * 1.5, 0, KZ + 3 + row * 2.6)
 end
-SPOT[1] = V(KX + 2.4, 0, KZ); SPOT[2] = V(KX + 4.6, 0, KZ + 0.6); SPOT[3] = V(KX - 2.6, 0, KZ + 0.8)
+SPOT[1] = V(KX - 2.4, 0, KZ); SPOT[2] = V(KX - 4.6, 0, KZ + 0.6); SPOT[3] = V(KX - 6.8, 0, KZ + 0.4)
 -- when each clone pops in
 local function born(i)
 	if i == 1 then return 3.2 elseif i == 2 then return 6.16 elseif i == 3 then return 7.6 end
@@ -124,7 +124,7 @@ function EP.setup(E)
 end
 
 EP.anims = {"idle", "joy", "sad", "wave", "gwalk", "sit", "laugh"}
-EP.clock = {{0, 17.4}, {30, 17.4}}
+EP.clock = {{0, 15.2}, {30, 15.2}}
 function EP.shake(t)
 	local function k(a, s, d) d = d or 0.3; return (t >= a and t < a + d) and s * (1 - (t - a) / d) or 0 end
 	local m = math.max(k(3.2, 0.12), k(6.16, 0.12), k(7.6, 0.12), k(9.12, 0.35, 0.5), k(11.59, 0.35), k(12.08, 0.4), k(12.61, 0.5))
@@ -171,7 +171,7 @@ function EP.update(E, t)
 	end
 	if t < 8.4 then -- School? Chores?
 		E.place(kid, KX, SY, KZ, 0); E.play(kid, "idle"); F(kid, "angry")
-		E.place(mom, KX - 3.2, SY, KZ - 0.6, -60); E.play(mom, "idle"); F(mom, "smile")
+		E.place(mom, KX + 3.2, SY, KZ - 0.6, 60); E.play(mom, "idle"); F(mom, "smile")
 		local hand = mom.RightHand.CFrame
 		if t < 6.88 then
 			P.bag.CFrame = hand * CFrame.new(0, -0.9, 0)
@@ -185,14 +185,14 @@ function EP.update(E, t)
 	end
 	if t < 10.0 then -- Dentist? CLONE!
 		E.place(kid, KX, SY, KZ, 0); E.play(kid, "idle"); F(kid, t < 9.12 and "nervous" or "shocked")
-		E.place(mom, KX - 3.2, SY, KZ - 0.6, -60); E.play(mom, "idle"); F(mom, t < 9.12 and "smile" or "shocked")
+		E.place(mom, KX + 3.2, SY, KZ - 0.6, 60); E.play(mom, "idle"); F(mom, t < 9.12 and "smile" or "shocked")
 		if t < 9.12 then show(P.dentist, above(mom, 1.5), true) end
 		clonesAt(upTo(t), "idle", "laugh", 0)
 		return
 	end
 	if t < 11.52 then -- now there are fifty of me
 		E.place(kid, KX, SY, KZ, 0); E.play(kid, "idle"); F(kid, "nervous")
-		E.place(mom, KX - 3.2, SY, KZ - 0.6, -60); E.play(mom, "idle"); F(mom, "shocked")
+		E.place(mom, KX + 3.2, SY, KZ - 0.6, 60); E.play(mom, "idle"); F(mom, "shocked")
 		clonesAt(NCL, "wave", "happy", 0)
 		return
 	end
@@ -233,17 +233,17 @@ local _setup = EP.setup
 EP.setup = function(E)
 	_setup(E)
 	EP.shots = {
-		{0.00, 0.96, V(KX + 1, 4.6, KZ - 15), V(KX + 0.8, 4.4, KZ - 13), V(KX, 3.6, KZ + 4), V(KX, 3.6, KZ + 4), 68},
-		{0.96, 4.56, V(KX + 1.2, 3.4, KZ - 8.5), V(KX + 1.4, 3.4, KZ - 8.0), V(KX + 1.2, 3.1, KZ), V(KX + 1.2, 3.2, KZ), 58},
-		{4.56, 8.40, V(KX, 3.6, KZ - 11), V(KX + 0.6, 3.6, KZ - 11.5), V(KX + 0.3, 3.0, KZ), V(KX + 0.6, 3.0, KZ), 62},
-		{8.40, 10.00, V(KX, 4.0, KZ - 13), V(KX, 5.0, KZ - 16), V(KX, 3.0, KZ + 2), V(KX, 3.0, KZ + 3), 64},
-		{10.00, 11.52, V(KX + 14, 18, KZ - 34), V(KX + 6, 16, KZ - 30), V(KX, 2, KZ + 5), V(KX, 2, KZ + 5), 58},
+		{0.00, 0.96, V(KX + 0.6, 3.4, KZ - 8.5), V(KX + 0.5, 3.5, KZ - 7.6), V(KX, 3.4, KZ + 3), V(KX, 3.4, KZ + 3), 72},
+		{0.96, 4.56, V(KX - 1.0, 3.4, KZ - 9), V(KX - 1.2, 3.4, KZ - 8.5), V(KX - 1.0, 3.1, KZ), V(KX - 1.2, 3.2, KZ), 58},
+		{4.56, 8.40, V(KX - 1.5, 3.8, KZ - 12), V(KX - 2.2, 3.8, KZ - 12.5), V(KX - 1.5, 3.0, KZ), V(KX - 2.2, 3.0, KZ), 62},
+		{8.40, 10.00, V(KX - 1, 4.2, KZ - 13), V(KX - 1, 5.0, KZ - 15), V(KX - 1, 3.0, KZ + 3), V(KX - 1, 3.0, KZ + 4), 64},
+		{10.00, 11.52, V(KX + 4, 12, KZ - 10), V(KX + 2, 13, KZ - 11), V(KX, 1, KZ + 7), V(KX, 1, KZ + 7), 70},
 		{11.52, 13.68, V(KX + 1, 2.2, KZ - 13), V(KX + 0.6, 2.4, KZ - 12), V(KX, 4.4, KZ + 5), V(KX, 4.6, KZ + 5), 74},
-		{13.68, 15.60, V(KX + 10, 9, KZ - 22), V(KX - 6, 10, KZ - 26), V(KX - 6, 2, KZ + 4), V(KX - 26, 2, KZ + 4), 62},
-		{15.60, 17.40, V(KX - 2, 6, KZ - 22), V(KX - 1, 4.5, KZ - 14), V(KX, 2.6, KZ), V(KX, 2.8, KZ), 58},
-		{17.40, 18.40, V(KX + 0.8, 2.6, KZ - 7), V(KX + 0.6, 2.5, KZ - 6.2), V(KX, 1.9, KZ), V(KX, 1.9, KZ), 58},
+		{13.68, 15.60, V(KX + 6, 7, KZ - 10), V(KX - 8, 8, KZ - 10), V(KX - 8, 2, KZ + 5), V(KX - 30, 2, KZ + 5), 64},
+		{15.60, 17.40, V(KX - 1, 6, KZ - 11.5), V(KX - 0.5, 4.2, KZ - 10), V(KX, 2.6, KZ), V(KX, 2.8, KZ), 58},
+		{17.40, 18.40, V(KX + 0.8, 2.4, KZ - 8.5), V(KX + 0.6, 2.4, KZ - 8), V(KX, 1.8, KZ), V(KX, 1.8, KZ), 58},
 		{18.40, 21.30, V(KX + 0.8, 3.4, KZ - 7.5), V(KX + 0.5, 3.4, KZ - 6.6), V(KX, 3.2, KZ), V(KX, 3.3, KZ), 58},
-		{21.30, 22.90, V(KX + 4, 5, KZ - 9), V(KX - 14, 5.5, KZ - 11), V(KX - 12, 2.8, KZ + 2), V(KX - 34, 2.8, KZ + 3), 62},
+		{21.30, 22.90, function() return kid.HumanoidRootPart.Position + V(7, 2.5, -7) end, function() return kid.HumanoidRootPart.Position + V(7, 2.5, -7) end, function() return kid.HumanoidRootPart.Position + V(-12, 0, 3) end, function() return kid.HumanoidRootPart.Position + V(-12, 0, 3) end, 62, true},
 	}
 end
 
