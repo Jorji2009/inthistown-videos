@@ -185,8 +185,8 @@ function EP.update(E, t)
 
 	if t < 0.96 then -- HOOK: candy in one hand, the other arm stretched right at the camera holding a cookie
 		E.place(kid, KX, SY, KZ, 180); E.play(kid, "idle"); F(kid, "laugh"); wobble(kid, t, 3)
-		local cam = V(KX + 0.3, SY + 3.4, KZ + 6.5)
-		local tip = stretch(kid, "R", cam + V(-0.55, -1.35, -3.3) + V(0, 0.15 * math.sin(t * 9), 0), 0.45, t * 6)
+		local cam = V(KX + 0.3, SY + 3.6, KZ + 9)
+		local tip = stretch(kid, "R", cam + V(-0.45, -1.5, -3.2) + V(0, 0.15 * math.sin(t * 9), 0), 1.1, t * 5)
 		P.cookie.CFrame = CFrame.new(tip + V(0.1, 0.35, 0.3)) * CFrame.Angles(0, math.rad(90), 0)
 		candyAt(kid.LeftHand.CFrame * CFrame.new(0, -0.55, 0))
 		return
@@ -288,7 +288,7 @@ local _setup = EP.setup
 EP.setup = function(E)
 	_setup(E)
 	EP.shots = {
-		{0.00, 0.96, V(KX + 0.3, SY + 3.4, KZ + 6.5), V(KX + 0.3, SY + 3.5, KZ + 6.1), V(KX + 0.1, SY + 3.0, KZ), V(KX + 0.1, SY + 3.1, KZ), 72},
+		{0.00, 0.96, V(KX + 0.3, SY + 3.6, KZ + 9), V(KX + 0.3, SY + 3.6, KZ + 8.6), V(KX + 0.1, SY + 2.8, KZ + 3), V(KX + 0.1, SY + 2.9, KZ + 3), 66},
 		{0.96, 2.95, V(KX + 0.6, SY + 3.5, KZ + 7.5), V(KX + 0.5, SY + 3.5, KZ + 6.6), V(KX, SY + 3.2, KZ), V(KX, SY + 3.4, KZ), 58},
 		{2.95, 4.08, V(KX + 0.3, SY + 3.4, KZ + 8), V(KX + 0.3, SY + 3.6, KZ + 8.5), V(KX, SY + 3.0, KZ), V(KX, SY + 3.2, KZ), 66},
 		{4.08, 6.13, V(KX, SY + 3.6, KZ + 8.5), V(KX, SY + 4.2, KZ + 8.8), V(KX, SY + 3.4, KZ), V(KX, SY + 3.6, KZ), 82},
