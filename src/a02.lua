@@ -132,8 +132,8 @@ function EP.setup(E)
 	popEm.SpreadAngle = Vector2.new(180, 180); popEm.Size = NumberSequence.new({NumberSequenceKeypoint.new(0, 1.1), NumberSequenceKeypoint.new(1, 0)})
 	popEm.Color = ColorSequence.new(C(255, 220, 90), C(255, 255, 220)); popEm.LightEmission = 1; popEm.Texture = "rbxasset://textures/particles/sparkles_main.dds"; popEm.Parent = popPart
 	local function burst(c, n) return function() popPart.Position = c.ClassicHead.Position + V(0, 1, 0); popEm:Emit(n) end end
-	E.at(0.02, burst(kid, 40)); E.at(2.72, burst(girl, 40)); E.at(5.04, burst(kid, 25)); E.at(7.09, burst(kid, 45)); E.at(7.9, burst(kid, 70))
-	E.at(17.9, function() for _, c in ipairs({kid, mom, man, gma}) do popPart.Position = c.ClassicHead.Position + V(0, 1, 0); popEm:Emit(40) end end)
+	E.at(0.3, burst(kid, 18)); E.at(2.72, burst(girl, 40)); E.at(5.04, burst(kid, 25)); E.at(7.09, burst(kid, 25)); E.at(7.9, burst(kid, 30))
+	E.at(17.9, function() for _, c in ipairs({kid, mom, man, gma}) do popPart.Position = c.ClassicHead.Position + V(0, 1.5, 0); popEm:Emit(15) end end)
 end
 
 EP.anims = {"idle", "joy", "sad", "wave", "read", "laugh"}
@@ -158,7 +158,7 @@ function EP.update(E, t)
 	for c in pairs(G) do gold(c, 0) end
 
 	if t < 0.96 then -- HOOK: mid-scream, hair blazing gold, the street lit up
-		E.place(kid, KX, SY, KZ, 180); E.play(kid, "joy", 0); F(kid, "scream"); gold(kid, 3, t)
+		E.place(kid, KX, SY, KZ, 180); E.play(kid, "idle", 0); F(kid, "scream"); gold(kid, 3, t)
 		E.place(girl, KX + 6, SY, KZ + 1.5, 120); E.play(girl, "sad"); F(girl, "shocked")
 		E.place(buddy, KX - 6, SY, KZ + 1.5, -120); E.play(buddy, "sad"); F(buddy, "shocked")
 		return
@@ -167,12 +167,12 @@ function EP.update(E, t)
 		local gx = KX + 16
 		E.place(girl, gx, SY, KZ, 180)
 		if t < 1.56 then E.play(girl, "idle"); F(girl, "smile")
-		else E.play(girl, "joy"); F(girl, "scream"); gold(girl, t >= 2.72 and 2 or 0, t) end
+		else E.play(girl, "idle"); F(girl, "scream"); gold(girl, t >= 2.72 and 2 or 0, t) end
 		if t >= 2.75 then show(P.gold, above(girl, 2.6), true, "GOLD!", 1 + 0.3 * (1 - S(t, 2.75, 3.0))) end
 		return
 	end
 	if t < 5.84 then -- I stubbed my toe. Gold.
-		E.place(kid, KX, SY, KZ, 200); E.play(kid, t < 4.48 and "idle" or "sad"); F(kid, t < 4.48 and "smile" or "scream"); gold(kid, t >= 5.04 and 1 or 0)
+		E.place(kid, KX, SY, KZ, 200); E.play(kid, "idle"); F(kid, t < 4.48 and "smile" or "scream"); gold(kid, t >= 5.04 and 1 or 0)
 		if t >= 4.5 and t < 5.04 then show(P.say, above(kid, 1.6), true, "OUCH!") end
 		if t >= 5.04 then show(P.gold, above(kid, 1.9), true, "GOLD.", 0.8) end
 		return
@@ -183,19 +183,19 @@ function EP.update(E, t)
 			E.play(kid, "read"); F(kid, t < 6.32 and "smile" or "shocked")
 			local cf = kid.RightHand.CFrame * CFrame.new(0, -0.55, -0.1) * CFrame.Angles(math.rad(-70), 0, 0)
 			P.phone.CFrame = cf; P.screen.CFrame = cf * CFrame.new(0, 0, 0.07)
-		else E.play(kid, "joy"); F(kid, "scream") end
+		else E.play(kid, "idle"); F(kid, "scream") end
 		gold(kid, t >= 7.09 and 2 or 1, t)
 		if t >= 7.1 then show(P.gold, above(kid, 2.6), true, "BRIGHTER!", 1 + 0.3 * (1 - S(t, 7.1, 7.4))) end
 		return
 	end
 	if t < 9.77 then -- MOM, WHERE'S MY CHARGER?!
-		E.place(kid, KX, SY, KZ + 0.5, 180); E.play(kid, "joy"); F(kid, "scream"); gold(kid, 3, t)
+		E.place(kid, KX, SY, KZ + 0.5, 180); E.play(kid, "idle"); F(kid, "scream"); gold(kid, 3, t)
 		E.place(mom, KX + 1, SY, -11.7, 180); E.play(mom, "sad"); F(mom, "shocked")
 		return
 	end
 	if t < 12.84 then -- I lit up the whole street / then the power went out
 		local lit = t < 11.84
-		E.place(kid, KX, SY, KZ, 180); E.play(kid, lit and "joy" or "idle"); F(kid, lit and "scream" or "smile"); gold(kid, lit and 3 or 0, t)
+		E.place(kid, KX, SY, KZ, 180); E.play(kid, "idle"); F(kid, lit and "scream" or "smile"); gold(kid, lit and 3 or 0, t)
 		E.place(girl, KX + 14, SY, KZ, 90); E.play(girl, lit and "sad" or "idle"); F(girl, "shocked")
 		E.place(buddy, KX - 12, SY, KZ, -90); E.play(buddy, lit and "sad" or "idle"); F(buddy, "shocked")
 		E.place(man, KX + 22, SY, 10.5, 180); E.play(man, "idle"); F(man, "shocked")
@@ -209,8 +209,8 @@ function EP.update(E, t)
 		E.place(c, f[2], SY, KZ + (i == 1 and 0 or 0.4), f[3])
 		if t < 15.04 then E.play(c, "idle"); F(c, "nervous")
 		elseif not together then E.play(c, "idle"); F(c, t < 16.8 and "nervous" or "determined")
-		elseif t < 19.84 then E.play(c, "joy"); F(c, "scream"); gold(c, 3, t + i, i == 1 and 1 or 0.35)
-		else E.play(c, "laugh"); F(c, "laugh"); gold(c, 3, t + i, i == 1 and 1 or 0.35) end
+		elseif t < 19.84 then E.play(c, "idle"); F(c, "scream"); gold(c, 3, t + i, i == 1 and 0.8 or 0)
+		else E.play(c, "joy"); F(c, "laugh"); gold(c, 3, t + i, i == 1 and 0.8 or 0) end
 	end
 	if t >= 13.56 and t < 15.04 then show(P.say, above(kid, 2.0), true, "...", 0.6) end
 	if t >= 19.08 and t < 19.84 then show(P.gold, above(kid, 3.2), true, "TOGETHER!", 1 + 0.3 * (1 - S(t, 19.08, 19.35))) end
