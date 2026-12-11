@@ -208,7 +208,7 @@ function EP.update(E, t)
 	if t < 15.6 then -- they all ran off to school
 		E.place(kid, KX, SY, KZ, 0); E.play(kid, "idle"); F(kid, "shocked")
 		local run = (t - 13.68) * 14
-		for i = 1, NCL do local c, s = CL[i], SPOT[i]; E.place(c, s.X - run - (i % 4) * 1.2, SY, s.Z - 1, -90); E.play(c, "gwalk", 0.1, 2.4); F(c, "laugh") end
+		for i = 1, NCL do local c, s = CL[i], SPOT[i]; E.place(c, s.X - run - (i % 4) * 1.2, SY, s.Z - 1, 90); E.play(c, "gwalk", 0.1, 2.4); F(c, "laugh") end
 		return
 	end
 	if t < 18.4 then -- left me home alone. Bored.
@@ -224,8 +224,8 @@ function EP.update(E, t)
 	end
 	-- he runs to join them; they cheer
 	local x = KX - (t - 21.3) * 13
-	E.place(kid, x, SY, KZ, -90); E.play(kid, "gwalk", 0.1, 2.4); F(kid, "laugh")
-	for i = 1, NCL do local c, s = CL[i], SPOT[i]; E.place(c, s.X - 40, SY, s.Z - 2, 90); E.play(c, "joy"); F(c, "happy") end
+	E.place(kid, x, SY, KZ, 90); E.play(kid, "gwalk", 0.1, 2.4); F(kid, "laugh")
+	for i = 1, NCL do local c, s = CL[i], SPOT[i]; E.place(c, s.X - 40, SY, s.Z - 2, -90); E.play(c, "joy"); F(c, "happy") end
 end
 
 EP.shots = {}
