@@ -6,13 +6,32 @@ local kid, mom, man, girl, gma
 local P = {}
 local popPart, popEm, dustEm
 local OX = -1500
-local function KF(c, k) local E = EP.E; local d = c.ClassicHead:FindFirstChild("face"); if d then d:SetAttribute("Kind", nil) end; E.face(c, k) end
 local SY = 0.42                 -- cobblestone street top
 local SX, SZ = OX - 40, 0       -- street spot for the hook / phone scene
 local CX, CZ = OX - 52, 98      -- courtyard next to the castle keep
 local WX, WZ = OX - 128, 0      -- just inside the great wall
 local HX, HZ = OX + 10, 0       -- hug spot
 
+local rageImg
+local function rage(c)
+	if not rageImg then
+		local AS = game:GetService("AssetService")
+		local img = AS:CreateEditableImage({Size = Vector2.new(256, 256)})
+		local function dot(x, y, r, col) img:DrawCircle(Vector2.new(math.floor(x), math.floor(y)), r, col, 0, Enum.ImageCombineType.BlendSourceOver) end
+		local INK = Color3.fromRGB(15, 10, 10)
+		for k = 0, 40 do local u = k / 40; dot(52 + u * 56, 62 + u * 26, 9, INK); dot(204 - u * 56, 62 + u * 26, 9, INK) end -- thick V brows
+		for _, x in ipairs({84, 172}) do dot(x, 112, 22, INK); dot(x, 112, 17, Color3.new(1, 1, 1)); dot(x, 114, 8, INK) end
+		img:DrawRectangle(Vector2.new(58, 158), Vector2.new(140, 56), INK, 0, Enum.ImageCombineType.BlendSourceOver)
+		img:DrawRectangle(Vector2.new(66, 164), Vector2.new(124, 44), Color3.new(1, 1, 1), 0, Enum.ImageCombineType.BlendSourceOver)
+		for k = 1, 5 do img:DrawRectangle(Vector2.new(66 + k * 20.6, 164), Vector2.new(4, 44), INK, 0, Enum.ImageCombineType.BlendSourceOver) end
+		img:DrawRectangle(Vector2.new(66, 184), Vector2.new(124, 4), INK, 0, Enum.ImageCombineType.BlendSourceOver)
+		for _, p in ipairs({{28, 40}, {228, 40}}) do for k = -1, 1, 2 do for j = 0, 10 do dot(p[1] + k * j * 1.2 + (k > 0 and 6 or -6), p[2] + j * 1.6, 3, Color3.fromRGB(230, 30, 30)) end end end -- anger marks
+		rageImg = img
+	end
+	local d = c.ClassicHead:FindFirstChild("face"); if not d then return end
+	d:SetAttribute("Kind", "rage"); d.TextureContent = Content.fromObject(rageImg)
+end
+local function KF(c, k) if k == "angry" then return rage(c) end; local E = EP.E; local d = c.ClassicHead:FindFirstChild("face"); if d then d:SetAttribute("Kind", nil) end; E.face(c, k) end
 local function far(c) c.HumanoidRootPart.CFrame = CFrame.new(0, -300, 0) end
 local function L(a, b, u) return a + (b - a) * math.clamp(u, 0, 1) end
 local function S(t, a, b) return math.clamp((t - a) / (b - a), 0, 1) end
@@ -170,7 +189,7 @@ local _setup = EP.setup
 EP.setup = function(E)
 	_setup(E)
 	EP.shots = {
-		{0.00, 1.00, V(SX + 34, 22, SZ + 5), V(SX + 29, 26, SZ + 4), V(SX, 34, SZ), V(SX, 37, SZ), 70, false, 6},
+		{0.00, 1.00, V(SX + 48, 9, SZ + 4), V(SX + 42, 11, SZ + 3), V(SX, 30, SZ), V(SX, 34, SZ), 68, false, 6},
 		{1.00, 3.60, V(SX + 44, 4.0, SZ + 2), V(SX + 58, 3.0, SZ + 2), V(SX + 20, 5, SZ + 2), V(SX + 20, 32, SZ + 2), 64},
 		{3.60, 5.90, V(SX + 0.4, 4.4, SZ - 9.5), V(SX + 0.3, 4.2, SZ - 8.4), V(SX, 4.0, SZ), V(SX - 0.6, 4.2, SZ), 54},
 		{5.90, 8.00, V(CX + 26, 6, CZ - 60), V(CX + 30, 10, CZ - 78), V(CX + 6, 20, CZ + 10), V(CX + 6, 26, CZ + 10), 62},
