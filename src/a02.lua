@@ -148,6 +148,8 @@ function EP.setup(E)
 	local tl = Instance.new("TextLabel"); tl.Size = UDim2.fromScale(1, 1); tl.BackgroundTransparency = 1; tl.Font = Enum.Font.FredokaOne; tl.TextScaled = true; tl.Text = "GAME\nOVER"; tl.TextColor3 = C(255, 255, 255); tl.Parent = sg
 	P.say = label("", C(255, 255, 255), 0.75)
 	P.gold = label("GOLD!", GOLD, 0.6, C(150, 70, 10))
+	P.gold2 = label("GOLD.", GOLD, 0.6, C(150, 70, 10)); P.bright = label("BRIGHTER!", GOLD, 0.6, C(150, 70, 10)); P.tog = label("TOGETHER!", GOLD, 0.6, C(150, 70, 10))
+	P.ouch = label("OUCH!", C(255, 255, 255), 0.75); P.dots = label("...", C(255, 255, 255), 0.75)
 	-- sparkle bursts
 	popPart = part(V(1, 1, 1), C(0, 0, 0), nil, nil, w); popPart.Transparency = 1
 	popEm = Instance.new("ParticleEmitter"); popEm.Rate = 0; popEm.Lifetime = NumberRange.new(0.5, 1.1); popEm.Speed = NumberRange.new(8, 18)
@@ -173,7 +175,7 @@ function EP.update(E, t)
 	EP.E = E
 	for _, c in ipairs(workspace.Cast:GetChildren()) do far(c) end
 	hide(P.phone); hide(P.screen)
-	show(P.say, nil, false); show(P.gold, nil, false)
+	for _, k in ipairs({"say", "gold", "gold2", "bright", "tog", "ouch", "dots"}) do show(P[k], nil, false) end
 	for _, c in ipairs({kid, mom, man, gma}) do E.scale(c, c == kid and 0.88 or (c == gma and 0.95 or 1.0)) end
 	E.scale(girl, 0.85); E.scale(buddy, 0.88)
 	power(t < 12.84)
@@ -191,13 +193,13 @@ function EP.update(E, t)
 		E.place(girl, gx, SY, KZ, 180)
 		if t < 1.56 then E.play(girl, "idle"); F(girl, "smile")
 		else E.play(girl, "idle"); F(girl, "scream"); gold(girl, t >= 2.72 and 2 or 0, t) end
-		if t >= 2.75 then show(P.gold, above(girl, 2.6), true, "GOLD!", 1 + 0.3 * (1 - S(t, 2.75, 3.0))) end
+		if t >= 2.75 then show(P.gold, above(girl, 2.6), true, nil, 1 + 0.3 * (1 - S(t, 2.75, 3.0))) end
 		return
 	end
 	if t < 5.84 then -- I stubbed my toe. Gold.
 		E.place(kid, KX, SY, KZ, 200); E.play(kid, "idle"); F(kid, t < 4.48 and "smile" or "scream"); gold(kid, t >= 5.04 and 1 or 0)
-		if t >= 4.5 and t < 5.04 then show(P.say, above(kid, 1.6), true, "OUCH!") end
-		if t >= 5.04 then show(P.gold, above(kid, 1.9), true, "GOLD.", 0.8) end
+		if t >= 4.5 and t < 5.04 then show(P.ouch, above(kid, 1.6), true) end
+		if t >= 5.04 then show(P.gold2, above(kid, 1.9), true, nil, 0.8) end
 		return
 	end
 	if t < 7.76 then -- I lost my game. Brighter!
@@ -208,7 +210,7 @@ function EP.update(E, t)
 			P.phone.CFrame = cf; P.screen.CFrame = cf * CFrame.new(0, 0, 0.07)
 		else E.play(kid, "idle"); F(kid, "scream") end
 		gold(kid, t >= 7.09 and 2 or 1, t)
-		if t >= 7.1 then show(P.gold, above(kid, 2.6), true, "BRIGHTER!", 1 + 0.3 * (1 - S(t, 7.1, 7.4))) end
+		if t >= 7.1 then show(P.bright, above(kid, 2.6), true, nil, 1 + 0.3 * (1 - S(t, 7.1, 7.4))) end
 		return
 	end
 	if t < 9.77 then -- MOM, WHERE'S MY CHARGER?!
@@ -235,8 +237,8 @@ function EP.update(E, t)
 		elseif t < 19.84 then E.play(c, "idle"); F(c, "scream"); gold(c, 3, t + i, i == 1 and 0.8 or 0)
 		else E.play(c, "joy"); F(c, "laugh"); gold(c, 3, t + i, i == 1 and 0.8 or 0) end
 	end
-	if t >= 13.56 and t < 15.04 then show(P.say, above(kid, 2.0), true, "...", 0.6) end
-	if t >= 19.08 and t < 19.84 then show(P.gold, above(kid, 3.2), true, "TOGETHER!", 1 + 0.3 * (1 - S(t, 19.08, 19.35))) end
+	if t >= 13.56 and t < 15.04 then show(P.dots, above(kid, 2.0), true, nil, 0.6) end
+	if t >= 19.08 and t < 19.84 then show(P.tog, above(kid, 3.2), true, nil, 1 + 0.3 * (1 - S(t, 19.08, 19.35))) end
 	if t >= 19.84 then -- neighbours come out to dance in the light
 		E.place(girl, KX + 12, SY, KZ + 3, 150); E.play(girl, "joy"); F(girl, "happy")
 		E.place(buddy, KX - 9, SY, KZ + 3, -150); E.play(buddy, "joy"); F(buddy, "happy")
