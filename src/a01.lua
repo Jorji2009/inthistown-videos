@@ -170,7 +170,7 @@ local _setup = EP.setup
 EP.setup = function(E)
 	_setup(E)
 	EP.shots = {
-		{0.00, 1.00, V(SX + 36, 2.0, SZ + 7), V(SX + 33, 2.2, SZ + 6), V(SX, 24, SZ), V(SX, 28, SZ), 72, false, 6},
+		{0.00, 1.00, V(SX + 34, 22, SZ + 5), V(SX + 29, 26, SZ + 4), V(SX, 34, SZ), V(SX, 37, SZ), 70, false, 6},
 		{1.00, 3.60, V(SX + 44, 4.0, SZ + 2), V(SX + 58, 3.0, SZ + 2), V(SX + 20, 5, SZ + 2), V(SX + 20, 32, SZ + 2), 64},
 		{3.60, 5.90, V(SX + 0.4, 4.4, SZ - 9.5), V(SX + 0.3, 4.2, SZ - 8.4), V(SX, 4.0, SZ), V(SX - 0.6, 4.2, SZ), 54},
 		{5.90, 8.00, V(CX + 26, 6, CZ - 60), V(CX + 30, 10, CZ - 78), V(CX + 6, 20, CZ + 10), V(CX + 6, 26, CZ + 10), 62},
