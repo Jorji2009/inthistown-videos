@@ -10,7 +10,7 @@ local SY = 0.42                 -- cobblestone street top
 local SX, SZ = OX - 40, 0       -- street spot for the hook / phone scene
 local CX, CZ = OX - 52, 98      -- courtyard next to the castle keep
 local WX, WZ = OX - 128, 0      -- just inside the great wall
-local HX, HZ = OX + 10, 0       -- hug spot
+local HX, HZ = OX - 112, 0       -- hug spot
 
 local rageImg
 local function rage(c)
@@ -111,7 +111,7 @@ function EP.setup(E)
 	E.at(8.9, dust(V(CX, SY + 1, CZ), 40))
 	E.at(10.5, dust(V(WX, SY + 1, WZ + 10), 60))
 	E.at(12.45, dust(V(WX - 10, SY + 1, WZ - 20), 70))
-	E.at(19.95, function() popPart.Position = V(HX, SY + 4, HZ); popEm:Emit(90) end)
+	E.at(19.95, function() popPart.Position = V(HX, SY + 7.5, HZ); popEm:Emit(45) end)
 end
 
 EP.anims = {"idle", "joy", "sad", "wave", "carry", "gwalk", "laugh"}
@@ -148,7 +148,7 @@ function EP.update(E, t)
 		return
 	end
 	if t < 5.9 then -- Mom took my phone. I got angry.
-		E.place(kid, SX - 1.3, SY, SZ, -90); E.place(mom, SX + 1.4, SY, SZ, 90)
+		E.place(kid, SX + 4.7, SY, SZ, -90); E.place(mom, SX + 7.4, SY, SZ, 90)
 		E.play(kid, t < 4.9 and "carry" or "idle"); E.play(mom, "idle")
 		KF(kid, t < 5.5 and "shocked" or "angry"); KF(mom, "determined")
 		local hand = t < 4.9 and kid.RightHand or mom.RightHand
@@ -167,7 +167,7 @@ function EP.update(E, t)
 	if t < 15.28 then -- BIGGER at the wall, then Mom grows even bigger behind
 		E.place(kid, WX + 22, SY, WZ + 8, -90); E.play(kid, t < 12.4 and "joy" or "idle"); KF(kid, t < 12.4 and "angry" or "scared")
 		E.place(mom, WX + 2, SY, WZ - 18, -70); E.play(mom, "idle"); KF(mom, "angry")
-		if t >= 12.45 then show(P.angry, above(mom, 1.1), true, "ANGRY!!!", 1 + 0.3 * (1 - S(t, 12.45, 12.8))) end
+		if t >= 12.45 then show(P.angry, above(mom, 1.3), true, "ANGRY!!!", 1 + 0.3 * (1 - S(t, 12.45, 12.8))) end
 		return
 	end
 	if t < 19.0 then -- sorry / sorry: giant faces among the clouds
@@ -179,7 +179,7 @@ function EP.update(E, t)
 		return
 	end
 	-- shrink into one big hug
-	local u = S(t, 19.0, 19.9)
+	local u = S(t, 19.0, 19.5)
 	E.place(kid, L(WX + 22, HX - 0.8, u), SY, L(WZ + 8, HZ, u), 90); E.place(mom, L(WX + 2, HX + 0.8, u), SY, L(WZ - 18, HZ, u), -90)
 	E.play(kid, "carry"); E.play(mom, "carry"); KF(kid, "happy"); KF(mom, "happy")
 end
@@ -189,16 +189,16 @@ local _setup = EP.setup
 EP.setup = function(E)
 	_setup(E)
 	EP.shots = {
-		{0.00, 1.00, V(SX + 48, 9, SZ + 4), V(SX + 42, 11, SZ + 3), V(SX, 30, SZ), V(SX, 34, SZ), 68, false, 6},
-		{1.00, 3.60, V(SX + 44, 4.0, SZ + 2), V(SX + 58, 3.0, SZ + 2), V(SX + 20, 5, SZ + 2), V(SX + 20, 32, SZ + 2), 64},
-		{3.60, 5.90, V(SX + 0.4, 4.4, SZ - 9.5), V(SX + 0.3, 4.2, SZ - 8.4), V(SX, 4.0, SZ), V(SX - 0.6, 4.2, SZ), 54},
+		{0.00, 1.00, V(SX + 48, 9, SZ + 4), V(SX + 42, 11, SZ + 3), V(SX, 38, SZ), V(SX, 41, SZ), 68, false, 6},
+		{1.00, 3.60, V(SX + 44, 4.0, SZ + 2), V(SX + 82, 4.0, SZ + 2), V(SX + 20, 5, SZ + 2), V(SX + 20, 30, SZ + 2), 64},
+		{3.60, 5.90, V(SX + 7, 4.6, SZ - 7), V(SX + 6.6, 4.4, SZ - 6.2), V(SX + 6, 4.0, SZ), V(SX + 5.4, 4.2, SZ), 56},
 		{5.90, 8.00, V(CX + 26, 6, CZ - 60), V(CX + 30, 10, CZ - 78), V(CX + 6, 20, CZ + 10), V(CX + 6, 26, CZ + 10), 62},
 		{8.00, 10.48, V(CX + 4, 1.6, CZ - 24), V(CX + 4, 1.4, CZ - 26), V(CX, 18, CZ), V(CX, 34, CZ), 70, false, -4},
-		{10.48, 12.40, V(WX + 135, 6, WZ + 3), V(WX + 150, 8, WZ + 3), V(WX + 22, 38, WZ + 6), V(WX + 22, 42, WZ + 6), 62},
+		{10.48, 12.40, V(WX + 135, 6, WZ + 3), V(WX + 150, 8, WZ + 3), V(WX + 22, 46, WZ + 6), V(WX + 22, 54, WZ + 6), 62},
 		{12.40, 15.28, V(WX + 160, 4, WZ + 3), V(WX + 175, 4, WZ + 3), V(WX + 14, 40, WZ - 4), V(WX + 6, 62, WZ - 12), 70, false, 5},
-		{15.28, 17.28, function() return kid.ClassicHead.Position + V(26, 2, 14) end, function() return kid.ClassicHead.Position + V(22, 2, 12) end, function() return kid.ClassicHead.Position end, function() return kid.ClassicHead.Position end, 50, true},
-		{17.28, 19.00, function() return mom.ClassicHead.Position + V(34, 0, 26) end, function() return mom.ClassicHead.Position + V(29, 0, 22) end, function() return mom.ClassicHead.Position end, function() return mom.ClassicHead.Position end, 50, true},
-		{19.00, 23.40, V(HX + 1, 6, HZ - 30), V(HX + 0.5, 4.4, HZ - 9), V(HX, 18, HZ), V(HX, 3.6, HZ), 58},
+		{15.28, 17.28, function() return kid.ClassicHead.Position + V(56, 6, 26) end, function() return kid.ClassicHead.Position + V(48, 5, 22) end, function() return kid.ClassicHead.Position end, function() return kid.ClassicHead.Position end, 50, true},
+		{17.28, 19.00, function() return mom.ClassicHead.Position + V(72, 4, 44) end, function() return mom.ClassicHead.Position + V(62, 4, 38) end, function() return mom.ClassicHead.Position end, function() return mom.ClassicHead.Position end, 50, true},
+		{19.00, 23.40, V(HX - 2, 14, HZ - 40), V(HX + 0.5, 4.4, HZ - 9), V(HX - 8, 10, HZ), V(HX, 3.6, HZ), 58},
 	}
 end
 
