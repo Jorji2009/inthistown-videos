@@ -105,7 +105,7 @@ local function gold(c, lvl, flick, lm)
 		if lvl >= 2 then
 			local o = SP[i]; local len = (lvl >= 3 and 2.3 or 1.6) * (1 + 0.08 * math.sin((flick or 0) * 30 + i))
 			sp.Size = V(0.55, len, 0.55) * s
-			sp.CFrame = hcf * CFrame.new(o[1] * s, (o[2] + 0.35) * s, o[3] * s) * CFrame.Angles(0, 0, math.rad(o[4])) * CFrame.new(0, len * 0.35 * s, 0)
+			sp.CFrame = hcf * CFrame.new(o[1] * s, (o[2] + 0.62) * s, (o[3] + 0.25) * s) * CFrame.Angles(0, 0, math.rad(o[4])) * CFrame.new(0, len * 0.42 * s, 0)
 		else hide(sp) end
 	end
 	g.light.Brightness = ({0, 0.5, 1.0, 1.8})[lvl + 1] * (lm or 1); g.light.Range = ({0, 9, 14, 24})[lvl + 1]
