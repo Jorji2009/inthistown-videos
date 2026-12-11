@@ -57,7 +57,7 @@ local function scream(c)
 	local d = c.ClassicHead:FindFirstChild("face"); if not d then return end
 	d:SetAttribute("Kind", "scream"); d.TextureContent = Content.fromObject(screamImg)
 end
-local function F(c, k) if k == "scream" then return scream(c) end; local d = c.ClassicHead:FindFirstChild("face"); if d then d:SetAttribute("Kind", nil) end; EP.E.face(c, k) end
+local function F(c, k) if k == "scream" then local d = c.ClassicHead:FindFirstChild("face"); if d and d:GetAttribute("Kind") == "scream" then return end; return scream(c) end; EP.E.face(c, k) end
 
 -- gold hair: neon hair, flame spikes, a light on the head
 local G = {}
