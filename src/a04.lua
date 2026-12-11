@@ -185,9 +185,8 @@ function EP.update(E, t)
 
 	if t < 0.96 then -- HOOK: candy in one hand, the other arm stretched right at the camera holding a cookie
 		E.place(kid, KX, SY, KZ, 180); E.play(kid, "idle"); F(kid, "laugh"); wobble(kid, t, 3)
-		local cam = V(KX + 0.3, SY + 3.6, KZ + 9)
-		local tip = stretch(kid, "R", cam + V(-0.45, -1.5, -3.2) + V(0, 0.15 * math.sin(t * 9), 0), 1.1, t * 5)
-		P.cookie.CFrame = CFrame.new(tip + V(0.1, 0.35, 0.3)) * CFrame.Angles(0, math.rad(90), 0)
+		local tip = stretch(kid, "R", V(KX - 0.6 + 0.3 * math.sin(t * 5), SY + 12.2 + 0.25 * math.sin(t * 9), KZ + 0.3), 0.9, t * 5)
+		P.cookie.CFrame = CFrame.new(tip + V(0, 0.75, 0.2)) * CFrame.Angles(0, math.rad(90), 0)
 		candyAt(kid.LeftHand.CFrame * CFrame.new(0, -0.55, 0))
 		return
 	end
@@ -277,9 +276,8 @@ function EP.update(E, t)
 	-- She's eighty-two: grandma with her trophy, arm stretched at the camera holding a candy (mirrors the hook)
 	E.place(gma, DX, GY, DZ + 6, 180); E.play(gma, "idle"); F(gma, "wink"); wobble(gma, t, 3)
 	P.trophy.CFrame = gma.LeftHand.CFrame * CFrame.new(0, -0.8, 0)
-	local cam = V(DX + 0.3, GY + 3.5, DZ + 6 + 6.5)
-	local tip = stretch(gma, "R", cam + V(-0.55, -1.35, -3.3) + V(0, 0.15 * math.sin(t * 9), 0), 0.45, t * 6)
-	candyAt(CFrame.new(tip + V(0.1, 0.4, 0.25)))
+	local tip = stretch(gma, "R", V(DX - 0.6 + 0.3 * math.sin(t * 5), GY + 12.4 + 0.25 * math.sin(t * 9), DZ + 6.3), 0.9, t * 5)
+	candyAt(CFrame.new(tip + V(0, 0.75, 0.2)))
 	if t >= 18.8 then show(P.age, above(gma, 1.6), true, nil, 1 + 0.3 * (1 - S(t, 18.8, 19.05))) end
 end
 
@@ -288,7 +286,7 @@ local _setup = EP.setup
 EP.setup = function(E)
 	_setup(E)
 	EP.shots = {
-		{0.00, 0.96, V(KX + 0.3, SY + 3.6, KZ + 9), V(KX + 0.3, SY + 3.6, KZ + 8.6), V(KX + 0.1, SY + 2.8, KZ + 3), V(KX + 0.1, SY + 2.9, KZ + 3), 66},
+		{0.00, 0.96, V(KX + 0.2, SY + 4.0, KZ + 9.3), V(KX + 0.2, SY + 4.1, KZ + 8.8), V(KX - 0.2, SY + 6.6, KZ), V(KX - 0.2, SY + 6.7, KZ), 74},
 		{0.96, 2.95, V(KX + 0.6, SY + 3.5, KZ + 7.5), V(KX + 0.5, SY + 3.5, KZ + 6.6), V(KX, SY + 3.2, KZ), V(KX, SY + 3.4, KZ), 58},
 		{2.95, 4.08, V(KX + 0.3, SY + 3.4, KZ + 8), V(KX + 0.3, SY + 3.6, KZ + 8.5), V(KX, SY + 3.0, KZ), V(KX, SY + 3.2, KZ), 66},
 		{4.08, 6.13, V(KX, SY + 3.6, KZ + 8.5), V(KX, SY + 4.2, KZ + 8.8), V(KX, SY + 3.4, KZ), V(KX, SY + 3.6, KZ), 82},
@@ -299,7 +297,7 @@ EP.setup = function(E)
 		{14.00, 15.76, V(DX + 2.8, GY + 3.3, DZ + 9.5), V(DX + 2.8, GY + 3.3, DZ + 8.8), V(DX + 2.8, GY + 3.0, DZ + 2.3), V(DX + 2.8, GY + 3.1, DZ + 2.3), 58},
 		{15.76, 16.80, V(DX + 1.0, GY + 4.6, DZ + 6), V(DX + 1.2, GY + 4.8, DZ + 6.5), V(DX - 0.3, GY + 2.2, DZ - 13), V(DX - 0.3, GY + 2.2, DZ - 13), 48},
 		{16.80, 18.33, V(DX + 1.5, GY + 3.8, DZ - 21), V(DX + 1.3, GY + 3.8, DZ - 20), V(DX, GY + 3.0, DZ), V(DX, GY + 3.2, DZ), 36},
-		{18.33, 21.20, V(DX + 0.3, GY + 3.5, DZ + 12.5), V(DX + 0.3, GY + 3.6, DZ + 12.1), V(DX + 0.1, GY + 3.1, DZ + 6), V(DX + 0.1, GY + 3.2, DZ + 6), 72},
+		{18.33, 21.20, V(DX + 0.2, GY + 4.0, DZ + 15.3), V(DX + 0.2, GY + 4.1, DZ + 14.8), V(DX - 0.2, GY + 6.6, DZ + 6), V(DX - 0.2, GY + 6.7, DZ + 6), 74},
 	}
 end
 
