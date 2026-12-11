@@ -116,6 +116,7 @@ function EP.setup(E)
 	local oldw = workspace:FindFirstChild("A02"); if oldw then oldw:Destroy() end
 	local w = Instance.new("Model"); w.Name = "A02"; w.Parent = workspace
 	for _, c in ipairs({kid, mom, man, gma, girl}) do makeGold(c, w) end
+	scream(buddy); local d0 = buddy.ClassicHead:FindFirstChild("face"); if d0 then d0:SetAttribute("Kind", nil) end -- warm up the scream face long before the take
 	for _, d in ipairs(workspace.Town.Props:GetDescendants()) do
 		if d:IsA("Light") and d.Parent:IsA("BasePart") then table.insert(lamps, {light = d, p = d.Parent, mat = d.Parent.Material, col = d.Parent.Color}) end
 	end
