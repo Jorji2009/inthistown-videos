@@ -111,7 +111,7 @@ function EP.setup(E)
 	P.huss = {}
 	for i = 1, 3 do P.huss[i] = label("HUSS!", C(255, 255, 255), 0.55, C(200, 30, 120)) end
 	P.bored = label("BORED.", C(200, 200, 220), 0.55)
-	P.go = label("I WANT TO GO!", C(255, 220, 60), 0.85, C(150, 40, 20))
+	P.go = label("I WANT\nTO GO!", C(255, 220, 60), 0.55, C(150, 40, 20))
 	-- smoke puffs for every clone
 	popPart = part(V(1, 1, 1), C(0, 0, 0), nil, nil, w); popPart.Transparency = 1
 	smokeEm = Instance.new("ParticleEmitter"); smokeEm.Rate = 0; smokeEm.Lifetime = NumberRange.new(0.4, 0.8); smokeEm.Speed = NumberRange.new(4, 9)
@@ -176,10 +176,10 @@ function EP.update(E, t)
 		local hand = mom.RightHand.CFrame
 		if t < 6.88 then
 			P.bag.CFrame = hand * CFrame.new(0, -0.9, 0)
-			if t < 6.16 then show(P.school, above(mom, 1.5), true) end
+			if t < 6.16 then show(P.school, V(KX + 1.2, SY + 6.2, KZ), true) end
 		else
 			P.broom.CFrame = hand * CFrame.new(0, -0.6, 0); P.bristle.CFrame = hand * CFrame.new(0, -2.8, 0)
-			if t < 7.6 then show(P.chores, above(mom, 1.5), true) end
+			if t < 7.6 then show(P.chores, V(KX + 1.2, SY + 6.2, KZ), true) end
 		end
 		clonesAt(upTo(t), "idle", "smile", 0)
 		return
@@ -187,7 +187,7 @@ function EP.update(E, t)
 	if t < 10.0 then -- Dentist? CLONE!
 		E.place(kid, KX, SY, KZ, 0); E.play(kid, "idle"); F(kid, t < 9.12 and "nervous" or "shocked")
 		E.place(mom, KX + 3.2, SY, KZ - 0.6, 60); E.play(mom, "idle"); F(mom, t < 9.12 and "smile" or "shocked")
-		if t < 9.12 then show(P.dentist, above(mom, 1.5), true) end
+		if t < 9.12 then show(P.dentist, V(KX + 1.0, SY + 6.4, KZ), true) end
 		clonesAt(upTo(t), "idle", "laugh", 0)
 		return
 	end
@@ -214,13 +214,13 @@ function EP.update(E, t)
 	end
 	if t < 18.4 then -- left me home alone. Bored.
 		local sit = t >= 17.4
-		E.place(kid, KX, SY, KZ, 0); E.play(kid, sit and "sit" or "sad"); F(kid, sit and "sleepy" or "sad")
+		E.place(kid, KX, SY, KZ, 0); E.play(kid, "sad"); F(kid, sit and "sleepy" or "sad")
 		if sit then show(P.bored, above(kid, 1.2), true) end
 		return
 	end
 	if t < 21.3 then -- so I said something new: "I want to go."
 		E.place(kid, KX, SY, KZ, 0); E.play(kid, "idle"); F(kid, t < 20.56 and "determined" or "happy")
-		if t >= 20.56 then show(P.go, above(kid, 1.9), true, nil, 1 + 0.25 * (1 - S(t, 20.56, 20.8))) end
+		if t >= 20.56 then show(P.go, above(kid, 1.7), true, nil, 1 + 0.15 * (1 - S(t, 20.56, 20.8))) end
 		return
 	end
 	-- he runs to join them; they cheer
