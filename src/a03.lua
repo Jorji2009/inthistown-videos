@@ -87,6 +87,7 @@ function EP.setup(E)
 	for _, m in ipairs(workspace:GetChildren()) do if m:IsA("Model") and (m.Name:match("^Ep%d") or m.Name:match("^A%d%d$")) then m:PivotTo(CFrame.new(0, -300, 0)) end end
 	for _, c in ipairs(EP.castList) do for _, g in ipairs(c.ClassicHead:GetChildren()) do if g:IsA("BillboardGui") then g:Destroy() end end end
 	for _, c in ipairs(EP.castList) do local d = c.ClassicHead:FindFirstChild("face"); if d then d:SetAttribute("Kind", nil) end end
+	for _, d in ipairs(workspace.Districts.Ninja.Lanterns:GetDescendants()) do if d:IsA("Light") then d.Enabled = false end end -- daytime: lantern lights blow out the heads
 	local oldw = workspace:FindFirstChild("A03"); if oldw then oldw:Destroy() end
 	local w = Instance.new("Model"); w.Name = "A03"; w.Parent = workspace
 	for _, k in ipairs({"smile", "happy", "laugh", "shocked", "nervous", "determined", "sad", "sleepy", "angry"}) do faceImgs[k] = E.makeFace(k) end
