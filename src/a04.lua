@@ -20,6 +20,7 @@ local function part(sz, col, mat, shape, parent)
 	if shape then p.Shape = shape end
 	p.Parent = parent or workspace; return p
 end
+local function partAt(sz, col, mat, cf, parent) local p = part(sz, col, mat, nil, parent); p.CFrame = cf; return p end
 local function label(text, col, frac, stroke)
 	local p = part(V(5, 2, 0.05), C(0, 0, 0)); p.Transparency = 1
 	local sg = Instance.new("SurfaceGui"); sg.Face = Enum.NormalId.Front; sg.LightInfluence = 0
@@ -143,10 +144,10 @@ function EP.setup(E)
 	P.ball2 = part(V(1.3, 1.3, 1.3), C(40, 120, 230), nil, nil, w); P.ball2.Shape = Enum.PartType.Ball
 	P.trophy = part(V(0.9, 1.4, 0.9), C(255, 200, 40), Enum.Material.Metal, nil, w)
 	-- bakery stall across the street, cookies on it
-	local st = part(V(5, 3, 2), C(140, 90, 50), Enum.Material.Wood, CFrame.new(BX, SY + 1.5, BZ - 0.5), w)
-	part(V(5.6, 0.3, 2.6), C(230, 70, 70), nil, CFrame.new(BX, SY + 5.2, BZ - 0.5), w)
-	for _, x in ipairs({-2.6, 2.6}) do part(V(0.25, 2.2, 0.25), C(110, 70, 40), Enum.Material.Wood, CFrame.new(BX + x, SY + 4.1, BZ + 0.6), w) end
-	for i = -2, 2 do local ck = part(V(0.2, 0.8, 0.8), C(190, 120, 60), nil, CFrame.new(BX + i * 0.9, SY + 3.12, BZ - 0.1) * CFrame.Angles(0, 0, math.rad(90)), w); ck.Shape = Enum.PartType.Cylinder end
+	local st = partAt(V(5, 3, 2), C(140, 90, 50), Enum.Material.Wood, CFrame.new(BX, SY + 1.5, BZ - 0.5), w)
+	partAt(V(5.6, 0.3, 2.6), C(230, 70, 70), nil, CFrame.new(BX, SY + 5.2, BZ - 0.5), w)
+	for _, x in ipairs({-2.6, 2.6}) do partAt(V(0.25, 2.2, 0.25), C(110, 70, 40), Enum.Material.Wood, CFrame.new(BX + x, SY + 4.1, BZ + 0.6), w) end
+	for i = -2, 2 do local ck = partAt(V(0.2, 0.8, 0.8), C(190, 120, 60), nil, CFrame.new(BX + i * 0.9, SY + 3.12, BZ - 0.1) * CFrame.Angles(0, 0, math.rad(90)), w); ck.Shape = Enum.PartType.Cylinder end
 	-- labels
 	P.rubber = label("RUBBER!", C(255, 120, 200), 0.55, C(120, 20, 80))
 	P.one = label("x1", C(255, 255, 255), 0.35)
