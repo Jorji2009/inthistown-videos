@@ -257,7 +257,7 @@ function EP.update(E, t)
 	end
 	if t < 18.33 then -- and won every dodgeball game in town
 		E.place(gma, DX, GY, DZ, 0); E.play(gma, "idle"); F(gma, "determined"); wobble(gma, t, 3)
-		E.place(girl, DX - 2.5, GY, DZ - 12.5, 180); E.place(buddy, DX + 3, GY, DZ - 13.5, 180); E.place(boy, DX + 0.3, GY, DZ - 14.6, 180)
+		E.place(girl, DX - 2.2, GY, DZ - 12.5, 180); E.place(buddy, DX + 4, GY, DZ - 13.5, 180); E.place(boy, DX - 5, GY, DZ - 14.6, 180)
 		local hitG = t >= 16.4; local hitB = t >= 17.25
 		E.play(girl, hitG and "sad" or "idle"); F(girl, hitG and "shocked" or "determined")
 		E.play(buddy, hitB and "sad" or "idle"); F(buddy, hitB and "shocked" or "determined")
@@ -294,7 +294,7 @@ EP.setup = function(E)
 		{4.08, 6.13, V(KX, SY + 3.6, KZ + 8.5), V(KX, SY + 4.2, KZ + 8.8), V(KX, SY + 3.4, KZ), V(KX, SY + 3.6, KZ), 82},
 		{6.13, 8.20, V(KX + 9, SY + 5, KZ + 1), V(KX + 9.5, SY + 5.2, KZ + 0.5), V(KX, SY + 2.8, (KZ + BZ) / 2), V(KX, SY + 2.8, (KZ + BZ) / 2), 66},
 		{8.20, 9.20, V(KX + 0.5, SY + 3.4, KZ + 7.5), V(KX + 0.4, SY + 3.4, KZ + 6.8), V(KX, SY + 3.0, KZ), V(KX, SY + 3.2, KZ), 58},
-		{9.20, 10.60, V(KX + 24, 10, -4), V(KX + 26, 12, -6), function() return kid.HumanoidRootPart.Position end, function() return kid.HumanoidRootPart.Position end, 62, true},
+		{9.20, 10.60, V(KX + 16, 26, 6), V(KX + 18, 28, 4), function() return kid.HumanoidRootPart.Position end, function() return kid.HumanoidRootPart.Position end, 42, true},
 		{10.60, 14.00, V(DX + 4.5, GY + 4, DZ + 14), V(DX + 4.2, GY + 4.6, DZ + 16), V(DX + 4, GY + 3.4, DZ + 2), V(DX + 4, GY + 3.6, DZ + 2), 66},
 		{14.00, 15.76, V(DX + 2.8, GY + 3.3, DZ + 9.5), V(DX + 2.8, GY + 3.3, DZ + 8.8), V(DX + 2.8, GY + 3.0, DZ + 2.3), V(DX + 2.8, GY + 3.1, DZ + 2.3), 58},
 		{15.76, 16.80, V(DX + 1.0, GY + 4.6, DZ + 6), V(DX + 1.2, GY + 4.8, DZ + 6.5), V(DX - 0.3, GY + 2.2, DZ - 13), V(DX - 0.3, GY + 2.2, DZ - 13), 48},
