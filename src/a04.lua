@@ -117,13 +117,13 @@ local function candyAt(cf) P.candy.CFrame = cf; P.wrapA.CFrame = cf * CFrame.new
 function EP.setup(E)
 	EP.E = E
 	local cast = workspace.Cast
-	kid, gma, girl, buddy, boy = cast.Kid, cast.Grandma, cast.Girl, cast.Buddy, cast.Boy
+	kid, gma, girl, buddy, boy = cast.Kid, cast.Grandma, cast.Girl, cast.Buddy, cast.Man
 	local HOOD = C(255, 60, 70)
 	E.dress(kid, {top = "hoodie", color = HOOD, accent = C(255, 255, 255), mark = "star", bottom = "shorts", bcolor = C(40, 90, 200)})
 	E.dress(gma, {top = "sweater", color = C(110, 200, 120), accent = C(255, 255, 255), bottom = "slacks", bcolor = C(90, 80, 110), shoes = C(80, 50, 50)})
 	E.dress(girl, {top = "tee", color = C(255, 205, 60), mark = "heart", accent = C(230, 60, 90), bottom = "shorts", bcolor = C(60, 90, 160)})
 	E.dress(buddy, {top = "hoodie", color = C(60, 140, 230), accent = C(255, 255, 255), bottom = "jeans"})
-	E.dress(boy, {top = "tee", color = C(160, 90, 220), mark = "star", accent = C(255, 255, 255), bottom = "shorts", bcolor = C(50, 50, 60)})
+	E.dress(boy, {top = "shirt", color = C(160, 90, 220), tie = C(40, 40, 90), bottom = "slacks", bcolor = C(50, 50, 60), shoes = C(40, 30, 30)})
 	EP.castList = {kid, gma, girl, buddy, boy}
 	for _, m in ipairs(workspace:GetChildren()) do if m:IsA("Model") and (m.Name:match("^Ep%d") or m.Name:match("^A%d%d$")) then m:PivotTo(CFrame.new(0, -300, 0)) end end
 	for _, c in ipairs(EP.castList) do for _, g in ipairs(c.ClassicHead:GetChildren()) do if g:IsA("BillboardGui") then g:Destroy() end end end
@@ -180,7 +180,7 @@ function EP.update(E, t)
 	for c, sides in pairs(ARM) do for side in pairs(sides) do hideArm(c, side) end end
 	for _, k in ipairs({"candy", "wrapA", "wrapB", "cookie", "bag", "ball", "ball2", "trophy"}) do hide(P[k]) end
 	for _, k in ipairs({"rubber", "one", "ten", "boing", "spag", "win", "age", "out"}) do show(P[k], nil, false) end
-	E.scale(kid, 0.88); E.scale(gma, 0.95); E.scale(girl, 0.85); E.scale(buddy, 0.88); E.scale(boy, 0.86)
+	E.scale(kid, 0.88); E.scale(gma, 0.95); E.scale(girl, 0.85); E.scale(buddy, 0.88); E.scale(boy, 1.0)
 
 	if t < 0.96 then -- HOOK: candy in one hand, the other arm stretched right at the camera holding a cookie
 		E.place(kid, KX, SY, KZ, 180); E.play(kid, "idle"); F(kid, "laugh"); wobble(kid, t, 3)
