@@ -57,7 +57,27 @@ local function scream(c)
 	local d = c.ClassicHead:FindFirstChild("face"); if not d then return end
 	d:SetAttribute("Kind", "scream"); d.TextureContent = Content.fromObject(screamImg)
 end
-local function F(c, k) if k == "scream" then local d = c.ClassicHead:FindFirstChild("face"); if d and d:GetAttribute("Kind") == "scream" then return end; return scream(c) end; EP.E.face(c, k) end
+-- faces on a plate in front of the head (decal faces drop out of the video capture while the take runs)
+local plates, faceImgs = {}, {}
+local function F(c, k)
+	local pl = plates[c]
+	if not pl then
+		local p = part(V(1, 1, 0.05), C(0, 0, 0), nil, nil, workspace:FindFirstChild("A02")); p.Transparency = 1; p.CastShadow = false
+		local sg = Instance.new("SurfaceGui"); sg.Face = Enum.NormalId.Front; sg.LightInfluence = 1; sg.SizingMode = Enum.SurfaceGuiSizingMode.FixedSize; sg.CanvasSize = Vector2.new(256, 256); sg.Parent = p
+		local il = Instance.new("ImageLabel"); il.Size = UDim2.fromScale(1, 1); il.BackgroundTransparency = 1; il.Parent = sg
+		pl = {p = p, il = il}; plates[c] = pl
+		local d = c.ClassicHead:FindFirstChild("face"); if d then d:SetAttribute("BaseT", 1); d.Transparency = 1 end
+	end
+	if pl.k ~= k then
+		if k == "scream" then scream(buddy); faceImgs.scream = screamImg end
+		faceImgs[k] = faceImgs[k] or EP.E.makeFace(k)
+		pl.il.ImageContent = Content.fromObject(faceImgs[k]); pl.k = k
+	end
+	local s = c:GetScale()
+	pl.p.Size = V(1.25, 1.25, 0.05) * s
+	pl.p.CFrame = c.ClassicHead.CFrame * CFrame.new(0, 0, -0.78 * s)
+	pl.used = true
+end
 
 -- gold hair: neon hair, flame spikes, a light on the head
 local G = {}
@@ -116,6 +136,7 @@ function EP.setup(E)
 	local oldw = workspace:FindFirstChild("A02"); if oldw then oldw:Destroy() end
 	local w = Instance.new("Model"); w.Name = "A02"; w.Parent = workspace
 	for _, c in ipairs({kid, mom, man, gma, girl}) do makeGold(c, w) end
+	for _, k in ipairs({"smile", "shocked", "nervous", "determined", "laugh", "happy"}) do faceImgs[k] = E.makeFace(k) end
 	scream(buddy); local d0 = buddy.ClassicHead:FindFirstChild("face"); if d0 then d0:SetAttribute("Kind", nil) end -- warm up the scream face long before the take
 	for _, d in ipairs(workspace.Town.Props:GetDescendants()) do
 		if d:IsA("Light") and d.Parent:IsA("BasePart") then table.insert(lamps, {light = d, p = d.Parent, mat = d.Parent.Material, col = d.Parent.Color}) end
@@ -157,6 +178,7 @@ function EP.update(E, t)
 	E.scale(girl, 0.85); E.scale(buddy, 0.88)
 	power(t < 12.84)
 	for c in pairs(G) do gold(c, 0) end
+	for _, pl in pairs(plates) do hide(pl.p) end
 
 	if t < 0.96 then -- HOOK: mid-scream, hair blazing gold, the street lit up
 		E.place(kid, KX, SY, KZ, 180); E.play(kid, "idle", 0); F(kid, "scream"); gold(kid, 3, t)
